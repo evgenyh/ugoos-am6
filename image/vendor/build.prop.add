@@ -9,3 +9,5 @@ persist.disable_bluetooth=false
 persist.hdmi_cec.enable=true
 persist.wifi_arg=firmware_path=/wifi/ nvram_path=/wifi/
 bluetooth.device.default_name=Ugoos AM6
+# The switchable USB port starts as a connection to a PC
+persist.sys.usb.otg=otg

@@ -62,12 +62,13 @@ cp "$VOODIK/vendor.raw" vendor.img
 rm -rf v; mkdir v
 printf 'u:object_r:vendor_file:s0\0' > v/l_file
 printf 'u:object_r:vendor_configs_file:s0\0' > v/l_conf
+printf 'u:object_r:vendor_app_file:s0\0' > v/l_app
 { debugfs -R 'cat /build.prop' vendor.img 2> /dev/null; cat "$root/image/vendor/build.prop.add"; } | tr -d '\r' > v/build.prop
 { echo '1d6b 0002 dhd /vendor/etc/modprobe.d/dhd'; debugfs -R 'cat /etc/wifi_id_list.txt' vendor.img 2> /dev/null; } | tr -d '\r' > v/wifi_id_list.txt
 echo /vendor/lib/modules/dhd.ko > v/modprobe-dhd
 { debugfs -R 'cat /usr/keylayout/Vendor_0001_Product_0001.kl' vendor.img 2> /dev/null; printf '\n# Ugoos remote\nkey 580   APP_SWITCH\n'; } | tr -d '\r' > v/remote.kl
 for f in fstab.odroidn2 init.am6.rc ir_config.rc; do tr -d '\r' < "$root/image/vendor/$f" > "v/$f"; done
-for f in dhd.ko btuart-attach; do cp "$DIST/$f" v/; done
+for f in dhd.ko btuart-attach UsbPort.apk; do cp "$DIST/$f" v/; done
 cp "$FW/wifi/fw_bcm4359c0_ag.bin" "$FW/wifi/fw_bcm4359c0_ag_apsta.bin" "$FW/wifi/fw_bcm4359c0_ag_p2p.bin" "$FW/wifi/nvram_ap6398s.txt" "$FW/bt/BCM4359C0.hcd" v/
 grep -q '^ro.board.platform=odroidn2' v/build.prop && grep -q ' mt7601u ' v/wifi_id_list.txt && grep -q DPAD_CENTER v/remote.kl || { echo "could not read the vendor image"; exit 1; }
 list=()
@@ -89,6 +90,8 @@ put() {   # dir name source mode label
 	put /usr/keylayout Vendor_0001_Product_0001.kl remote.kl 644 l_file
 	put /lib/modules dhd.ko dhd.ko 644 l_file
 	put /bin btuart-attach btuart-attach 755 l_file
+	dir /app UsbPort
+	put /app/UsbPort UsbPort.apk UsbPort.apk 644 l_app
 	for f in fw_bcm4359c0_ag.bin fw_bcm4359c0_ag_apsta.bin fw_bcm4359c0_ag_p2p.bin nvram_ap6398s.txt; do put /firmware/wifi $f $f 644 l_file; done
 	put /firmware/brcm BCM4359C0.hcd BCM4359C0.hcd 644 l_file
 	put /firmware/brcm BCM.hcd BCM4359C0.hcd 644 l_file

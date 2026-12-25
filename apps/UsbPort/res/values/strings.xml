@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app">USB port</string>
-	<string name="device">Connect to a PC</string>
-	<string name="host">Use USB devices</string>
-	<string name="title">USB port: what is it used for?</string>
+	<string name="app">USB mode</string>
+	<string name="device">MTP (connect to a PC)</string>
+	<string name="host">Host (use USB devices)</string>
+	<string name="title">USB mode</string>
 </resources>

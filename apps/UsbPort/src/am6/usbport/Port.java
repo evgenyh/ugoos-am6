@@ -2,7 +2,7 @@ package am6.usbport;
 
 /** The switchable USB port. init passes the property on to the kernel (image/vendor/init.am6.rc). */
 final class Port {
-	private static final String PROP = "persist.sys.usb_port";
+	private static final String PROP = "persist.sys.usb.otg";
 
 	static boolean isDevice() {
 		try {
@@ -14,7 +14,7 @@ final class Port {
 
 	static void set(boolean device) {
 		try {
-			props().getMethod("set", String.class, String.class).invoke(null, PROP, device ? "device" : "host");
+			props().getMethod("set", String.class, String.class).invoke(null, PROP, device ? "otg" : "host");
 		} catch (ReflectiveOperationException e) {
 			throw new IllegalStateException(e);
 		}

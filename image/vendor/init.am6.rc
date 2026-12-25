@@ -11,12 +11,10 @@ service btuart /vendor/bin/btuart-attach /dev/ttyS1
     group bluetooth
     disabled
 
-# USB port: "device" (connect to a PC, the default) or "host". Set by the USB port app.
-on property:persist.sys.usb_port=host
-    write /sys/devices/platform/ffe09080.usb3phy/usb_mode host
-
-on property:persist.sys.usb_port=device
-    write /sys/devices/platform/ffe09080.usb3phy/usb_mode device
+# USB port: "otg" = connection to a PC (default), "host" = USB devices. The names are
+# those of the Ugoos firmware; the USB mode app sets the property.
+on property:persist.sys.usb.otg=*
+    write /sys/devices/platform/ffe09080.usb3phy/otg_host_switch ${persist.sys.usb.otg}
 
 # File transfer (MTP) as soon as a PC is connected; set once, so it can be changed in Settings
 on property:sys.boot_completed=1 && property:persist.sys.am6.usb_default=

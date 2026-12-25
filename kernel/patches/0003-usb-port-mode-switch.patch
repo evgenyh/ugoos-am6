@@ -1,13 +1,15 @@
 --- a/drivers/amlogic/usb/phy/phy-aml-new-usb3-v2.c
 +++ b/drivers/amlogic/usb/phy/phy-aml-new-usb3-v2.c
-@@ -45,6 +45,16 @@
+@@ -45,6 +45,18 @@
  static void set_mode(unsigned long reg_addr, int mode);
  BLOCKING_NOTIFIER_HEAD(aml_new_usb_v2_notifier_list);
  
 +/*
 + * The ID signal of a type A port cannot tell what is plugged in, and on some
 + * boards it always reads "host". With otg_device=1 the port follows this
-+ * setting instead, which /sys/devices/platform/<usb3phy>/usb_mode changes.
++ * setting instead, which /sys/devices/platform/<usb3phy>/otg_host_switch
++ * (same name as in the Ugoos firmware) changes: "host" or "otg", the latter
++ * for a connection to a PC.
 + */
 +extern bool force_device_mode;
 +static bool usb_mode_manual;
@@ -17,7 +19,7 @@
  int aml_new_usb_v2_register_notifier(struct notifier_block *nb)
  {
  	int ret;
-@@ -117,6 +127,14 @@
+@@ -117,6 +129,14 @@
  
  	reg_addr = (unsigned long)g_phy_v2->usb2_phy_cfg;
  
@@ -32,7 +34,7 @@
  	r5.d32 = readl(usb_new_aml_regs_v2.usb_r_v2[5]);
  	if (r5.b.iddig_curr == 0) {
  		amlogic_new_set_vbus_power(g_phy_v2, 1);
-@@ -130,6 +148,9 @@
+@@ -130,6 +150,9 @@
  {
  	union usb_r5_v2 r5 = {.d32 = 0};
  
@@ -42,7 +44,7 @@
  	r5.d32 = readl(usb_new_aml_regs_v2.usb_r_v2[5]);
  	if (r5.b.iddig_curr == 0)
  		return 0;
-@@ -429,6 +450,55 @@
+@@ -429,6 +452,55 @@
  	udelay(500);
  }
  
@@ -63,19 +65,19 @@
 +	}
 +}
 +
-+static ssize_t usb_mode_show(struct device *dev,
++static ssize_t otg_host_switch_show(struct device *dev,
 +		struct device_attribute *attr, char *buf)
 +{
-+	return sprintf(buf, "%s\n", aml_new_usb_get_mode() ? "device" : "host");
++	return sprintf(buf, "%s\n", aml_new_usb_get_mode() ? "otg" : "host");
 +}
 +
-+static ssize_t usb_mode_store(struct device *dev,
++static ssize_t otg_host_switch_store(struct device *dev,
 +		struct device_attribute *attr, const char *buf, size_t count)
 +{
 +	struct amlogic_usb_v2 *phy = dev_get_drvdata(dev);
 +	bool device;
 +
-+	if (sysfs_streq(buf, "device"))
++	if (sysfs_streq(buf, "otg"))
 +		device = true;
 +	else if (sysfs_streq(buf, "host"))
 +		device = false;
@@ -93,12 +95,12 @@
 +	mutex_unlock(&usb_mode_lock);
 +	return count;
 +}
-+static DEVICE_ATTR(usb_mode, 0644, usb_mode_show, usb_mode_store);
++static DEVICE_ATTR(otg_host_switch, 0644, otg_host_switch_show, otg_host_switch_store);
 +
  static void amlogic_gxl_work(struct work_struct *work)
  {
  	struct amlogic_usb_v2 *phy =
-@@ -437,7 +507,9 @@
+@@ -437,7 +509,9 @@
  	unsigned long reg_addr = ((unsigned long)phy->usb2_phy_cfg);
  
  	r5.d32 = readl(usb_new_aml_regs_v2.usb_r_v2[5]);
@@ -109,12 +111,12 @@
  		amlogic_new_set_vbus_power(phy, 1);
  		aml_new_usb_notifier_call(0);
  		set_mode(reg_addr, HOST_MODE);
-@@ -693,6 +765,9 @@
+@@ -693,6 +767,9 @@
  
  	g_phy_v2 = phy;
  
-+	if (otg && device_create_file(dev, &dev_attr_usb_mode))
-+		dev_warn(dev, "no usb_mode file\n");
++	if (otg && device_create_file(dev, &dev_attr_otg_host_switch))
++		dev_warn(dev, "no otg_host_switch file\n");
 +
  	return 0;
  }
