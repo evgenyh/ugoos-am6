@@ -162,7 +162,8 @@
 		compatible = "gpio-leds";
 		status = "okay";
 		/* Front light. The stock tree names a red LED (GPIOAO_11) and a green one
-		 * (GPIOC_7, active low). On the test box only the red one lights up. */
+		 * (GPIOC_7, active low). To do: GPIOC_7 alone does not light the
+		 * green one, which is the normal colour on the official firmware. */
 		sys_led {
 			label="sys_led";
 			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_LOW>;
