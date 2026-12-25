@@ -71,3 +71,20 @@ Plug the drive in only while the box is switched off. A running stock Android mo
 7. Sleep and wake
 
 Installing to internal storage comes after these pass and a recovery route has been tested. The official system partition is 1.25 GB, so that step needs either a smaller system image or a new partition table.
+
+## Features of the Ugoos firmware
+
+From the strings and startup files of official firmware 0.5.4. Only the behaviour is taken over; no Ugoos code goes into this repository. "In voodik's settings" means that a menu exists there, not that it has been tested on the AM6.
+
+| Feature | Plan |
+|---|---|
+| USB mode: host or MTP | being added (`persist.sys.usb.otg`, `otg_host_switch`) |
+| Front light, green and red | being added |
+| Automatic frame rate, HDR to SDR, SDR to HDR, colour depth, screen position, CEC, S/PDIF and DTS options, CPU clocks | in voodik's settings, to be tested |
+| Extra power-on button for any NEC remote | `persist.vendor.sys.custom_ir_power_key`; needs a look at the kernel and bootloader |
+| Stay off after power returns, silent start, wake by Bluetooth | needs a look at the bootloader |
+| Network shares (SMB and NFS client), file server | later |
+| Hardware monitor overlay | later |
+| Own scripts at startup | later, with Magisk |
+| Gamepad button mapping, screen rotation per app | later |
+| Dolby Vision | last |
