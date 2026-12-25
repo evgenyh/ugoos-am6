@@ -999,8 +999,11 @@
 			"dclk_srcpll",
 			"pdm_dclk",
 			"pdm_sysclk";
+		/* No microphones, as in the stock tree: the pdmin pins include GPIOA_8, the
+		 * USB power switch. Claiming it makes this probe fail, and then the whole
+		 * sound card is missing. */
 		pinctrl-names = "pdm_pins";
-		pinctrl-0 = <&pdmin>;
+		pinctrl-0 = <>;
 		filter_mode = <1>; /* mode 0~4, defalut:1 */
 		status = "okay";
 	};
