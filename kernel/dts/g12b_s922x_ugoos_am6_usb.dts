@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Ugoos AM6, USB test boot. The internal storage controller is switched off, so
+ * nothing the test system does can reach the box's own data. System and vendor
+ * are partitions 2 and 3 of the only attached USB drive.
+ */
+#include "g12b_s922x_ugoos_am6.dts"
+
+/ {
+	firmware {
+		android {
+			fstab {
+				system {
+					dev = "/dev/block/sda2";
+				};
+				vendor {
+					dev = "/dev/block/sda3";
+				};
+			};
+		};
+	};
+};
+
+&sd_emmc_c {
+	status = "disabled";
+};

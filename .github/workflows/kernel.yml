@@ -1,0 +1,36 @@
+name: Kernel and Wi-Fi driver
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['kernel/**', 'scripts/**', 'reference/kernel-*', 'reference/voodik-*', '.github/workflows/kernel.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kernel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update -q && sudo apt-get install -yq bc bison flex libssl-dev lzop kmod device-tree-compiler
+      - run: bash scripts/fetch.sh
+      - run: bash scripts/config.sh
+      - run: bash scripts/build-dtb.sh
+      - run: bash scripts/build-kernel.sh
+      - run: bash scripts/build-dhd.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: am6-kernel
+          path: |
+            out/dist
+            out/*.log
+            out/*.warn
+            out/*.dump.dts

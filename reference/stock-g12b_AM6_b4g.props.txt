@@ -1,0 +1,3070 @@
+/ {
+/:model = "Amlogic"
+/:compatible = "amlogic, g12b"
+/:interrupt-parent = <0x1>
+/:#address-cells = <0x1>
+/:#size-cells = <0x1>
+/:amlogic-dt-id = "g12b_AM6_b4g"
+/firmware {
+/firmware/android {
+/firmware/android:compatible = "android,firmware"
+/firmware/android/vbmeta {
+/firmware/android/vbmeta:compatible = "android,vbmeta"
+/firmware/android/vbmeta:parts = "vbmeta,boot,system,vendor"
+/firmware/android/vbmeta:by_name_prefix = "/dev/block"
+/firmware/android/fstab {
+/firmware/android/fstab:compatible = "android,fstab"
+/firmware/android/fstab/vendor {
+/firmware/android/fstab/vendor:compatible = "android,vendor"
+/firmware/android/fstab/vendor:dev = "/dev/block/vendor"
+/firmware/android/fstab/vendor:type = "ext4"
+/firmware/android/fstab/vendor:mnt_flags = "ro,barrier=1,inode_readahead_blks=8"
+/firmware/android/fstab/vendor:fsmgr_flags = "wait"
+/firmware/android/fstab/product {
+/firmware/android/fstab/product:compatible = "android,product"
+/firmware/android/fstab/product:dev = "/dev/block/product"
+/firmware/android/fstab/product:type = "ext4"
+/firmware/android/fstab/product:mnt_flags = "ro,barrier=1,inode_readahead_blks=8"
+/firmware/android/fstab/product:fsmgr_flags = "wait"
+/firmware/android/fstab/odm {
+/firmware/android/fstab/odm:compatible = "android,odm"
+/firmware/android/fstab/odm:dev = "/dev/block/odm"
+/firmware/android/fstab/odm:type = "ext4"
+/firmware/android/fstab/odm:mnt_flags = "ro,barrier=1,inode_readahead_blks=8"
+/firmware/android/fstab/odm:fsmgr_flags = "wait"
+/partitions {
+/partitions:parts = <0x11>
+/partitions:part-0 = <0x2>
+/partitions:part-1 = <0x3>
+/partitions:part-2 = <0x4>
+/partitions:part-3 = <0x5>
+/partitions:part-4 = <0x6>
+/partitions:part-5 = <0x7>
+/partitions:part-6 = <0x8>
+/partitions:part-7 = <0x9>
+/partitions:part-8 = <0xa>
+/partitions:part-9 = <0xb>
+/partitions:part-10 = <0xc>
+/partitions:part-11 = <0xd>
+/partitions:part-12 = <0xe>
+/partitions:part-13 = <0xf>
+/partitions:part-14 = <0x10>
+/partitions:part-15 = <0x11>
+/partitions:part-16 = <0x12>
+/partitions:phandle = <0x95>
+/partitions/logo {
+/partitions/logo:pname = "logo"
+/partitions/logo:size = <0x0 0x800000>
+/partitions/logo:mask = <0x1>
+/partitions/logo:phandle = <0x2>
+/partitions/recovery {
+/partitions/recovery:pname = "recovery"
+/partitions/recovery:size = <0x0 0x1800000>
+/partitions/recovery:mask = <0x1>
+/partitions/recovery:phandle = <0x3>
+/partitions/misc {
+/partitions/misc:pname = "misc"
+/partitions/misc:size = <0x0 0x800000>
+/partitions/misc:mask = <0x1>
+/partitions/misc:phandle = <0x4>
+/partitions/dtbo {
+/partitions/dtbo:pname = "dtbo"
+/partitions/dtbo:size = <0x0 0x800000>
+/partitions/dtbo:mask = <0x1>
+/partitions/dtbo:phandle = <0x5>
+/partitions/cri_data {
+/partitions/cri_data:pname = "cri_data"
+/partitions/cri_data:size = <0x0 0x800000>
+/partitions/cri_data:mask = <0x2>
+/partitions/cri_data:phandle = <0x6>
+/partitions/rsv {
+/partitions/rsv:pname = "rsv"
+/partitions/rsv:size = <0x0 0x1000000>
+/partitions/rsv:mask = <0x1>
+/partitions/rsv:phandle = <0x9>
+/partitions/metadata {
+/partitions/metadata:pname = "metadata"
+/partitions/metadata:size = <0x0 0x1000000>
+/partitions/metadata:mask = <0x1>
+/partitions/metadata:phandle = <0xa>
+/partitions/vbmeta {
+/partitions/vbmeta:pname = "vbmeta"
+/partitions/vbmeta:size = <0x0 0x200000>
+/partitions/vbmeta:mask = <0x1>
+/partitions/vbmeta:phandle = <0xb>
+/partitions/param {
+/partitions/param:pname = "param"
+/partitions/param:size = <0x0 0x1000000>
+/partitions/param:mask = <0x2>
+/partitions/param:phandle = <0x7>
+/partitions/boot {
+/partitions/boot:pname = "boot"
+/partitions/boot:size = <0x0 0x1000000>
+/partitions/boot:mask = <0x1>
+/partitions/boot:phandle = <0x8>
+/partitions/tee {
+/partitions/tee:pname = "tee"
+/partitions/tee:size = <0x0 0x2000000>
+/partitions/tee:mask = <0x1>
+/partitions/tee:phandle = <0xc>
+/partitions/vendor {
+/partitions/vendor:pname = "vendor"
+/partitions/vendor:size = <0x0 0x10000000>
+/partitions/vendor:mask = <0x1>
+/partitions/vendor:phandle = <0xd>
+/partitions/odm {
+/partitions/odm:pname = "odm"
+/partitions/odm:size = <0x0 0x8000000>
+/partitions/odm:mask = <0x1>
+/partitions/odm:phandle = <0xe>
+/partitions/system {
+/partitions/system:pname = "system"
+/partitions/system:size = <0x0 0x50000000>
+/partitions/system:mask = <0x1>
+/partitions/system:phandle = <0xf>
+/partitions/product {
+/partitions/product:pname = "product"
+/partitions/product:size = <0x0 0x8000000>
+/partitions/product:mask = <0x1>
+/partitions/product:phandle = <0x10>
+/partitions/cache {
+/partitions/cache:pname = "cache"
+/partitions/cache:size = <0x0 0x46000000>
+/partitions/cache:mask = <0x2>
+/partitions/cache:phandle = <0x11>
+/partitions/data {
+/partitions/data:pname = "data"
+/partitions/data:size = <0xffffffff 0xffffffff>
+/partitions/data:mask = <0x4>
+/partitions/data:phandle = <0x12>
+/bifrost {
+/bifrost:compatible = "arm,malit60x","arm,malit6xx","arm,mali-midgard"
+/bifrost:#cooling-cells = <0x2>
+/bifrost:reg = <0xffe40000 0x4000 0xffd01000 0x1000 0xff800000 0x1000 0xff63c000 0x1000 0xffd01000 0x1000>
+/bifrost:interrupt-parent = <0x1>
+/bifrost:interrupts = <0x0 0xa0 0x4 0x0 0xa1 0x4 0x0 0xa2 0x4>
+/bifrost:interrupt-names = "GPU","MMU","JOB"
+/bifrost:num_of_pp = <0x2>
+/bifrost:sc_mpp = <0x1>
+/bifrost:clocks = <0x13 0x83 0x13 0x7>
+/bifrost:clock-names = "gpu_mux","gp0_pll"
+/bifrost:tbl = <0x14 0x15 0x16 0x17 0x18 0x18>
+/bifrost:system-coherency = <0x0>
+/bifrost:phandle = <0x96>
+/bifrost/clk125_cfg {
+/bifrost/clk125_cfg:clk_freq = <0x7735940>
+/bifrost/clk125_cfg:clk_parent = "fclk_div4"
+/bifrost/clk125_cfg:clkp_freq = <0x1dcd6500>
+/bifrost/clk125_cfg:clk_reg = <0xa03>
+/bifrost/clk125_cfg:voltage = <0x47e>
+/bifrost/clk125_cfg:keep_count = <0x5>
+/bifrost/clk125_cfg:threshold = <0x1e 0x78>
+/bifrost/clk125_cfg:phandle = <0x97>
+/bifrost/dvfs250_cfg {
+/bifrost/dvfs250_cfg:clk_freq = <0xee6b280>
+/bifrost/dvfs250_cfg:clk_parent = "fclk_div4"
+/bifrost/dvfs250_cfg:clkp_freq = <0x1dcd6500>
+/bifrost/dvfs250_cfg:clk_reg = <0xa01>
+/bifrost/dvfs250_cfg:voltage = <0x47e>
+/bifrost/dvfs250_cfg:keep_count = <0x5>
+/bifrost/dvfs250_cfg:threshold = <0x50 0xaa>
+/bifrost/dvfs250_cfg:phandle = <0x98>
+/bifrost/dvfs285_cfg {
+/bifrost/dvfs285_cfg:clk_freq = <0x1107a76d>
+/bifrost/dvfs285_cfg:clk_parent = "fclk_div7"
+/bifrost/dvfs285_cfg:clkp_freq = <0x1107a76d>
+/bifrost/dvfs285_cfg:clk_reg = <0xe00>
+/bifrost/dvfs285_cfg:voltage = <0x47e>
+/bifrost/dvfs285_cfg:keep_count = <0x5>
+/bifrost/dvfs285_cfg:threshold = <0x64 0xbe>
+/bifrost/dvfs285_cfg:phandle = <0x14>
+/bifrost/dvfs400_cfg {
+/bifrost/dvfs400_cfg:clk_freq = <0x17d78400>
+/bifrost/dvfs400_cfg:clk_parent = "fclk_div5"
+/bifrost/dvfs400_cfg:clkp_freq = <0x17d78400>
+/bifrost/dvfs400_cfg:clk_reg = <0xc00>
+/bifrost/dvfs400_cfg:voltage = <0x47e>
+/bifrost/dvfs400_cfg:keep_count = <0x5>
+/bifrost/dvfs400_cfg:threshold = <0x98 0xcf>
+/bifrost/dvfs400_cfg:phandle = <0x15>
+/bifrost/dvfs500_cfg {
+/bifrost/dvfs500_cfg:clk_freq = <0x1dcd6500>
+/bifrost/dvfs500_cfg:clk_parent = "fclk_div4"
+/bifrost/dvfs500_cfg:clkp_freq = <0x1dcd6500>
+/bifrost/dvfs500_cfg:clk_reg = <0xa00>
+/bifrost/dvfs500_cfg:voltage = <0x47e>
+/bifrost/dvfs500_cfg:keep_count = <0x5>
+/bifrost/dvfs500_cfg:threshold = <0xb4 0xdc>
+/bifrost/dvfs500_cfg:phandle = <0x16>
+/bifrost/dvfs666_cfg {
+/bifrost/dvfs666_cfg:clk_freq = <0x27bc86aa>
+/bifrost/dvfs666_cfg:clk_parent = "fclk_div3"
+/bifrost/dvfs666_cfg:clkp_freq = <0x27bc86aa>
+/bifrost/dvfs666_cfg:clk_reg = <0x800>
+/bifrost/dvfs666_cfg:voltage = <0x47e>
+/bifrost/dvfs666_cfg:keep_count = <0x5>
+/bifrost/dvfs666_cfg:threshold = <0xd2 0xec>
+/bifrost/dvfs666_cfg:phandle = <0x17>
+/bifrost/dvfs800_cfg {
+/bifrost/dvfs800_cfg:clk_freq = <0x2faf0800>
+/bifrost/dvfs800_cfg:clk_parent = "fclk_div2p5"
+/bifrost/dvfs800_cfg:clkp_freq = <0x2faf0800>
+/bifrost/dvfs800_cfg:clk_reg = <0x600>
+/bifrost/dvfs800_cfg:voltage = <0x47e>
+/bifrost/dvfs800_cfg:keep_count = <0x5>
+/bifrost/dvfs800_cfg:threshold = <0xe6 0xff>
+/bifrost/dvfs800_cfg:phandle = <0x18>
+/bifrost/dvfs850_cfg {
+/bifrost/dvfs850_cfg:clk_freq = <0x326cef80>
+/bifrost/dvfs850_cfg:clk_parent = "gp0_pll"
+/bifrost/dvfs850_cfg:clkp_freq = <0x326cef80>
+/bifrost/dvfs850_cfg:clk_reg = <0x200>
+/bifrost/dvfs850_cfg:voltage = <0x47e>
+/bifrost/dvfs850_cfg:keep_count = <0x5>
+/bifrost/dvfs850_cfg:threshold = <0xe6 0xff>
+/bifrost/dvfs850_cfg:phandle = <0x99>
+/energy-costs {
+/energy-costs/core-cost0 {
+/energy-costs/core-cost0:busy-cost-data = <0x36 0x11 0x87 0x6e 0x10e 0xca 0x168 0x108 0x21c 0x18c 0x288 0x1d6 0x2f3 0x22d 0x330 0x26c 0x364 0x2bb 0x398 0x2f7 0x3cc 0x333 0x406 0x377 0x440 0x3a9 0x46e 0x3d0 0x4a8 0x418>
+/energy-costs/core-cost0:idle-cost-data = <0x5 0x0 0x0>
+/energy-costs/core-cost0:phandle = <0x23>
+/energy-costs/core-cost1 {
+/energy-costs/core-cost1:busy-cost-data = <0x21 0x4 0x53 0x17 0xa6 0x29 0xdd 0x36 0x14c 0x4e 0x18f 0x5c 0x1d1 0x74 0x1f7 0x87 0x217 0xa2 0x237 0xb8 0x257 0xe0 0x277 0x117>
+/energy-costs/core-cost1:idle-cost-data = <0x3 0x0 0x0>
+/energy-costs/core-cost1:phandle = <0x1f>
+/energy-costs/cluster-cost0 {
+/energy-costs/cluster-cost0:busy-cost-data = <0x36 0x11 0x87 0x14 0x10e 0x19 0x168 0x1b 0x21c 0x23 0x288 0x28 0x2f3 0x31 0x330 0x39 0x364 0x36 0x398 0x40 0x3cc 0x4b 0x406 0x56 0x440 0x61 0x46e 0x6c 0x4a8 0x6e>
+/energy-costs/cluster-cost0:idle-cost-data = <0xa 0xa 0x0>
+/energy-costs/cluster-cost0:phandle = <0x24>
+/energy-costs/cluster-cost1 {
+/energy-costs/cluster-cost1:busy-cost-data = <0x21 0x7 0x53 0x8 0xa6 0x9 0xdd 0xa 0x14c 0xd 0x18f 0xf 0x1d1 0x13 0x1f7 0x17 0x217 0x1a 0x237 0x1f 0x257 0x24 0x277 0x2a>
+/energy-costs/cluster-cost1:idle-cost-data = <0x6 0x6 0x0>
+/energy-costs/cluster-cost1:phandle = <0x20>
+/cpus {
+/cpus:#address-cells = <0x1>
+/cpus:#size-cells = <0x0>
+/cpus:phandle = <0x9a>
+/cpus/cpu-map {
+/cpus/cpu-map/cluster0 {
+/cpus/cpu-map/cluster0:phandle = <0x9b>
+/cpus/cpu-map/cluster0/core0 {
+/cpus/cpu-map/cluster0/core0:cpu = <0x19>
+/cpus/cpu-map/cluster0/core1 {
+/cpus/cpu-map/cluster0/core1:cpu = <0x1a>
+/cpus/cpu-map/cluster1 {
+/cpus/cpu-map/cluster1:phandle = <0x9c>
+/cpus/cpu-map/cluster1/core0 {
+/cpus/cpu-map/cluster1/core0:cpu = <0x1b>
+/cpus/cpu-map/cluster1/core1 {
+/cpus/cpu-map/cluster1/core1:cpu = <0x1c>
+/cpus/cpu-map/cluster1/core2 {
+/cpus/cpu-map/cluster1/core2:cpu = <0x1d>
+/cpus/cpu-map/cluster1/core3 {
+/cpus/cpu-map/cluster1/core3:cpu = <0x1e>
+/cpus/cpu@0 {
+/cpus/cpu@0:device_type = "cpu"
+/cpus/cpu@0:compatible = "arm,cortex-a53","arm,armv8"
+/cpus/cpu@0:reg = <0x0>
+/cpus/cpu@0:enable-method = "psci"
+/cpus/cpu@0:sched-energy-costs = <0x1f 0x20>
+/cpus/cpu@0:clocks = <0x13 0x17 0x13 0x16 0x13 0xee>
+/cpus/cpu@0:clock-names = "core_clk","low_freq_clk_parent","high_freq_clk_parent"
+/cpus/cpu@0:operating-points-v2 = <0x21>
+/cpus/cpu@0:cpu-supply = <0x22>
+/cpus/cpu@0:voltage-tolerance = <0x0>
+/cpus/cpu@0:clock-latency = <0xc350>
+/cpus/cpu@0:phandle = <0x19>
+/cpus/cpu@1 {
+/cpus/cpu@1:device_type = "cpu"
+/cpus/cpu@1:compatible = "arm,cortex-a53","arm,armv8"
+/cpus/cpu@1:reg = <0x1>
+/cpus/cpu@1:enable-method = "psci"
+/cpus/cpu@1:sched-energy-costs = <0x1f 0x20>
+/cpus/cpu@1:clocks = <0x13 0x17 0x13 0x16 0x13 0xee>
+/cpus/cpu@1:clock-names = "core_clk","low_freq_clk_parent","high_freq_clk_parent"
+/cpus/cpu@1:operating-points-v2 = <0x21>
+/cpus/cpu@1:cpu-supply = <0x22>
+/cpus/cpu@1:voltage-tolerance = <0x0>
+/cpus/cpu@1:clock-latency = <0xc350>
+/cpus/cpu@1:phandle = <0x1a>
+/cpus/cpu@100 {
+/cpus/cpu@100:device_type = "cpu"
+/cpus/cpu@100:compatible = "arm,cortex-a73","arm,armv8"
+/cpus/cpu@100:reg = <0x100>
+/cpus/cpu@100:enable-method = "psci"
+/cpus/cpu@100:sched-energy-costs = <0x23 0x24>
+/cpus/cpu@100:clocks = <0x13 0xde 0x13 0xdd 0x13 0x0>
+/cpus/cpu@100:clock-names = "core_clk","low_freq_clk_parent","high_freq_clk_parent"
+/cpus/cpu@100:operating-points-v2 = <0x25>
+/cpus/cpu@100:cpu-supply = <0x26>
+/cpus/cpu@100:voltage-tolerance = <0x0>
+/cpus/cpu@100:clock-latency = <0xc350>
+/cpus/cpu@100:phandle = <0x1b>
+/cpus/cpu@101 {
+/cpus/cpu@101:device_type = "cpu"
+/cpus/cpu@101:compatible = "arm,cortex-a73","arm,armv8"
+/cpus/cpu@101:reg = <0x101>
+/cpus/cpu@101:enable-method = "psci"
+/cpus/cpu@101:sched-energy-costs = <0x23 0x24>
+/cpus/cpu@101:clocks = <0x13 0xde 0x13 0xdd 0x13 0x0>
+/cpus/cpu@101:clock-names = "core_clk","low_freq_clk_parent","high_freq_clk_parent"
+/cpus/cpu@101:operating-points-v2 = <0x25>
+/cpus/cpu@101:cpu-supply = <0x26>
+/cpus/cpu@101:voltage-tolerance = <0x0>
+/cpus/cpu@101:clock-latency = <0xc350>
+/cpus/cpu@101:phandle = <0x1c>
+/cpus/cpu@102 {
+/cpus/cpu@102:device_type = "cpu"
+/cpus/cpu@102:compatible = "arm,cortex-a73","arm,armv8"
+/cpus/cpu@102:reg = <0x102>
+/cpus/cpu@102:enable-method = "psci"
+/cpus/cpu@102:sched-energy-costs = <0x23 0x24>
+/cpus/cpu@102:clocks = <0x13 0xde 0x13 0xdd 0x13 0x0>
+/cpus/cpu@102:clock-names = "core_clk","low_freq_clk_parent","high_freq_clk_parent"
+/cpus/cpu@102:operating-points-v2 = <0x25>
+/cpus/cpu@102:cpu-supply = <0x26>
+/cpus/cpu@102:voltage-tolerance = <0x0>
+/cpus/cpu@102:clock-latency = <0xc350>
+/cpus/cpu@102:phandle = <0x1d>
+/cpus/cpu@103 {
+/cpus/cpu@103:device_type = "cpu"
+/cpus/cpu@103:compatible = "arm,cortex-a73","arm,armv8"
+/cpus/cpu@103:reg = <0x103>
+/cpus/cpu@103:enable-method = "psci"
+/cpus/cpu@103:sched-energy-costs = <0x23 0x24>
+/cpus/cpu@103:clocks = <0x13 0xde 0x13 0xdd 0x13 0x0>
+/cpus/cpu@103:clock-names = "core_clk","low_freq_clk_parent","high_freq_clk_parent"
+/cpus/cpu@103:operating-points-v2 = <0x25>
+/cpus/cpu@103:cpu-supply = <0x26>
+/cpus/cpu@103:voltage-tolerance = <0x0>
+/cpus/cpu@103:clock-latency = <0xc350>
+/cpus/cpu@103:phandle = <0x1e>
+/cpus/idle-states {
+/cpus/idle-states:entry-method = "arm,psci"
+/cpus/idle-states/cpu-sleep-0 {
+/cpus/idle-states/cpu-sleep-0:compatible = "arm,idle-state"
+/cpus/idle-states/cpu-sleep-0:arm,psci-suspend-param = <0x10000>
+/cpus/idle-states/cpu-sleep-0:local-timer-stop = len=0
+/cpus/idle-states/cpu-sleep-0:entry-latency-us = <0x1f40>
+/cpus/idle-states/cpu-sleep-0:exit-latency-us = <0x1f40>
+/cpus/idle-states/cpu-sleep-0:min-residency-us = <0x4e20>
+/cpus/idle-states/cpu-sleep-0:phandle = <0x9d>
+/cpus/idle-states/cluster-sleep-0 {
+/cpus/idle-states/cluster-sleep-0:compatible = "arm,idle-state"
+/cpus/idle-states/cluster-sleep-0:arm,psci-suspend-param = <0x1010000>
+/cpus/idle-states/cluster-sleep-0:local-timer-stop = len=0
+/cpus/idle-states/cluster-sleep-0:entry-latency-us = <0x2328>
+/cpus/idle-states/cluster-sleep-0:exit-latency-us = <0x2328>
+/cpus/idle-states/cluster-sleep-0:min-residency-us = <0x61a8>
+/cpus/idle-states/cluster-sleep-0:phandle = <0x9e>
+/timer {
+/timer:compatible = "arm,armv7-timer"
+/timer:interrupts = <0x1 0xd 0xff08 0x1 0xe 0xff08 0x1 0xb 0xff08 0x1 0xa 0xff08>
+/timer_bc {
+/timer_bc:compatible = "arm, meson-bc-timer"
+/timer_bc:reg = <0xffd0f190 0x4 0xffd0f194 0x4>
+/timer_bc:timer_name = "Meson TimerF"
+/timer_bc:clockevent-rating = <0x12c>
+/timer_bc:clockevent-shift = <0x14>
+/timer_bc:clockevent-features = <0x23>
+/timer_bc:interrupts = <0x0 0x3c 0x1>
+/timer_bc:bit_enable = <0x10>
+/timer_bc:bit_mode = <0xc>
+/timer_bc:bit_resolution = <0x0>
+/arm_pmu {
+/arm_pmu:compatible = "arm,cortex-a15-pmu"
+/arm_pmu:clusterb-enabled = len=0
+/arm_pmu:interrupts = <0x0 0x89 0x4 0x0 0xab 0x4>
+/arm_pmu:reg = <0xff634680 0x4 0xff6347c0 0x4>
+/arm_pmu:cpumasks = <0x3 0x3c>
+/arm_pmu:relax-timer-ns = <0x989680>
+/arm_pmu:max-wait-cnt = <0x2710>
+/interrupt-controller@2c001000 {
+/interrupt-controller@2c001000:compatible = "arm,cortex-a15-gic","arm,cortex-a9-gic"
+/interrupt-controller@2c001000:#interrupt-cells = <0x3>
+/interrupt-controller@2c001000:#address-cells = <0x0>
+/interrupt-controller@2c001000:interrupt-controller = len=0
+/interrupt-controller@2c001000:reg = <0xffc01000 0x1000 0xffc02000 0x100>
+/interrupt-controller@2c001000:interrupts = <0x1 0x9 0xf04>
+/interrupt-controller@2c001000:phandle = <0x1>
+/psci {
+/psci:compatible = "arm,psci-0.2"
+/psci:method = "smc"
+/aml_pm {
+/aml_pm:compatible = "amlogic, pm"
+/aml_pm:status = "okay"
+/aml_pm:device_name = "aml_pm"
+/aml_pm:debug_reg = <0xff8000a8>
+/aml_pm:exit_reg = <0xff80023c>
+/secmon {
+/secmon:compatible = "amlogic, secmon"
+/secmon:memory-region = <0x27>
+/secmon:in_base_func = <0x82000020>
+/secmon:out_base_func = <0x82000021>
+/secmon:reserve_mem_size = <0x300000>
+/secmon:clear_range = <0x5100000 0x200000>
+/securitykey {
+/securitykey:compatible = "aml, securitykey"
+/securitykey:storage_query = <0x82000060>
+/securitykey:storage_read = <0x82000061>
+/securitykey:storage_write = <0x82000062>
+/securitykey:storage_tell = <0x82000063>
+/securitykey:storage_verify = <0x82000064>
+/securitykey:storage_status = <0x82000065>
+/securitykey:storage_list = <0x82000067>
+/securitykey:storage_remove = <0x82000068>
+/securitykey:storage_in_func = <0x82000023>
+/securitykey:storage_out_func = <0x82000024>
+/securitykey:storage_block_func = <0x82000025>
+/securitykey:storage_size_func = <0x82000027>
+/securitykey:storage_set_enctype = <0x8200006a>
+/securitykey:storage_get_enctype = <0x8200006b>
+/securitykey:storage_version = <0x8200006c>
+/mhu@c883c400 {
+/mhu@c883c400:compatible = "amlogic, meson_mhu"
+/mhu@c883c400:reg = <0xff63c400 0x4c 0xfffe7000 0x800>
+/mhu@c883c400:interrupts = <0x0 0xd1 0x1 0x0 0xd2 0x1>
+/mhu@c883c400:#mbox-cells = <0x1>
+/mhu@c883c400:mbox-names = "cpu_to_scp_low","cpu_to_scp_high"
+/mhu@c883c400:mboxes = <0x28 0x0 0x28 0x1>
+/mhu@c883c400:phandle = <0x28>
+/cpu_iomap {
+/cpu_iomap:compatible = "amlogic, iomap"
+/cpu_iomap:#address-cells = <0x1>
+/cpu_iomap:#size-cells = <0x1>
+/cpu_iomap:ranges = len=0
+/cpu_iomap/io_cbus_base {
+/cpu_iomap/io_cbus_base:reg = <0xffd00000 0x26000>
+/cpu_iomap/io_apb_base {
+/cpu_iomap/io_apb_base:reg = <0xffe01000 0x7f000>
+/cpu_iomap/io_aobus_base {
+/cpu_iomap/io_aobus_base:reg = <0xff800000 0xb000>
+/cpu_iomap/io_vapb_base {
+/cpu_iomap/io_vapb_base:reg = <0xff900000 0x50000>
+/cpu_iomap/io_hiu_base {
+/cpu_iomap/io_hiu_base:reg = <0xff63c000 0x2000>
+/xtal-clk {
+/xtal-clk:compatible = "fixed-clock"
+/xtal-clk:clock-frequency = <0x16e3600>
+/xtal-clk:clock-output-names = "xtal"
+/xtal-clk:#clock-cells = <0x0>
+/xtal-clk:phandle = <0x2e>
+/rtc {
+/rtc:compatible = "amlogic, aml_vrtc"
+/rtc:alarm_reg_addr = <0xff8000a8>
+/rtc:timer_e_addr = <0xffd0f188>
+/rtc:init_date = "2019/01/01"
+/rtc:status = "okay"
+/cpu_info {
+/cpu_info:compatible = "amlogic, cpuinfo"
+/cpu_info:status = "okay"
+/cpu_info:cpuinfo_cmd = <0x82000044>
+/aml_reboot {
+/aml_reboot:compatible = "aml, reboot"
+/aml_reboot:sys_reset = <0x84000009>
+/aml_reboot:sys_poweroff = <0x84000008>
+/aml_reboot:phandle = <0x9f>
+/vpu {
+/vpu:compatible = "amlogic, vpu-g12b"
+/vpu:dev_name = "vpu"
+/vpu:status = "okay"
+/vpu:clocks = <0x13 0x95 0x13 0x4c 0x13 0x87 0x13 0x8b 0x13 0x8c>
+/vpu:clock-names = "vapb_clk","vpu_intr_gate","vpu_clk0","vpu_clk1","vpu_clk"
+/vpu:clk_level = <0x7>
+/ethernet@ff3f0000 {
+/ethernet@ff3f0000:compatible = "amlogic, g12a-eth-dwmac","snps,dwmac"
+/ethernet@ff3f0000:reg = <0xff3f0000 0x10000 0xff634540 0x8 0xff64c000 0xa0 0xffd01008 0x4>
+/ethernet@ff3f0000:reg-names = "eth_base","eth_cfg","eth_pll","eth_reset"
+/ethernet@ff3f0000:interrupts = <0x0 0x8 0x1>
+/ethernet@ff3f0000:interrupt-names = "macirq"
+/ethernet@ff3f0000:status = "okay"
+/ethernet@ff3f0000:clocks = <0x13 0x38>
+/ethernet@ff3f0000:clock-names = "ethclk81"
+/ethernet@ff3f0000:pll_val = <0x9c0040a 0x927e0000 0xac5f49e5>
+/ethernet@ff3f0000:analog_val = <0x20200000 0xc000 0x23>
+/ethernet@ff3f0000:pinctrl-names = "external_eth_pins"
+/ethernet@ff3f0000:pinctrl-0 = <0x29>
+/ethernet@ff3f0000:mc_val = <0x1621>
+/ethernet@ff3f0000:internal_phy = <0x0>
+/ethernet@ff3f0000:wol = <0x1>
+/ethernet@ff3f0000:auto_cali_idx = <0x0>
+/ethernet@ff3f0000:phandle = <0xa0>
+/pinctrl@ff800014 {
+/pinctrl@ff800014:compatible = "amlogic,meson-g12a-aobus-pinctrl"
+/pinctrl@ff800014:#address-cells = <0x1>
+/pinctrl@ff800014:#size-cells = <0x1>
+/pinctrl@ff800014:ranges = len=0
+/pinctrl@ff800014:phandle = <0xa1>
+/pinctrl@ff800014/ao-bank@ff800014 {
+/pinctrl@ff800014/ao-bank@ff800014:reg = <0xff800014 0x8 0xff800024 0x14 0xff80001c 0x8>
+/pinctrl@ff800014/ao-bank@ff800014:reg-names = "mux","gpio","drive-strength"
+/pinctrl@ff800014/ao-bank@ff800014:gpio-controller = len=0
+/pinctrl@ff800014/ao-bank@ff800014:#gpio-cells = <0x2>
+/pinctrl@ff800014/ao-bank@ff800014:phandle = <0x2d>
+/pinctrl@ff800014/ao_uart {
+/pinctrl@ff800014/ao_uart:phandle = <0xa2>
+/pinctrl@ff800014/ao_uart/mux {
+/pinctrl@ff800014/ao_uart/mux:groups = "uart_ao_tx_a","uart_ao_rx_a"
+/pinctrl@ff800014/ao_uart/mux:function = "uart_ao_a"
+/pinctrl@ff800014/ao_b_uart {
+/pinctrl@ff800014/ao_b_uart:phandle = <0x34>
+/pinctrl@ff800014/ao_b_uart/mux {
+/pinctrl@ff800014/ao_b_uart/mux:groups = "uart_ao_tx_b_2","uart_ao_rx_b_3"
+/pinctrl@ff800014/ao_b_uart/mux:function = "uart_ao_b"
+/pinctrl@ff800014/ao_i2c_pins1 {
+/pinctrl@ff800014/ao_i2c_pins1:phandle = <0xa3>
+/pinctrl@ff800014/ao_i2c_pins1/mux {
+/pinctrl@ff800014/ao_i2c_pins1/mux:groups = "i2c_ao_sck","i2c_ao_sda"
+/pinctrl@ff800014/ao_i2c_pins1/mux:function = "i2c_ao"
+/pinctrl@ff800014/ao_i2c_pins1/mux:bias-pull-up = len=0
+/pinctrl@ff800014/ao_i2c_pins1/mux:drive-strength = <0x2>
+/pinctrl@ff800014/ao_i2c_pins2 {
+/pinctrl@ff800014/ao_i2c_pins2:phandle = <0xa4>
+/pinctrl@ff800014/ao_i2c_pins2/mux {
+/pinctrl@ff800014/ao_i2c_pins2/mux:groups = "i2c_ao_sck_e","i2c_ao_sda_e"
+/pinctrl@ff800014/ao_i2c_pins2/mux:function = "i2c_ao"
+/pinctrl@ff800014/ao_i2c_pins2/mux:bias-pull-up = len=0
+/pinctrl@ff800014/ao_i2c_pins2/mux:drive-strength = <0x2>
+/pinctrl@ff800014/ao_i2c_slave_pins {
+/pinctrl@ff800014/ao_i2c_slave_pins:phandle = <0x33>
+/pinctrl@ff800014/ao_i2c_slave_pins/mux {
+/pinctrl@ff800014/ao_i2c_slave_pins/mux:groups = "i2c_ao_slave_sck","i2c_ao_slave_sda"
+/pinctrl@ff800014/ao_i2c_slave_pins/mux:function = "i2c_ao_slave"
+/pinctrl@ff800014/pwm_ao_a {
+/pinctrl@ff800014/pwm_ao_a:phandle = <0xa5>
+/pinctrl@ff800014/pwm_ao_a/mux {
+/pinctrl@ff800014/pwm_ao_a/mux:groups = "pwm_ao_a"
+/pinctrl@ff800014/pwm_ao_a/mux:function = "pwm_ao_a"
+/pinctrl@ff800014/pwm_ao_a_hiz {
+/pinctrl@ff800014/pwm_ao_a_hiz:phandle = <0xa6>
+/pinctrl@ff800014/pwm_ao_a_hiz/mux {
+/pinctrl@ff800014/pwm_ao_a_hiz/mux:groups = "pwm_ao_a_hiz"
+/pinctrl@ff800014/pwm_ao_a_hiz/mux:function = "pwm_ao_a"
+/pinctrl@ff800014/pwm_ao_b {
+/pinctrl@ff800014/pwm_ao_b:phandle = <0xa7>
+/pinctrl@ff800014/pwm_ao_b/mux {
+/pinctrl@ff800014/pwm_ao_b/mux:groups = "pwm_ao_b"
+/pinctrl@ff800014/pwm_ao_b/mux:function = "pwm_ao_b"
+/pinctrl@ff800014/pwm_ao_c_pins1 {
+/pinctrl@ff800014/pwm_ao_c_pins1:phandle = <0xa8>
+/pinctrl@ff800014/pwm_ao_c_pins1/mux {
+/pinctrl@ff800014/pwm_ao_c_pins1/mux:groups = "pwm_ao_c_4"
+/pinctrl@ff800014/pwm_ao_c_pins1/mux:function = "pwm_ao_c"
+/pinctrl@ff800014/pwm_ao_c_pins2 {
+/pinctrl@ff800014/pwm_ao_c_pins2:phandle = <0xa9>
+/pinctrl@ff800014/pwm_ao_c_pins2/mux {
+/pinctrl@ff800014/pwm_ao_c_pins2/mux:groups = "pwm_ao_c_6"
+/pinctrl@ff800014/pwm_ao_c_pins2/mux:function = "pwm_ao_c"
+/pinctrl@ff800014/pwm_ao_c_hiz {
+/pinctrl@ff800014/pwm_ao_c_hiz:phandle = <0xaa>
+/pinctrl@ff800014/pwm_ao_c_hiz/mux {
+/pinctrl@ff800014/pwm_ao_c_hiz/mux:groups = "pwm_ao_c_hiz_4"
+/pinctrl@ff800014/pwm_ao_c_hiz/mux:function = "pwm_ao_c"
+/pinctrl@ff800014/pwm_ao_d_pins1 {
+/pinctrl@ff800014/pwm_ao_d_pins1:phandle = <0xab>
+/pinctrl@ff800014/pwm_ao_d_pins1/mux {
+/pinctrl@ff800014/pwm_ao_d_pins1/mux:groups = "pwm_ao_d_5"
+/pinctrl@ff800014/pwm_ao_d_pins1/mux:function = "pwm_ao_d"
+/pinctrl@ff800014/pwm_ao_d_pins2 {
+/pinctrl@ff800014/pwm_ao_d_pins2:phandle = <0xac>
+/pinctrl@ff800014/pwm_ao_d_pins2/mux {
+/pinctrl@ff800014/pwm_ao_d_pins2/mux:groups = "pwm_ao_d_10"
+/pinctrl@ff800014/pwm_ao_d_pins2/mux:function = "pwm_ao_d"
+/pinctrl@ff800014/pwm_ao_d_pins3 {
+/pinctrl@ff800014/pwm_ao_d_pins3:phandle = <0x67>
+/pinctrl@ff800014/pwm_ao_d_pins3/mux {
+/pinctrl@ff800014/pwm_ao_d_pins3/mux:groups = "pwm_ao_d_e"
+/pinctrl@ff800014/pwm_ao_d_pins3/mux:function = "pwm_ao_d"
+/pinctrl@ff800014/ao_ceca {
+/pinctrl@ff800014/ao_ceca:phandle = <0xad>
+/pinctrl@ff800014/ao_ceca/mux {
+/pinctrl@ff800014/ao_ceca/mux:groups = "cec_ao_a"
+/pinctrl@ff800014/ao_ceca/mux:function = "cec_ao"
+/pinctrl@ff800014/ao_cecb {
+/pinctrl@ff800014/ao_cecb:phandle = <0xae>
+/pinctrl@ff800014/ao_cecb/mux {
+/pinctrl@ff800014/ao_cecb/mux:groups = "cec_ao_b"
+/pinctrl@ff800014/ao_cecb/mux:function = "cec_ao"
+/pinctrl@ff800014/pwm_a_e2 {
+/pinctrl@ff800014/pwm_a_e2:phandle = <0x69>
+/pinctrl@ff800014/pwm_a_e2/mux {
+/pinctrl@ff800014/pwm_a_e2/mux:groups = "pwm_a_e2"
+/pinctrl@ff800014/pwm_a_e2/mux:function = "pwm_a_gpioe"
+/pinctrl@ff800014/jtag_apao_pin {
+/pinctrl@ff800014/jtag_apao_pin:phandle = <0x2f>
+/pinctrl@ff800014/jtag_apao_pin/mux {
+/pinctrl@ff800014/jtag_apao_pin/mux:groups = "jtag_a_tdi","jtag_a_tdo","jtag_a_clk","jtag_a_tms"
+/pinctrl@ff800014/jtag_apao_pin/mux:function = "jtag_a"
+/pinctrl@ff800014/sd_to_ao_uart_clr_pins {
+/pinctrl@ff800014/sd_to_ao_uart_clr_pins:phandle = <0x55>
+/pinctrl@ff800014/sd_to_ao_uart_clr_pins/mux {
+/pinctrl@ff800014/sd_to_ao_uart_clr_pins/mux:groups = "GPIOAO_0","GPIOAO_1"
+/pinctrl@ff800014/sd_to_ao_uart_clr_pins/mux:function = "gpio_aobus"
+/pinctrl@ff800014/sd_to_ao_uart_pins {
+/pinctrl@ff800014/sd_to_ao_uart_pins:phandle = <0x57>
+/pinctrl@ff800014/sd_to_ao_uart_pins/mux {
+/pinctrl@ff800014/sd_to_ao_uart_pins/mux:groups = "uart_ao_tx_a","uart_ao_rx_a"
+/pinctrl@ff800014/sd_to_ao_uart_pins/mux:function = "uart_ao_a"
+/pinctrl@ff800014/sd_to_ao_uart_pins/mux:bias-pull-up = len=0
+/pinctrl@ff800014/sd_to_ao_uart_pins/mux:input-enable = len=0
+/pinctrl@ff800014/remote_pin {
+/pinctrl@ff800014/remote_pin:phandle = <0x3e>
+/pinctrl@ff800014/remote_pin/mux {
+/pinctrl@ff800014/remote_pin/mux:groups = "remote_input_ao"
+/pinctrl@ff800014/remote_pin/mux:function = "remote_input_ao"
+/pinctrl@ff800014/irblaster_pin {
+/pinctrl@ff800014/irblaster_pin:phandle = <0xaf>
+/pinctrl@ff800014/irblaster_pin/mux {
+/pinctrl@ff800014/irblaster_pin/mux:groups = "remote_out_ao"
+/pinctrl@ff800014/irblaster_pin/mux:function = "remote_out_ao"
+/pinctrl@ff800014/irblaster_pin1 {
+/pinctrl@ff800014/irblaster_pin1:phandle = <0xb0>
+/pinctrl@ff800014/irblaster_pin1/mux {
+/pinctrl@ff800014/irblaster_pin1/mux:groups = "remote_out_ao9"
+/pinctrl@ff800014/irblaster_pin1/mux:function = "remote_out_ao"
+/pinctrl@ff634480 {
+/pinctrl@ff634480:compatible = "amlogic,meson-g12a-periphs-pinctrl"
+/pinctrl@ff634480:#address-cells = <0x1>
+/pinctrl@ff634480:#size-cells = <0x1>
+/pinctrl@ff634480:ranges = len=0
+/pinctrl@ff634480:phandle = <0xb1>
+/pinctrl@ff634480/banks@ff6346c0 {
+/pinctrl@ff634480/banks@ff6346c0:reg = <0xff6346c0 0x40 0xff6344e8 0x18 0xff634520 0x18 0xff634440 0x4c 0xff634740 0x1c>
+/pinctrl@ff634480/banks@ff6346c0:reg-names = "mux","pull","pull-enable","gpio","drive-strength"
+/pinctrl@ff634480/banks@ff6346c0:gpio-controller = len=0
+/pinctrl@ff634480/banks@ff6346c0:#gpio-cells = <0x2>
+/pinctrl@ff634480/banks@ff6346c0:phandle = <0x2c>
+/pinctrl@ff634480/emmc_clk_cmd_pins {
+/pinctrl@ff634480/emmc_clk_cmd_pins:phandle = <0x4f>
+/pinctrl@ff634480/emmc_clk_cmd_pins/mux {
+/pinctrl@ff634480/emmc_clk_cmd_pins/mux:groups = "emmc_clk","emmc_cmd"
+/pinctrl@ff634480/emmc_clk_cmd_pins/mux:function = "emmc"
+/pinctrl@ff634480/emmc_clk_cmd_pins/mux:input-enable = len=0
+/pinctrl@ff634480/emmc_clk_cmd_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/emmc_clk_cmd_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/emmc_conf_pull_up {
+/pinctrl@ff634480/emmc_conf_pull_up:phandle = <0x50>
+/pinctrl@ff634480/emmc_conf_pull_up/mux {
+/pinctrl@ff634480/emmc_conf_pull_up/mux:groups = "emmc_nand_d7","emmc_nand_d6","emmc_nand_d5","emmc_nand_d4","emmc_nand_d3","emmc_nand_d2","emmc_nand_d1","emmc_nand_d0","emmc_clk","emmc_cmd"
+/pinctrl@ff634480/emmc_conf_pull_up/mux:function = "emmc"
+/pinctrl@ff634480/emmc_conf_pull_up/mux:input-enable = len=0
+/pinctrl@ff634480/emmc_conf_pull_up/mux:bias-pull-up = len=0
+/pinctrl@ff634480/emmc_conf_pull_up/mux:drive-strength = <0x3>
+/pinctrl@ff634480/emmc_conf_pull_done {
+/pinctrl@ff634480/emmc_conf_pull_done:phandle = <0x51>
+/pinctrl@ff634480/emmc_conf_pull_done/mux {
+/pinctrl@ff634480/emmc_conf_pull_done/mux:groups = "emmc_nand_ds"
+/pinctrl@ff634480/emmc_conf_pull_done/mux:function = "emmc"
+/pinctrl@ff634480/emmc_conf_pull_done/mux:input-enable = len=0
+/pinctrl@ff634480/emmc_conf_pull_done/mux:bias-pull-down = len=0
+/pinctrl@ff634480/emmc_conf_pull_done/mux:drive-strength = <0x3>
+/pinctrl@ff634480/sd_clk_cmd_pins {
+/pinctrl@ff634480/sd_clk_cmd_pins:phandle = <0x53>
+/pinctrl@ff634480/sd_clk_cmd_pins/mux {
+/pinctrl@ff634480/sd_clk_cmd_pins/mux:groups = "sdcard_cmd_c","sdcard_clk_c"
+/pinctrl@ff634480/sd_clk_cmd_pins/mux:function = "sdcard"
+/pinctrl@ff634480/sd_clk_cmd_pins/mux:input-enable = len=0
+/pinctrl@ff634480/sd_clk_cmd_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/sd_clk_cmd_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/sd_all_pins {
+/pinctrl@ff634480/sd_all_pins:phandle = <0x52>
+/pinctrl@ff634480/sd_all_pins/mux {
+/pinctrl@ff634480/sd_all_pins/mux:groups = "sdcard_d0_c","sdcard_d1_c","sdcard_d2_c","sdcard_d3_c","sdcard_cmd_c","sdcard_clk_c"
+/pinctrl@ff634480/sd_all_pins/mux:function = "sdcard"
+/pinctrl@ff634480/sd_all_pins/mux:input-enable = len=0
+/pinctrl@ff634480/sd_all_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/sd_all_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/sd_1bit_pins {
+/pinctrl@ff634480/sd_1bit_pins:phandle = <0x54>
+/pinctrl@ff634480/sd_1bit_pins/mux {
+/pinctrl@ff634480/sd_1bit_pins/mux:groups = "sdcard_d0_c","sdcard_cmd_c","sdcard_clk_c"
+/pinctrl@ff634480/sd_1bit_pins/mux:function = "sdcard"
+/pinctrl@ff634480/sd_1bit_pins/mux:input-enable = len=0
+/pinctrl@ff634480/sd_1bit_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/sd_1bit_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/ao_to_sd_uart_pins {
+/pinctrl@ff634480/ao_to_sd_uart_pins:phandle = <0x56>
+/pinctrl@ff634480/ao_to_sd_uart_pins/mux {
+/pinctrl@ff634480/ao_to_sd_uart_pins/mux:groups = "uart_ao_tx_a_c3","uart_ao_rx_a_c2"
+/pinctrl@ff634480/ao_to_sd_uart_pins/mux:function = "uart_ao_a_ee"
+/pinctrl@ff634480/ao_to_sd_uart_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/ao_to_sd_uart_pins/mux:input-enable = len=0
+/pinctrl@ff634480/sdio_clk_cmd_pins {
+/pinctrl@ff634480/sdio_clk_cmd_pins:phandle = <0x59>
+/pinctrl@ff634480/sdio_clk_cmd_pins/mux {
+/pinctrl@ff634480/sdio_clk_cmd_pins/mux:groups = "sdio_clk","sdio_cmd"
+/pinctrl@ff634480/sdio_clk_cmd_pins/mux:function = "sdio"
+/pinctrl@ff634480/sdio_clk_cmd_pins/mux:input-enable = len=0
+/pinctrl@ff634480/sdio_clk_cmd_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/sdio_clk_cmd_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/sdio_all_pins {
+/pinctrl@ff634480/sdio_all_pins:phandle = <0x58>
+/pinctrl@ff634480/sdio_all_pins/mux {
+/pinctrl@ff634480/sdio_all_pins/mux:groups = "sdio_d0","sdio_d1","sdio_d2","sdio_d3","sdio_clk","sdio_cmd"
+/pinctrl@ff634480/sdio_all_pins/mux:function = "sdio"
+/pinctrl@ff634480/sdio_all_pins/mux:input-enable = len=0
+/pinctrl@ff634480/sdio_all_pins/mux:bias-pull-up = len=0
+/pinctrl@ff634480/sdio_all_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/all_nand_pins {
+/pinctrl@ff634480/all_nand_pins:phandle = <0x5a>
+/pinctrl@ff634480/all_nand_pins/mux {
+/pinctrl@ff634480/all_nand_pins/mux:groups = "emmc_nand_d0","emmc_nand_d1","emmc_nand_d2","emmc_nand_d3","emmc_nand_d4","emmc_nand_d5","emmc_nand_d6","emmc_nand_d7","nand_ce0","nand_ale","nand_cle","nand_wen_clk","nand_ren_wr","nand_rb0"
+/pinctrl@ff634480/all_nand_pins/mux:function = "nand"
+/pinctrl@ff634480/all_nand_pins/mux:input-enable = len=0
+/pinctrl@ff634480/nand_cs {
+/pinctrl@ff634480/nand_cs:phandle = <0x5b>
+/pinctrl@ff634480/nand_cs/mux {
+/pinctrl@ff634480/nand_cs/mux:groups = "nand_ce0"
+/pinctrl@ff634480/nand_cs/mux:function = "nand"
+/pinctrl@ff634480/i2c0_pins1 {
+/pinctrl@ff634480/i2c0_pins1:phandle = <0xb2>
+/pinctrl@ff634480/i2c0_pins1/mux {
+/pinctrl@ff634480/i2c0_pins1/mux:groups = "i2c0_sda_c","i2c0_sck_c"
+/pinctrl@ff634480/i2c0_pins1/mux:function = "i2c0"
+/pinctrl@ff634480/i2c0_pins1/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c0_pins1/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c0_pins2 {
+/pinctrl@ff634480/i2c0_pins2:phandle = <0xb3>
+/pinctrl@ff634480/i2c0_pins2/mux {
+/pinctrl@ff634480/i2c0_pins2/mux:groups = "i2c0_sda_z0","i2c0_sck_z1"
+/pinctrl@ff634480/i2c0_pins2/mux:function = "i2c0"
+/pinctrl@ff634480/i2c0_pins2/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c0_pins2/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c0_pins3 {
+/pinctrl@ff634480/i2c0_pins3:phandle = <0xb4>
+/pinctrl@ff634480/i2c0_pins3/mux {
+/pinctrl@ff634480/i2c0_pins3/mux:groups = "i2c0_sda_z7","i2c0_sck_z8"
+/pinctrl@ff634480/i2c0_pins3/mux:function = "i2c0"
+/pinctrl@ff634480/i2c0_pins3/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c0_pins3/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c1_pins1 {
+/pinctrl@ff634480/i2c1_pins1:phandle = <0xb5>
+/pinctrl@ff634480/i2c1_pins1/mux {
+/pinctrl@ff634480/i2c1_pins1/mux:groups = "i2c1_sda_x","i2c1_sck_x"
+/pinctrl@ff634480/i2c1_pins1/mux:function = "i2c1"
+/pinctrl@ff634480/i2c1_pins1/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c1_pins1/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c1_pins2 {
+/pinctrl@ff634480/i2c1_pins2:phandle = <0xb6>
+/pinctrl@ff634480/i2c1_pins2/mux {
+/pinctrl@ff634480/i2c1_pins2/mux:groups = "i2c1_sda_h2","i2c1_sck_h3"
+/pinctrl@ff634480/i2c1_pins2/mux:function = "i2c1"
+/pinctrl@ff634480/i2c1_pins2/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c1_pins2/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c1_pins3 {
+/pinctrl@ff634480/i2c1_pins3:phandle = <0xb7>
+/pinctrl@ff634480/i2c1_pins3/mux {
+/pinctrl@ff634480/i2c1_pins3/mux:groups = "i2c1_sda_h6","i2c1_sck_h7"
+/pinctrl@ff634480/i2c1_pins3/mux:function = "i2c1"
+/pinctrl@ff634480/i2c1_pins3/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c1_pins3/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c2_pins1 {
+/pinctrl@ff634480/i2c2_pins1:phandle = <0xb8>
+/pinctrl@ff634480/i2c2_pins1/mux {
+/pinctrl@ff634480/i2c2_pins1/mux:groups = "i2c2_sda_x","i2c2_sck_x"
+/pinctrl@ff634480/i2c2_pins1/mux:function = "i2c2"
+/pinctrl@ff634480/i2c2_pins1/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c2_pins1/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c2_pins2 {
+/pinctrl@ff634480/i2c2_pins2:phandle = <0xb9>
+/pinctrl@ff634480/i2c2_pins2/mux {
+/pinctrl@ff634480/i2c2_pins2/mux:groups = "i2c2_sda_z","i2c2_sck_z"
+/pinctrl@ff634480/i2c2_pins2/mux:function = "i2c2"
+/pinctrl@ff634480/i2c2_pins2/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c2_pins2/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c3_pins1 {
+/pinctrl@ff634480/i2c3_pins1:phandle = <0x4a>
+/pinctrl@ff634480/i2c3_pins1/mux {
+/pinctrl@ff634480/i2c3_pins1/mux:groups = "i2c3_sda_h","i2c3_sck_h"
+/pinctrl@ff634480/i2c3_pins1/mux:function = "i2c3"
+/pinctrl@ff634480/i2c3_pins1/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c3_pins1/mux:drive-strength = <0x2>
+/pinctrl@ff634480/i2c3_pins2 {
+/pinctrl@ff634480/i2c3_pins2:phandle = <0x32>
+/pinctrl@ff634480/i2c3_pins2/mux {
+/pinctrl@ff634480/i2c3_pins2/mux:groups = "i2c3_sda_a","i2c3_sck_a"
+/pinctrl@ff634480/i2c3_pins2/mux:function = "i2c3"
+/pinctrl@ff634480/i2c3_pins2/mux:bias-pull-up = len=0
+/pinctrl@ff634480/i2c3_pins2/mux:drive-strength = <0x2>
+/pinctrl@ff634480/pwm_a {
+/pinctrl@ff634480/pwm_a:phandle = <0xba>
+/pinctrl@ff634480/pwm_a/mux {
+/pinctrl@ff634480/pwm_a/mux:groups = "pwm_a"
+/pinctrl@ff634480/pwm_a/mux:function = "pwm_a"
+/pinctrl@ff634480/pwm_b_pins1 {
+/pinctrl@ff634480/pwm_b_pins1:phandle = <0xbb>
+/pinctrl@ff634480/pwm_b_pins1/mux {
+/pinctrl@ff634480/pwm_b_pins1/mux:groups = "pwm_b_x7"
+/pinctrl@ff634480/pwm_b_pins1/mux:function = "pwm_b"
+/pinctrl@ff634480/pwm_b_pins2 {
+/pinctrl@ff634480/pwm_b_pins2:phandle = <0xbc>
+/pinctrl@ff634480/pwm_b_pins2/mux {
+/pinctrl@ff634480/pwm_b_pins2/mux:groups = "pwm_b_x19"
+/pinctrl@ff634480/pwm_b_pins2/mux:function = "pwm_b"
+/pinctrl@ff634480/pwm_b_pins3 {
+/pinctrl@ff634480/pwm_b_pins3:phandle = <0xbd>
+/pinctrl@ff634480/pwm_b_pins3/mux {
+/pinctrl@ff634480/pwm_b_pins3/mux:groups = "pwm_b_h"
+/pinctrl@ff634480/pwm_b_pins3/mux:function = "pwm_b"
+/pinctrl@ff634480/pwm_b_pins4 {
+/pinctrl@ff634480/pwm_b_pins4:phandle = <0xbe>
+/pinctrl@ff634480/pwm_b_pins4/mux {
+/pinctrl@ff634480/pwm_b_pins4/mux:groups = "pwm_b_z0"
+/pinctrl@ff634480/pwm_b_pins4/mux:function = "pwm_b"
+/pinctrl@ff634480/pwm_b_pins5 {
+/pinctrl@ff634480/pwm_b_pins5:phandle = <0xbf>
+/pinctrl@ff634480/pwm_b_pins5/mux {
+/pinctrl@ff634480/pwm_b_pins5/mux:groups = "pwm_b_z13"
+/pinctrl@ff634480/pwm_b_pins5/mux:function = "pwm_b"
+/pinctrl@ff634480/pwm_c_pins1 {
+/pinctrl@ff634480/pwm_c_pins1:phandle = <0xc0>
+/pinctrl@ff634480/pwm_c_pins1/mux {
+/pinctrl@ff634480/pwm_c_pins1/mux:groups = "pwm_c_c4"
+/pinctrl@ff634480/pwm_c_pins1/mux:function = "pwm_c"
+/pinctrl@ff634480/pwm_c_pins2 {
+/pinctrl@ff634480/pwm_c_pins2:phandle = <0xc1>
+/pinctrl@ff634480/pwm_c_pins2/mux {
+/pinctrl@ff634480/pwm_c_pins2/mux:groups = "pwm_c_x5"
+/pinctrl@ff634480/pwm_c_pins2/mux:function = "pwm_c"
+/pinctrl@ff634480/pwm_c_pins3 {
+/pinctrl@ff634480/pwm_c_pins3:phandle = <0xc2>
+/pinctrl@ff634480/pwm_c_pins3/mux {
+/pinctrl@ff634480/pwm_c_pins3/mux:groups = "pwm_c_x8"
+/pinctrl@ff634480/pwm_c_pins3/mux:function = "pwm_c"
+/pinctrl@ff634480/pwm_c_pins4 {
+/pinctrl@ff634480/pwm_c_pins4:phandle = <0xc3>
+/pinctrl@ff634480/pwm_c_pins4/mux {
+/pinctrl@ff634480/pwm_c_pins4/mux:groups = "pwm_c_z"
+/pinctrl@ff634480/pwm_c_pins4/mux:function = "pwm_c"
+/pinctrl@ff634480/pwm_d_pins1 {
+/pinctrl@ff634480/pwm_d_pins1:phandle = <0xc4>
+/pinctrl@ff634480/pwm_d_pins1/mux {
+/pinctrl@ff634480/pwm_d_pins1/mux:groups = "pwm_d_x3"
+/pinctrl@ff634480/pwm_d_pins1/mux:function = "pwm_d"
+/pinctrl@ff634480/pwm_d_pins2 {
+/pinctrl@ff634480/pwm_d_pins2:phandle = <0x31>
+/pinctrl@ff634480/pwm_d_pins2/mux {
+/pinctrl@ff634480/pwm_d_pins2/mux:groups = "pwm_d_x6"
+/pinctrl@ff634480/pwm_d_pins2/mux:function = "pwm_d"
+/pinctrl@ff634480/pwm_d_pins3 {
+/pinctrl@ff634480/pwm_d_pins3:phandle = <0xc5>
+/pinctrl@ff634480/pwm_d_pins3/mux {
+/pinctrl@ff634480/pwm_d_pins3/mux:groups = "pwm_d_z"
+/pinctrl@ff634480/pwm_d_pins3/mux:function = "pwm_d"
+/pinctrl@ff634480/pwm_d_pins4 {
+/pinctrl@ff634480/pwm_d_pins4:phandle = <0xc6>
+/pinctrl@ff634480/pwm_d_pins4/mux {
+/pinctrl@ff634480/pwm_d_pins4/mux:groups = "pwm_d_a4"
+/pinctrl@ff634480/pwm_d_pins4/mux:function = "pwm_d"
+/pinctrl@ff634480/pwm_e {
+/pinctrl@ff634480/pwm_e:phandle = <0x6d>
+/pinctrl@ff634480/pwm_e/mux {
+/pinctrl@ff634480/pwm_e/mux:groups = "pwm_e"
+/pinctrl@ff634480/pwm_e/mux:function = "pwm_e"
+/pinctrl@ff634480/pwm_f_pins1 {
+/pinctrl@ff634480/pwm_f_pins1:phandle = <0xc7>
+/pinctrl@ff634480/pwm_f_pins1/mux {
+/pinctrl@ff634480/pwm_f_pins1/mux:groups = "pwm_f_x"
+/pinctrl@ff634480/pwm_f_pins1/mux:function = "pwm_f"
+/pinctrl@ff634480/pwm_f_pins2 {
+/pinctrl@ff634480/pwm_f_pins2:phandle = <0xc8>
+/pinctrl@ff634480/pwm_f_pins2/mux {
+/pinctrl@ff634480/pwm_f_pins2/mux:groups = "pwm_f_h"
+/pinctrl@ff634480/pwm_f_pins2/mux:function = "pwm_f"
+/pinctrl@ff634480/pwm_f_pins3 {
+/pinctrl@ff634480/pwm_f_pins3:phandle = <0xc9>
+/pinctrl@ff634480/pwm_f_pins3/mux {
+/pinctrl@ff634480/pwm_f_pins3/mux:groups = "pwm_f_z"
+/pinctrl@ff634480/pwm_f_pins3/mux:function = "pwm_f"
+/pinctrl@ff634480/pwm_f_pins4 {
+/pinctrl@ff634480/pwm_f_pins4:phandle = <0xca>
+/pinctrl@ff634480/pwm_f_pins4/mux {
+/pinctrl@ff634480/pwm_f_pins4/mux:groups = "pwm_f_a11"
+/pinctrl@ff634480/pwm_f_pins4/mux:function = "pwm_f"
+/pinctrl@ff634480/spicc0_pins_x {
+/pinctrl@ff634480/spicc0_pins_x:phandle = <0xcb>
+/pinctrl@ff634480/spicc0_pins_x/mux {
+/pinctrl@ff634480/spicc0_pins_x/mux:groups = "spi0_mosi_x","spi0_miso_x","spi0_clk_x"
+/pinctrl@ff634480/spicc0_pins_x/mux:function = "spi0"
+/pinctrl@ff634480/spicc0_pins_x/mux:drive-strength = <0x1>
+/pinctrl@ff634480/spicc1_pins {
+/pinctrl@ff634480/spicc1_pins:phandle = <0xcc>
+/pinctrl@ff634480/spicc1_pins/mux {
+/pinctrl@ff634480/spicc1_pins/mux:groups = "spi1_mosi","spi1_miso","spi1_clk"
+/pinctrl@ff634480/spicc1_pins/mux:function = "spi1"
+/pinctrl@ff634480/spicc1_pins/mux:drive-strength = <0x1>
+/pinctrl@ff634480/a_uart {
+/pinctrl@ff634480/a_uart:phandle = <0x43>
+/pinctrl@ff634480/a_uart/mux {
+/pinctrl@ff634480/a_uart/mux:groups = "uart_tx_a","uart_rx_a","uart_cts_a","uart_rts_a"
+/pinctrl@ff634480/a_uart/mux:function = "uart_a"
+/pinctrl@ff634480/b_uart {
+/pinctrl@ff634480/b_uart:phandle = <0x44>
+/pinctrl@ff634480/b_uart/mux {
+/pinctrl@ff634480/b_uart/mux:groups = "uart_tx_b","uart_rx_b"
+/pinctrl@ff634480/b_uart/mux:function = "uart_b"
+/pinctrl@ff634480/c_uart {
+/pinctrl@ff634480/c_uart:phandle = <0x45>
+/pinctrl@ff634480/c_uart/mux {
+/pinctrl@ff634480/c_uart/mux:groups = "uart_tx_c","uart_rx_c"
+/pinctrl@ff634480/c_uart/mux:function = "uart_c"
+/pinctrl@ff634480/hdmitx_hpd {
+/pinctrl@ff634480/hdmitx_hpd:phandle = <0x47>
+/pinctrl@ff634480/hdmitx_hpd/mux {
+/pinctrl@ff634480/hdmitx_hpd/mux:groups = "hdmitx_hpd_in"
+/pinctrl@ff634480/hdmitx_hpd/mux:function = "hdmitx"
+/pinctrl@ff634480/hdmitx_hpd/mux:bias-disable = len=0
+/pinctrl@ff634480/hdmitx_hpd_gpio {
+/pinctrl@ff634480/hdmitx_hpd_gpio:phandle = <0x49>
+/pinctrl@ff634480/hdmitx_hpd_gpio/mux {
+/pinctrl@ff634480/hdmitx_hpd_gpio/mux:groups = "GPIOH_1"
+/pinctrl@ff634480/hdmitx_hpd_gpio/mux:function = "gpio_periphs"
+/pinctrl@ff634480/hdmitx_hpd_gpio/mux:bias-disable = len=0
+/pinctrl@ff634480/hdmitx_ddc {
+/pinctrl@ff634480/hdmitx_ddc:phandle = <0x48>
+/pinctrl@ff634480/hdmitx_ddc/mux {
+/pinctrl@ff634480/hdmitx_ddc/mux:groups = "hdmitx_sda","hdmitx_sck"
+/pinctrl@ff634480/hdmitx_ddc/mux:function = "hdmitx"
+/pinctrl@ff634480/hdmitx_ddc/mux:bias-disable = len=0
+/pinctrl@ff634480/ee_ceca {
+/pinctrl@ff634480/ee_ceca:phandle = <0x4c>
+/pinctrl@ff634480/ee_ceca/mux {
+/pinctrl@ff634480/ee_ceca/mux:groups = "cec_ao_a_ee"
+/pinctrl@ff634480/ee_ceca/mux:function = "cec_ao_ee"
+/pinctrl@ff634480/ee_cecb {
+/pinctrl@ff634480/ee_cecb:phandle = <0x4d>
+/pinctrl@ff634480/ee_cecb/mux {
+/pinctrl@ff634480/ee_cecb/mux:groups = "cec_ao_b_ee"
+/pinctrl@ff634480/ee_cecb/mux:function = "cec_ao_ee"
+/pinctrl@ff634480/internal_eth_pins {
+/pinctrl@ff634480/internal_eth_pins:phandle = <0xcd>
+/pinctrl@ff634480/internal_eth_pins/mux {
+/pinctrl@ff634480/internal_eth_pins/mux:groups = "eth_link_led","eth_act_led"
+/pinctrl@ff634480/internal_eth_pins/mux:function = "eth"
+/pinctrl@ff634480/external_eth_pins {
+/pinctrl@ff634480/external_eth_pins:phandle = <0x29>
+/pinctrl@ff634480/external_eth_pins/mux {
+/pinctrl@ff634480/external_eth_pins/mux:groups = "eth_mdio","eth_mdc","eth_rgmii_rx_clk","eth_rx_dv","eth_rxd0","eth_rxd1","eth_rxd2_rgmii","eth_rxd3_rgmii","eth_rgmii_tx_clk","eth_txd0","eth_txd1","eth_txd2_rgmii","eth_txd3_rgmii"
+/pinctrl@ff634480/external_eth_pins/mux:function = "eth"
+/pinctrl@ff634480/external_eth_pins/mux:drive-strength = <0x3>
+/pinctrl@ff634480/irblaster_pins2 {
+/pinctrl@ff634480/irblaster_pins2:phandle = <0xce>
+/pinctrl@ff634480/irblaster_pins2/mux {
+/pinctrl@ff634480/irblaster_pins2/mux:groups = "remote_out_h"
+/pinctrl@ff634480/irblaster_pins2/mux:function = "remote_out"
+/pinctrl@ff634480/irblaster_pins3 {
+/pinctrl@ff634480/irblaster_pins3:phandle = <0xcf>
+/pinctrl@ff634480/irblaster_pins3/mux {
+/pinctrl@ff634480/irblaster_pins3/mux:groups = "remote_out_z"
+/pinctrl@ff634480/irblaster_pins3/mux:function = "remote_out"
+/pinctrl@ff634480/jtag_apee_pin {
+/pinctrl@ff634480/jtag_apee_pin:phandle = <0x30>
+/pinctrl@ff634480/jtag_apee_pin/mux {
+/pinctrl@ff634480/jtag_apee_pin/mux:groups = "jtag_b_tdi","jtag_b_tdo","jtag_b_clk","jtag_b_tms"
+/pinctrl@ff634480/jtag_apee_pin/mux:function = "jtag_b"
+/pinctrl@ff634480/tdmout_a {
+/pinctrl@ff634480/tdmout_a:phandle = <0x37>
+/pinctrl@ff634480/tdmout_a/mux {
+/pinctrl@ff634480/tdmout_a/mux:groups = "tdma_sclk","tdma_fs","tdma_dout0"
+/pinctrl@ff634480/tdmout_a/mux:function = "tdma_out"
+/pinctrl@ff634480/tdmin_a {
+/pinctrl@ff634480/tdmin_a:phandle = <0x38>
+/pinctrl@ff634480/tdmin_a/mux {
+/pinctrl@ff634480/tdmin_a/mux:groups = "tdma_din1"
+/pinctrl@ff634480/tdmin_a/mux:function = "tdma_in"
+/pinctrl@ff634480/tdmb_mclk {
+/pinctrl@ff634480/tdmb_mclk:phandle = <0x39>
+/pinctrl@ff634480/tdmb_mclk/mux {
+/pinctrl@ff634480/tdmb_mclk/mux:groups = "mclk0_a"
+/pinctrl@ff634480/tdmb_mclk/mux:function = "mclk0"
+/pinctrl@ff634480/tdmb_mclk/mux:drive-strength = <0x2>
+/pinctrl@ff634480/tdmout_b {
+/pinctrl@ff634480/tdmout_b:phandle = <0x3a>
+/pinctrl@ff634480/tdmout_b/mux {
+/pinctrl@ff634480/tdmout_b/mux:groups = "tdmb_sclk","tdmb_fs","tdmb_dout0"
+/pinctrl@ff634480/tdmout_b/mux:function = "tdmb_out"
+/pinctrl@ff634480/tdmout_b/mux:drive-strength = <0x2>
+/pinctrl@ff634480/tdmin_b {
+/pinctrl@ff634480/tdmin_b:phandle = <0x3b>
+/pinctrl@ff634480/tdmin_b/mux {
+/pinctrl@ff634480/tdmin_b/mux:groups = "tdmb_din1"
+/pinctrl@ff634480/tdmin_b/mux:function = "tdmb_in"
+/pinctrl@ff634480/tdmin_b/mux:drive-strength = <0x2>
+/pinctrl@ff634480/spdifout {
+/pinctrl@ff634480/spdifout:phandle = <0x3c>
+/pinctrl@ff634480/spdifout/mux {
+/pinctrl@ff634480/spdifout/mux:groups = "spdif_out_a11"
+/pinctrl@ff634480/spdifout/mux:function = "spdif_out"
+/pinctrl@ff634480/spdifout_a_mute {
+/pinctrl@ff634480/spdifout_a_mute:phandle = <0x3d>
+/pinctrl@ff634480/spdifout_a_mute/mux {
+/pinctrl@ff634480/spdifout_a_mute/mux:groups = "GPIOA_11"
+/pinctrl@ff634480/spdifout_a_mute/mux:function = "gpio_periphs"
+/audio_data {
+/audio_data:compatible = "amlogic, audio_data"
+/audio_data:query_licence_cmd = <0x82000050>
+/audio_data:status = "okay"
+/audio_data:phandle = <0xd0>
+/dwc3@ff500000 {
+/dwc3@ff500000:compatible = "synopsys, dwc3"
+/dwc3@ff500000:status = "okay"
+/dwc3@ff500000:reg = <0xff500000 0x100000>
+/dwc3@ff500000:interrupts = <0x0 0x1e 0x4>
+/dwc3@ff500000:usb-phy = <0x2a 0x2b>
+/dwc3@ff500000:cpu-type = "gxl"
+/dwc3@ff500000:clock-src = "usb3.0"
+/dwc3@ff500000:clocks = <0x13 0x41>
+/dwc3@ff500000:clock-names = "dwc_general"
+/dwc3@ff500000:phandle = <0xd1>
+/usb2phy@ffe09000 {
+/usb2phy@ffe09000:compatible = "amlogic, amlogic-new-usb2-v2"
+/usb2phy@ffe09000:status = "okay"
+/usb2phy@ffe09000:reg = <0xffe09000 0x80 0xffd01008 0x100 0xff636000 0x2000 0xff63a000 0x2000>
+/usb2phy@ffe09000:pll-setting-1 = <0x9400414>
+/usb2phy@ffe09000:pll-setting-2 = <0x927e0000>
+/usb2phy@ffe09000:pll-setting-3 = <0xac5f69e5>
+/usb2phy@ffe09000:pll-setting-4 = <0xfe18>
+/usb2phy@ffe09000:pll-setting-5 = <0x8000fff>
+/usb2phy@ffe09000:pll-setting-6 = <0x78000>
+/usb2phy@ffe09000:pll-setting-7 = <0xe0004>
+/usb2phy@ffe09000:pll-setting-8 = <0xe000c>
+/usb2phy@ffe09000:portnum = <0x2>
+/usb2phy@ffe09000:gpio-vbus-power = "GPIOA_8"
+/usb2phy@ffe09000:gpios = <0x2c 0x3a 0x0>
+/usb2phy@ffe09000:phandle = <0x2a>
+/usb3phy@ffe09080 {
+/usb3phy@ffe09080:compatible = "amlogic, amlogic-new-usb3-v2"
+/usb3phy@ffe09080:status = "okay"
+/usb3phy@ffe09080:reg = <0xffe09080 0x20>
+/usb3phy@ffe09080:phy-reg = <0xff646000>
+/usb3phy@ffe09080:phy-reg-size = <0x2000>
+/usb3phy@ffe09080:usb2-phy-reg = <0xffe09000>
+/usb3phy@ffe09080:usb2-phy-reg-size = <0x80>
+/usb3phy@ffe09080:interrupts = <0x0 0x10 0x4>
+/usb3phy@ffe09080:clocks = <0x13 0x18>
+/usb3phy@ffe09080:clock-names = "pcie_refpll"
+/usb3phy@ffe09080:portnum = <0x1>
+/usb3phy@ffe09080:otg = <0x1>
+/usb3phy@ffe09080:default-host = len=0
+/usb3phy@ffe09080:gpio-vbus-power = "GPIOAO_7"
+/usb3phy@ffe09080:gpios = <0x2d 0x7 0x0>
+/usb3phy@ffe09080:phandle = <0x2b>
+/dwc2_a@ff400000 {
+/dwc2_a@ff400000:compatible = "amlogic, dwc2"
+/dwc2_a@ff400000:status = "okay"
+/dwc2_a@ff400000:device_name = "dwc2_a"
+/dwc2_a@ff400000:reg = <0xff400000 0x40000>
+/dwc2_a@ff400000:interrupts = <0x0 0x1f 0x4>
+/dwc2_a@ff400000:pl-periph-id = <0x0>
+/dwc2_a@ff400000:clock-src = "usb0"
+/dwc2_a@ff400000:port-id = <0x0>
+/dwc2_a@ff400000:port-type = <0x2>
+/dwc2_a@ff400000:port-speed = <0x0>
+/dwc2_a@ff400000:port-config = <0x0>
+/dwc2_a@ff400000:port-dma = <0x0>
+/dwc2_a@ff400000:port-id-mode = <0x0>
+/dwc2_a@ff400000:usb-fifo = <0x2d8>
+/dwc2_a@ff400000:cpu-type = "v2"
+/dwc2_a@ff400000:phy-reg = <0xffe09000>
+/dwc2_a@ff400000:phy-reg-size = <0xa0>
+/dwc2_a@ff400000:phy-interface = <0x0>
+/dwc2_a@ff400000:clocks = <0x13 0x41 0x13 0x49>
+/dwc2_a@ff400000:clock-names = "usb_general","usb1"
+/dwc2_a@ff400000:controller-type = <0x3>
+/dwc2_a@ff400000:phandle = <0xd2>
+/watchdog@0xffd0f0d0 {
+/watchdog@0xffd0f0d0:compatible = "amlogic, meson-wdt"
+/watchdog@0xffd0f0d0:status = "okay"
+/watchdog@0xffd0f0d0:default_timeout = <0xa>
+/watchdog@0xffd0f0d0:reset_watchdog_method = <0x1>
+/watchdog@0xffd0f0d0:reset_watchdog_time = <0x2>
+/watchdog@0xffd0f0d0:shutdown_timeout = <0xa>
+/watchdog@0xffd0f0d0:firmware_timeout = <0x6>
+/watchdog@0xffd0f0d0:suspend_timeout = <0x6>
+/watchdog@0xffd0f0d0:reg = <0xffd0f0d0 0x10>
+/watchdog@0xffd0f0d0:clock-names = "xtal"
+/watchdog@0xffd0f0d0:clocks = <0x2e>
+/watchdog@0xffd0f0d0:phandle = <0xd3>
+/jtag {
+/jtag:compatible = "amlogic, jtag"
+/jtag:status = "okay"
+/jtag:select = "disable"
+/jtag:pinctrl-names = "jtag_apao_pins","jtag_apee_pins"
+/jtag:pinctrl-0 = <0x2f>
+/jtag:pinctrl-1 = <0x30>
+/saradc {
+/saradc:compatible = "amlogic,meson-g12a-saradc"
+/saradc:status = "okay"
+/saradc:#io-channel-cells = <0x1>
+/saradc:clocks = <0x2e 0x13 0x105>
+/saradc:clock-names = "xtal","saradc_clk"
+/saradc:interrupts = <0x0 0xc8 0x1>
+/saradc:reg = <0xff809000 0x48>
+/saradc:forceupdate,key-adc-min = <0x0>
+/saradc:forceupdate,key-adc-max = <0x15e>
+/saradc:forceupdate,key-delay = <0x2>
+/saradc:phandle = <0x70>
+/p_tsensor@ff634594 {
+/p_tsensor@ff634594:compatible = "amlogic, r1p1-tsensor"
+/p_tsensor@ff634594:device_name = "meson-pthermal"
+/p_tsensor@ff634594:status = "okay"
+/p_tsensor@ff634594:reg = <0xff634800 0x50 0xff800268 0x4>
+/p_tsensor@ff634594:cal_type = <0x1>
+/p_tsensor@ff634594:cal_a = <0x144>
+/p_tsensor@ff634594:cal_b = <0x1a8>
+/p_tsensor@ff634594:cal_c = <0xc57>
+/p_tsensor@ff634594:cal_d = <0x24c3>
+/p_tsensor@ff634594:rtemp = <0x1c138>
+/p_tsensor@ff634594:interrupts = <0x0 0x23 0x0>
+/p_tsensor@ff634594:clocks = <0x13 0xd6>
+/p_tsensor@ff634594:clock-names = "ts_comp"
+/p_tsensor@ff634594:#thermal-sensor-cells = <0x1>
+/p_tsensor@ff634594:phandle = <0x5f>
+/d_tsensor@ff800228 {
+/d_tsensor@ff800228:compatible = "amlogic, r1p1-tsensor"
+/d_tsensor@ff800228:device_name = "meson-dthermal"
+/d_tsensor@ff800228:status = "okay"
+/d_tsensor@ff800228:reg = <0xff634c00 0x50 0xff800230 0x4>
+/d_tsensor@ff800228:cal_type = <0x1>
+/d_tsensor@ff800228:cal_a = <0x144>
+/d_tsensor@ff800228:cal_b = <0x1a8>
+/d_tsensor@ff800228:cal_c = <0xc57>
+/d_tsensor@ff800228:cal_d = <0x24c3>
+/d_tsensor@ff800228:rtemp = <0x1c138>
+/d_tsensor@ff800228:interrupts = <0x0 0x24 0x0>
+/d_tsensor@ff800228:clocks = <0x13 0xd6>
+/d_tsensor@ff800228:clock-names = "ts_comp"
+/d_tsensor@ff800228:#thermal-sensor-cells = <0x1>
+/d_tsensor@ff800228:phandle = <0x66>
+/ram-dump {
+/ram-dump:compatible = "amlogic, ram_dump"
+/ram-dump:status = "okay"
+/ram-dump:reg = <0xff6345e0 0x4>
+/ram-dump:reg-names = "PREG_STICKY_REG8"
+/ram-dump:store_device = "data"
+/soc {
+/soc:compatible = "simple-bus"
+/soc:#address-cells = <0x1>
+/soc:#size-cells = <0x1>
+/soc:ranges = len=0
+/soc/cbus@ffd00000 {
+/soc/cbus@ffd00000:compatible = "simple-bus"
+/soc/cbus@ffd00000:reg = <0xffd00000 0x26000>
+/soc/cbus@ffd00000:#address-cells = <0x1>
+/soc/cbus@ffd00000:#size-cells = <0x1>
+/soc/cbus@ffd00000:ranges = <0x0 0xffd00000 0x26000>
+/soc/cbus@ffd00000:phandle = <0xd4>
+/soc/cbus@ffd00000/interrupt-controller@f080 {
+/soc/cbus@ffd00000/interrupt-controller@f080:compatible = "amlogic,meson-gpio-intc","amlogic,meson-g12a-gpio-intc"
+/soc/cbus@ffd00000/interrupt-controller@f080:reg = <0xf080 0x10>
+/soc/cbus@ffd00000/interrupt-controller@f080:interrupt-controller = len=0
+/soc/cbus@ffd00000/interrupt-controller@f080:#interrupt-cells = <0x2>
+/soc/cbus@ffd00000/interrupt-controller@f080:amlogic,channel-interrupts = <0x40 0x41 0x42 0x43 0x44 0x45 0x46 0x47>
+/soc/cbus@ffd00000/interrupt-controller@f080:status = "okay"
+/soc/cbus@ffd00000/interrupt-controller@f080:phandle = <0xd5>
+/soc/cbus@ffd00000/meson_clk_msr {
+/soc/cbus@ffd00000/meson_clk_msr:compatible = "amlogic, gxl_measure"
+/soc/cbus@ffd00000/meson_clk_msr:reg = <0x18004 0x4 0x1800c 0x4>
+/soc/cbus@ffd00000/pwm@1b000 {
+/soc/cbus@ffd00000/pwm@1b000:compatible = "amlogic,g12b-ee-pwm"
+/soc/cbus@ffd00000/pwm@1b000:reg = <0x1b000 0x20>
+/soc/cbus@ffd00000/pwm@1b000:#pwm-cells = <0x3>
+/soc/cbus@ffd00000/pwm@1b000:clocks = <0x2e 0x2e 0x2e 0x2e>
+/soc/cbus@ffd00000/pwm@1b000:clock-names = "clkin0","clkin1","clkin2","clkin3"
+/soc/cbus@ffd00000/pwm@1b000:status = "okay"
+/soc/cbus@ffd00000/pwm@1b000:phandle = <0x6a>
+/soc/cbus@ffd00000/pwm@1a000 {
+/soc/cbus@ffd00000/pwm@1a000:compatible = "amlogic,g12b-ee-pwm"
+/soc/cbus@ffd00000/pwm@1a000:reg = <0x1a000 0x20>
+/soc/cbus@ffd00000/pwm@1a000:#pwm-cells = <0x3>
+/soc/cbus@ffd00000/pwm@1a000:clocks = <0x2e 0x2e 0x2e 0x2e>
+/soc/cbus@ffd00000/pwm@1a000:clock-names = "clkin0","clkin1","clkin2","clkin3"
+/soc/cbus@ffd00000/pwm@1a000:status = "disabled"
+/soc/cbus@ffd00000/pwm@1a000:pinctrl-names = "default"
+/soc/cbus@ffd00000/pwm@1a000:pinctrl-0 = <0x31>
+/soc/cbus@ffd00000/pwm@1a000:phandle = <0xd6>
+/soc/cbus@ffd00000/pwm@19000 {
+/soc/cbus@ffd00000/pwm@19000:compatible = "amlogic,g12b-ee-pwm"
+/soc/cbus@ffd00000/pwm@19000:reg = <0x19000 0x20>
+/soc/cbus@ffd00000/pwm@19000:#pwm-cells = <0x3>
+/soc/cbus@ffd00000/pwm@19000:clocks = <0x2e 0x2e 0x2e 0x2e>
+/soc/cbus@ffd00000/pwm@19000:clock-names = "clkin0","clkin1","clkin2","clkin3"
+/soc/cbus@ffd00000/pwm@19000:status = "okay"
+/soc/cbus@ffd00000/pwm@19000:phandle = <0x6f>
+/soc/cbus@ffd00000/i2c@1f000 {
+/soc/cbus@ffd00000/i2c@1f000:compatible = "amlogic,meson-g12b-i2c"
+/soc/cbus@ffd00000/i2c@1f000:status = "disabled"
+/soc/cbus@ffd00000/i2c@1f000:reg = <0x1f000 0x20>
+/soc/cbus@ffd00000/i2c@1f000:interrupts = <0x0 0x15 0x1 0x0 0x5b 0x1>
+/soc/cbus@ffd00000/i2c@1f000:#address-cells = <0x1>
+/soc/cbus@ffd00000/i2c@1f000:#size-cells = <0x0>
+/soc/cbus@ffd00000/i2c@1f000:clocks = <0x13 0x2a>
+/soc/cbus@ffd00000/i2c@1f000:clock-names = "clk_i2c"
+/soc/cbus@ffd00000/i2c@1f000:phandle = <0xd7>
+/soc/cbus@ffd00000/i2c@1e000 {
+/soc/cbus@ffd00000/i2c@1e000:compatible = "amlogic,meson-g12b-i2c"
+/soc/cbus@ffd00000/i2c@1e000:status = "disabled"
+/soc/cbus@ffd00000/i2c@1e000:reg = <0x1e000 0x20>
+/soc/cbus@ffd00000/i2c@1e000:interrupts = <0x0 0xd6 0x1 0x0 0x5c 0x1>
+/soc/cbus@ffd00000/i2c@1e000:#address-cells = <0x1>
+/soc/cbus@ffd00000/i2c@1e000:#size-cells = <0x0>
+/soc/cbus@ffd00000/i2c@1e000:clocks = <0x13 0x2a>
+/soc/cbus@ffd00000/i2c@1e000:clock-names = "clk_i2c"
+/soc/cbus@ffd00000/i2c@1e000:phandle = <0xd8>
+/soc/cbus@ffd00000/i2c@1d000 {
+/soc/cbus@ffd00000/i2c@1d000:compatible = "amlogic,meson-g12b-i2c"
+/soc/cbus@ffd00000/i2c@1d000:status = "disabled"
+/soc/cbus@ffd00000/i2c@1d000:reg = <0x1d000 0x20>
+/soc/cbus@ffd00000/i2c@1d000:interrupts = <0x0 0xd7 0x1 0x0 0x5e 0x1>
+/soc/cbus@ffd00000/i2c@1d000:#address-cells = <0x1>
+/soc/cbus@ffd00000/i2c@1d000:#size-cells = <0x0>
+/soc/cbus@ffd00000/i2c@1d000:clocks = <0x13 0x2a>
+/soc/cbus@ffd00000/i2c@1d000:clock-names = "clk_i2c"
+/soc/cbus@ffd00000/i2c@1d000:phandle = <0xd9>
+/soc/cbus@ffd00000/i2c@1c000 {
+/soc/cbus@ffd00000/i2c@1c000:compatible = "amlogic,meson-g12b-i2c"
+/soc/cbus@ffd00000/i2c@1c000:status = "okay"
+/soc/cbus@ffd00000/i2c@1c000:reg = <0x1c000 0x20>
+/soc/cbus@ffd00000/i2c@1c000:interrupts = <0x0 0x27 0x1 0x0 0x5f 0x1>
+/soc/cbus@ffd00000/i2c@1c000:#address-cells = <0x1>
+/soc/cbus@ffd00000/i2c@1c000:#size-cells = <0x0>
+/soc/cbus@ffd00000/i2c@1c000:clocks = <0x13 0x2a>
+/soc/cbus@ffd00000/i2c@1c000:clock-names = "clk_i2c"
+/soc/cbus@ffd00000/i2c@1c000:pinctrl-names = "default"
+/soc/cbus@ffd00000/i2c@1c000:pinctrl-0 = <0x32>
+/soc/cbus@ffd00000/i2c@1c000:clock-frequency = <0x186a0>
+/soc/cbus@ffd00000/i2c@1c000:phandle = <0xda>
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a {
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:compatible = "realtek,rt5651"
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:#sound-dai-cells = <0x0>
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:reg = <0x1a>
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:status = "okay"
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:realtek,dmic-en = "false"
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:realtek,in2-differential = "false"
+/soc/cbus@ffd00000/i2c@1c000/rt5651@1a:phandle = <0x90>
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51 {
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51:compatible = "haoyu,hym8563"
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51:reg = <0x51>
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51:#clock-cells = <0x0>
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51:clock-frequency = <0x8000>
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51:clock-output-names = "xin32k"
+/soc/cbus@ffd00000/i2c@1c000/hym8563@51:phandle = <0xdb>
+/soc/cbus@ffd00000/spi@13000 {
+/soc/cbus@ffd00000/spi@13000:compatible = "amlogic,meson-g12b-spicc","amlogic,meson-g12a-spicc"
+/soc/cbus@ffd00000/spi@13000:reg = <0x13000 0x44>
+/soc/cbus@ffd00000/spi@13000:interrupts = <0x0 0x51 0x4>
+/soc/cbus@ffd00000/spi@13000:clocks = <0x13 0x29 0x13 0xd1>
+/soc/cbus@ffd00000/spi@13000:clock-names = "core","comp"
+/soc/cbus@ffd00000/spi@13000:#address-cells = <0x1>
+/soc/cbus@ffd00000/spi@13000:#size-cells = <0x0>
+/soc/cbus@ffd00000/spi@13000:status = "disabled"
+/soc/cbus@ffd00000/spi@13000:phandle = <0xdc>
+/soc/cbus@ffd00000/spi@15000 {
+/soc/cbus@ffd00000/spi@15000:compatible = "amlogic,meson-g12b-spicc","amlogic,meson-g12a-spicc"
+/soc/cbus@ffd00000/spi@15000:reg = <0x15000 0x44>
+/soc/cbus@ffd00000/spi@15000:interrupts = <0x0 0x5a 0x4>
+/soc/cbus@ffd00000/spi@15000:clocks = <0x13 0x2f 0x13 0xd5>
+/soc/cbus@ffd00000/spi@15000:clock-names = "core","comp"
+/soc/cbus@ffd00000/spi@15000:#address-cells = <0x1>
+/soc/cbus@ffd00000/spi@15000:#size-cells = <0x0>
+/soc/cbus@ffd00000/spi@15000:status = "disabled"
+/soc/cbus@ffd00000/spi@15000:phandle = <0xdd>
+/soc/aobus@ff800000 {
+/soc/aobus@ff800000:compatible = "simple-bus"
+/soc/aobus@ff800000:reg = <0xff800000 0xb000>
+/soc/aobus@ff800000:#address-cells = <0x1>
+/soc/aobus@ff800000:#size-cells = <0x1>
+/soc/aobus@ff800000:ranges = <0x0 0xff800000 0xb000>
+/soc/aobus@ff800000:phandle = <0xde>
+/soc/aobus@ff800000/cpu_version {
+/soc/aobus@ff800000/cpu_version:reg = <0x220 0x4>
+/soc/aobus@ff800000/clock-controller@0 {
+/soc/aobus@ff800000/clock-controller@0:compatible = "amlogic,g12b-aoclkc"
+/soc/aobus@ff800000/clock-controller@0:#clock-cells = <0x1>
+/soc/aobus@ff800000/clock-controller@0:#reset-cells = <0x1>
+/soc/aobus@ff800000/clock-controller@0:reg = <0x0 0x320>
+/soc/aobus@ff800000/clock-controller@0:phandle = <0xdf>
+/soc/aobus@ff800000/pwm@7000 {
+/soc/aobus@ff800000/pwm@7000:compatible = "amlogic,g12b-ao-pwm"
+/soc/aobus@ff800000/pwm@7000:reg = <0x7000 0x20>
+/soc/aobus@ff800000/pwm@7000:#pwm-cells = <0x3>
+/soc/aobus@ff800000/pwm@7000:clocks = <0x2e 0x2e 0x2e 0x2e>
+/soc/aobus@ff800000/pwm@7000:clock-names = "clkin0","clkin1","clkin2","clkin3"
+/soc/aobus@ff800000/pwm@7000:status = "disabled"
+/soc/aobus@ff800000/pwm@7000:phandle = <0xe0>
+/soc/aobus@ff800000/pwm@2000 {
+/soc/aobus@ff800000/pwm@2000:compatible = "amlogic,g12b-ao-pwm"
+/soc/aobus@ff800000/pwm@2000:reg = <0x2000 0x20>
+/soc/aobus@ff800000/pwm@2000:#pwm-cells = <0x3>
+/soc/aobus@ff800000/pwm@2000:clocks = <0x2e 0x2e 0x2e 0x2e>
+/soc/aobus@ff800000/pwm@2000:clock-names = "clkin0","clkin1","clkin2","clkin3"
+/soc/aobus@ff800000/pwm@2000:status = "okay"
+/soc/aobus@ff800000/pwm@2000:phandle = <0x68>
+/soc/aobus@ff800000/i2c@5000 {
+/soc/aobus@ff800000/i2c@5000:compatible = "amlogic,meson-g12b-i2c"
+/soc/aobus@ff800000/i2c@5000:status = "disabled"
+/soc/aobus@ff800000/i2c@5000:reg = <0x5000 0x20>
+/soc/aobus@ff800000/i2c@5000:interrupts = <0x0 0xc3 0x1 0x0 0xc9 0x1>
+/soc/aobus@ff800000/i2c@5000:#address-cells = <0x1>
+/soc/aobus@ff800000/i2c@5000:#size-cells = <0x0>
+/soc/aobus@ff800000/i2c@5000:clocks = <0x13 0x2a>
+/soc/aobus@ff800000/i2c@5000:clock-names = "clk_i2c"
+/soc/aobus@ff800000/i2c@5000:phandle = <0xe1>
+/soc/aobus@ff800000/i2c_slave@6000 {
+/soc/aobus@ff800000/i2c_slave@6000:compatible = "amlogic, meson-i2c-slave"
+/soc/aobus@ff800000/i2c_slave@6000:status = "disabled"
+/soc/aobus@ff800000/i2c_slave@6000:reg = <0x6000 0x20>
+/soc/aobus@ff800000/i2c_slave@6000:interrupts = <0x0 0xc2 0x1>
+/soc/aobus@ff800000/i2c_slave@6000:pinctrl-names = "default"
+/soc/aobus@ff800000/i2c_slave@6000:pinctrl-0 = <0x33>
+/soc/aobus@ff800000/i2c_slave@6000:phandle = <0xe2>
+/soc/aobus@ff800000/serial@3000 {
+/soc/aobus@ff800000/serial@3000:compatible = "amlogic, meson-uart"
+/soc/aobus@ff800000/serial@3000:reg = <0x3000 0x18>
+/soc/aobus@ff800000/serial@3000:interrupts = <0x0 0xc1 0x1>
+/soc/aobus@ff800000/serial@3000:status = "okay"
+/soc/aobus@ff800000/serial@3000:clocks = <0x2e>
+/soc/aobus@ff800000/serial@3000:clock-names = "clk_uart"
+/soc/aobus@ff800000/serial@3000:xtal_tick_en = <0x2>
+/soc/aobus@ff800000/serial@3000:fifosize = <0x40>
+/soc/aobus@ff800000/serial@3000:pinctrl-names = "default"
+/soc/aobus@ff800000/serial@3000:support-sysrq = <0x0>
+/soc/aobus@ff800000/serial@3000:phandle = <0xe3>
+/soc/aobus@ff800000/serial@4000 {
+/soc/aobus@ff800000/serial@4000:compatible = "amlogic, meson-uart"
+/soc/aobus@ff800000/serial@4000:reg = <0x4000 0x18>
+/soc/aobus@ff800000/serial@4000:interrupts = <0x0 0xc5 0x1>
+/soc/aobus@ff800000/serial@4000:status = "okay"
+/soc/aobus@ff800000/serial@4000:clocks = <0x2e>
+/soc/aobus@ff800000/serial@4000:clock-names = "clk_uart"
+/soc/aobus@ff800000/serial@4000:fifosize = <0x40>
+/soc/aobus@ff800000/serial@4000:pinctrl-names = "default"
+/soc/aobus@ff800000/serial@4000:pinctrl-0 = <0x34>
+/soc/aobus@ff800000/serial@4000:phandle = <0xe4>
+/soc/aobus@ff800000/meson-irblaster@14c {
+/soc/aobus@ff800000/meson-irblaster@14c:compatible = "amlogic, meson_irblaster"
+/soc/aobus@ff800000/meson-irblaster@14c:reg = <0x14c 0x10 0x40 0x4>
+/soc/aobus@ff800000/meson-irblaster@14c:#irblaster-cells = <0x2>
+/soc/aobus@ff800000/meson-irblaster@14c:interrupts = <0x0 0xc6 0x1>
+/soc/aobus@ff800000/meson-irblaster@14c:status = "okay"
+/soc/aobus@ff800000/meson-irblaster@14c:phandle = <0xe5>
+/soc/periphs@ff634400 {
+/soc/periphs@ff634400:compatible = "simple-bus"
+/soc/periphs@ff634400:reg = <0xff634400 0x400>
+/soc/periphs@ff634400:#address-cells = <0x1>
+/soc/periphs@ff634400:#size-cells = <0x1>
+/soc/periphs@ff634400:ranges = <0x0 0xff634400 0x400>
+/soc/periphs@ff634400:phandle = <0xe6>
+/soc/hiubus@ff63c000 {
+/soc/hiubus@ff63c000:compatible = "simple-bus"
+/soc/hiubus@ff63c000:reg = <0xff63c000 0x2000>
+/soc/hiubus@ff63c000:#address-cells = <0x1>
+/soc/hiubus@ff63c000:#size-cells = <0x1>
+/soc/hiubus@ff63c000:ranges = <0x0 0xff63c000 0x2000>
+/soc/hiubus@ff63c000:phandle = <0xe7>
+/soc/hiubus@ff63c000/clock-controller@0 {
+/soc/hiubus@ff63c000/clock-controller@0:compatible = "amlogic,g12b-clkc-1"
+/soc/hiubus@ff63c000/clock-controller@0:#clock-cells = <0x1>
+/soc/hiubus@ff63c000/clock-controller@0:reg = <0x0 0x3dc>
+/soc/hiubus@ff63c000/clock-controller@0:phandle = <0x13>
+/soc/hiubus@ff63c000/clock-controller@1 {
+/soc/hiubus@ff63c000/clock-controller@1:compatible = "amlogic,g12b-clkc-2"
+/soc/hiubus@ff63c000/clock-controller@1:#clock-cells = <0x1>
+/soc/hiubus@ff63c000/clock-controller@1:reg = <0x0 0x3dc>
+/soc/hiubus@ff63c000/clock-controller@1:phandle = <0xe8>
+/soc/ion_dev {
+/soc/ion_dev:compatible = "amlogic, ion_dev"
+/soc/ion_dev:memory-region = <0x35>
+/soc/audiobus@0xff642000 {
+/soc/audiobus@0xff642000:compatible = "amlogic, audio-controller","simple-bus"
+/soc/audiobus@0xff642000:reg = <0xff642000 0x2000>
+/soc/audiobus@0xff642000:#address-cells = <0x1>
+/soc/audiobus@0xff642000:#size-cells = <0x1>
+/soc/audiobus@0xff642000:ranges = <0x0 0xff642000 0x2000>
+/soc/audiobus@0xff642000:phandle = <0xe9>
+/soc/audiobus@0xff642000/audio_clocks {
+/soc/audiobus@0xff642000/audio_clocks:compatible = "amlogic, g12a-audio-clocks"
+/soc/audiobus@0xff642000/audio_clocks:#clock-cells = <0x1>
+/soc/audiobus@0xff642000/audio_clocks:reg = <0x0 0xb0>
+/soc/audiobus@0xff642000/audio_clocks:phandle = <0x36>
+/soc/audiobus@0xff642000/ddr_manager {
+/soc/audiobus@0xff642000/ddr_manager:compatible = "amlogic, g12a-audio-ddr-manager"
+/soc/audiobus@0xff642000/ddr_manager:interrupts = <0x0 0x94 0x1 0x0 0x95 0x1 0x0 0x96 0x1 0x0 0x98 0x1 0x0 0x99 0x1 0x0 0x9a 0x1>
+/soc/audiobus@0xff642000/ddr_manager:interrupt-names = "toddr_a","toddr_b","toddr_c","frddr_a","frddr_b","frddr_c"
+/soc/audiobus@0xff642000/tdma {
+/soc/audiobus@0xff642000/tdma:compatible = "amlogic, g12a-snd-tdma"
+/soc/audiobus@0xff642000/tdma:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/tdma:dai-tdm-lane-slot-mask-in = <0x0 0x1>
+/soc/audiobus@0xff642000/tdma:dai-tdm-oe-lane-slot-mask-out = <0x1 0x0>
+/soc/audiobus@0xff642000/tdma:dai-tdm-clk-sel = <0x0>
+/soc/audiobus@0xff642000/tdma:clocks = <0x36 0x17 0x13 0xc>
+/soc/audiobus@0xff642000/tdma:clock-names = "mclk","clk_srcpll"
+/soc/audiobus@0xff642000/tdma:pinctrl-names = "tdm_pins"
+/soc/audiobus@0xff642000/tdma:pinctrl-0 = <0x37 0x38>
+/soc/audiobus@0xff642000/tdma:phandle = <0x8c>
+/soc/audiobus@0xff642000/tdmb {
+/soc/audiobus@0xff642000/tdmb:compatible = "amlogic, g12a-snd-tdmb"
+/soc/audiobus@0xff642000/tdmb:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/tdmb:dai-tdm-lane-slot-mask-in = <0x0 0x1 0x0 0x0>
+/soc/audiobus@0xff642000/tdmb:dai-tdm-lane-slot-mask-out = <0x1 0x0 0x0 0x0>
+/soc/audiobus@0xff642000/tdmb:dai-tdm-clk-sel = <0x1>
+/soc/audiobus@0xff642000/tdmb:clocks = <0x36 0x18 0x13 0xd 0x13 0xc 0x36 0x1e>
+/soc/audiobus@0xff642000/tdmb:clock-names = "mclk","clk_srcpll","samesource_srcpll","samesource_clk"
+/soc/audiobus@0xff642000/tdmb:pinctrl-names = "tdm_pins"
+/soc/audiobus@0xff642000/tdmb:pinctrl-0 = <0x39 0x3a 0x3b>
+/soc/audiobus@0xff642000/tdmb:mclk_pad = <0x0>
+/soc/audiobus@0xff642000/tdmb:samesource_sel = <0x3>
+/soc/audiobus@0xff642000/tdmb:phandle = <0x8e>
+/soc/audiobus@0xff642000/tdmc {
+/soc/audiobus@0xff642000/tdmc:compatible = "amlogic, g12a-snd-tdmc"
+/soc/audiobus@0xff642000/tdmc:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/tdmc:dai-tdm-lane-slot-mask-in = <0x1 0x0 0x0 0x0>
+/soc/audiobus@0xff642000/tdmc:#dai-tdm-lane-slot-mask-out = <0x1 0x0 0x1 0x1>
+/soc/audiobus@0xff642000/tdmc:#dai-tdm-lane-oe-slot-mask-in = <0x0 0x0 0x0 0x0>
+/soc/audiobus@0xff642000/tdmc:#dai-tdm-lane-oe-slot-mask-out = <0x1 0x0 0x0 0x0>
+/soc/audiobus@0xff642000/tdmc:dai-tdm-clk-sel = <0x2>
+/soc/audiobus@0xff642000/tdmc:clocks = <0x36 0x19 0x13 0xe>
+/soc/audiobus@0xff642000/tdmc:clock-names = "mclk","clk_srcpll"
+/soc/audiobus@0xff642000/tdmc:pinctrl-names = "tdm_pins"
+/soc/audiobus@0xff642000/tdmc:pinctrl-0 = len=0
+/soc/audiobus@0xff642000/tdmc:phandle = <0xea>
+/soc/audiobus@0xff642000/i2s2hdmi {
+/soc/audiobus@0xff642000/i2s2hdmi:compatible = "amlogic, g12a-snd-tdmc"
+/soc/audiobus@0xff642000/i2s2hdmi:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/i2s2hdmi:dai-tdm-lane-slot-mask-out = <0x1 0x1 0x1 0x1>
+/soc/audiobus@0xff642000/i2s2hdmi:dai-tdm-clk-sel = <0x2>
+/soc/audiobus@0xff642000/i2s2hdmi:clocks = <0x36 0x19 0x13 0xe>
+/soc/audiobus@0xff642000/i2s2hdmi:clock-names = "mclk","clk_srcpll"
+/soc/audiobus@0xff642000/i2s2hdmi:i2s2hdmi = <0x1>
+/soc/audiobus@0xff642000/i2s2hdmi:status = "okay"
+/soc/audiobus@0xff642000/i2s2hdmi:mclk_pad = <0x1>
+/soc/audiobus@0xff642000/i2s2hdmi:phandle = <0x91>
+/soc/audiobus@0xff642000/tdm@3 {
+/soc/audiobus@0xff642000/tdm@3:compatible = "amlogic, g12a-snd-tdmlb"
+/soc/audiobus@0xff642000/tdm@3:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/tdm@3:dai-tdm-lane-lb-slot-mask-in = <0x1 0x0 0x0 0x0>
+/soc/audiobus@0xff642000/tdm@3:dai-tdm-clk-sel = <0x1>
+/soc/audiobus@0xff642000/tdm@3:clocks = <0x36 0x18 0x13 0xd>
+/soc/audiobus@0xff642000/tdm@3:clock-names = "mclk","clk_srcpll"
+/soc/audiobus@0xff642000/tdm@3:lb-src-sel = <0x1>
+/soc/audiobus@0xff642000/tdm@3:status = "disabled"
+/soc/audiobus@0xff642000/tdm@3:phandle = <0xeb>
+/soc/audiobus@0xff642000/spdif {
+/soc/audiobus@0xff642000/spdif:compatible = "amlogic, g12a-snd-spdif-a"
+/soc/audiobus@0xff642000/spdif:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/spdif:clocks = <0x13 0xc 0x13 0x4 0x36 0x10 0x36 0x11 0x36 0x1d 0x36 0x1e>
+/soc/audiobus@0xff642000/spdif:clock-names = "sysclk","fixed_clk","gate_spdifin","gate_spdifout","clk_spdifin","clk_spdifout"
+/soc/audiobus@0xff642000/spdif:interrupts = <0x0 0x97 0x1>
+/soc/audiobus@0xff642000/spdif:interrupt-names = "irq_spdifin"
+/soc/audiobus@0xff642000/spdif:pinctrl-names = "spdif_pins","spdif_pins_mute"
+/soc/audiobus@0xff642000/spdif:pinctrl-0 = <0x3c>
+/soc/audiobus@0xff642000/spdif:pinctrl-1 = <0x3d>
+/soc/audiobus@0xff642000/spdif:status = "okay"
+/soc/audiobus@0xff642000/spdif:phandle = <0x93>
+/soc/audiobus@0xff642000/spdif_b {
+/soc/audiobus@0xff642000/spdif_b:compatible = "amlogic, g12a-snd-spdif-b"
+/soc/audiobus@0xff642000/spdif_b:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/spdif_b:clocks = <0x13 0xc 0x36 0x15 0x36 0x21>
+/soc/audiobus@0xff642000/spdif_b:clock-names = "sysclk","gate_spdifout","clk_spdifout"
+/soc/audiobus@0xff642000/spdif_b:status = "disabled"
+/soc/audiobus@0xff642000/spdif_b:phandle = <0xec>
+/soc/audiobus@0xff642000/pdm {
+/soc/audiobus@0xff642000/pdm:compatible = "amlogic, g12a-snd-pdm"
+/soc/audiobus@0xff642000/pdm:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/pdm:clocks = <0x36 0x1 0x13 0x3 0x13 0xf 0x36 0x1f 0x36 0x20>
+/soc/audiobus@0xff642000/pdm:clock-names = "gate","sysclk_srcpll","dclk_srcpll","pdm_dclk","pdm_sysclk"
+/soc/audiobus@0xff642000/pdm:pinctrl-names = "pdm_pins"
+/soc/audiobus@0xff642000/pdm:pinctrl-0 = len=0
+/soc/audiobus@0xff642000/pdm:filter_mode = <0x1>
+/soc/audiobus@0xff642000/pdm:status = "okay"
+/soc/audiobus@0xff642000/pdm:phandle = <0x92>
+/soc/audiobus@0xff642000/loopback@0 {
+/soc/audiobus@0xff642000/loopback@0:compatible = "amlogic, g12a-loopback"
+/soc/audiobus@0xff642000/loopback@0:#sound-dai-cells = <0x0>
+/soc/audiobus@0xff642000/loopback@0:clocks = <0x36 0x1 0x13 0x3 0x13 0xf 0x36 0x1f 0x36 0x20 0x13 0xc 0x36 0x17>
+/soc/audiobus@0xff642000/loopback@0:clock-names = "pdm_gate","pdm_sysclk_srcpll","pdm_dclk_srcpll","pdm_dclk","pdm_sysclk","tdminlb_mpll","tdminlb_mclk"
+/soc/audiobus@0xff642000/loopback@0:datain_src = <0x4>
+/soc/audiobus@0xff642000/loopback@0:datain_chnum = <0x4>
+/soc/audiobus@0xff642000/loopback@0:datain_chmask = <0xf>
+/soc/audiobus@0xff642000/loopback@0:datain-lane-mask-in = <0x1 0x0 0x1 0x0>
+/soc/audiobus@0xff642000/loopback@0:mclk-fs = <0x100>
+/soc/audiobus@0xff642000/loopback@0:datalb_src = <0x1>
+/soc/audiobus@0xff642000/loopback@0:datalb_chnum = <0x2>
+/soc/audiobus@0xff642000/loopback@0:datalb_chmask = <0x3>
+/soc/audiobus@0xff642000/loopback@0:datalb-lane-mask-in = <0x1 0x0 0x0 0x0>
+/soc/audiobus@0xff642000/loopback@0:status = "okay"
+/soc/audiobus@0xff642000/loopback@0:phandle = <0x94>
+/soc/audiobus@0xff642000/resample {
+/soc/audiobus@0xff642000/resample:compatible = "amlogic, g12a-resample"
+/soc/audiobus@0xff642000/resample:clocks = <0x13 0xf 0x36 0x1c 0x36 0x24>
+/soc/audiobus@0xff642000/resample:clock-names = "resample_pll","resample_src","resample_clk"
+/soc/audiobus@0xff642000/resample:resample_module = <0x4>
+/soc/audiobus@0xff642000/resample:status = "disabled"
+/soc/audiobus@0xff642000/resample:phandle = <0xed>
+/soc/audiobus@0xff642000/pwrdet {
+/soc/audiobus@0xff642000/pwrdet:compatible = "amlogic, g12a-power-detect"
+/soc/audiobus@0xff642000/pwrdet:interrupts = <0x0 0x9b 0x1>
+/soc/audiobus@0xff642000/pwrdet:interrupt-names = "pwrdet_irq"
+/soc/audiobus@0xff642000/pwrdet:pwrdet_src = <0x4>
+/soc/audiobus@0xff642000/pwrdet:hi_th = <0x70000>
+/soc/audiobus@0xff642000/pwrdet:lo_th = <0x16000>
+/soc/audiobus@0xff642000/pwrdet:status = "disabled"
+/soc/audiobus@0xff642000/pwrdet:phandle = <0xee>
+/soc/aml_dma {
+/soc/aml_dma:compatible = "amlogic,aml_txlx_dma"
+/soc/aml_dma:reg = <0xff63e000 0x48>
+/soc/aml_dma:interrupts = <0x0 0xb4 0x1>
+/soc/aml_dma/aml_aes {
+/soc/aml_dma/aml_aes:compatible = "amlogic,aes_g12a_dma"
+/soc/aml_dma/aml_aes:dev_name = "aml_aes_dma"
+/soc/aml_dma/aml_aes:status = "okay"
+/soc/aml_dma/aml_sha {
+/soc/aml_dma/aml_sha:compatible = "amlogic,sha_dma"
+/soc/aml_dma/aml_sha:dev_name = "aml_sha_dma"
+/soc/aml_dma/aml_sha:status = "okay"
+/soc/aml_dma/aml_tdes {
+/soc/aml_dma/aml_tdes:compatible = "amlogic,tdes_dma"
+/soc/aml_dma/aml_tdes:dev_name = "aml_tdes_dma"
+/soc/aml_dma/aml_tdes:status = "okay"
+/rc@0xff808040 {
+/rc@0xff808040:compatible = "amlogic, aml_remote"
+/rc@0xff808040:dev_name = "meson-remote"
+/rc@0xff808040:reg = <0xff808040 0x44 0xff808000 0x20>
+/rc@0xff808040:status = "okay"
+/rc@0xff808040:protocol = <0x1>
+/rc@0xff808040:interrupts = <0x0 0xc4 0x1>
+/rc@0xff808040:pinctrl-names = "default"
+/rc@0xff808040:pinctrl-0 = <0x3e>
+/rc@0xff808040:map = <0x3f>
+/rc@0xff808040:max_frame_time = <0xc8>
+/rc@0xff808040:led_blink = <0x1>
+/rc@0xff808040:led_blink_frq = <0x64>
+/rc@0xff808040:phandle = <0xef>
+/custom_maps {
+/custom_maps:mapnum = <0x1>
+/custom_maps:map0 = <0x40>
+/custom_maps:map1 = <0x41>
+/custom_maps:map2 = <0x42>
+/custom_maps:phandle = <0x3f>
+/custom_maps/map_0 {
+/custom_maps/map_0:mapname = "ugoos-remote"
+/custom_maps/map_0:customcode = <0xff00>
+/custom_maps/map_0:release_delay = <0x50>
+/custom_maps/map_0:size = <0xe>
+/custom_maps/map_0:keymap = <0x140074 0x580072 0xb0073 0x480066 0x30067 0x2006c 0xe0069 0x1a006a 0x1009e 0x13008b 0x70061 0x5c0244 0x22004b 0x8004c>
+/custom_maps/map_0:phandle = <0x40>
+/custom_maps/map_1 {
+/custom_maps/map_1:mapname = "amlogic-remote-2"
+/custom_maps/map_1:customcode = <0xfe01>
+/custom_maps/map_1:release_delay = <0x50>
+/custom_maps/map_1:size = <0x35>
+/custom_maps/map_1:keymap = <0x10002 0x20003 0x30004 0x40005 0x50006 0x60007 0x70008 0x80009 0x9000a 0xa000b 0x1f01d2 0x15008b 0x16000f 0xc0192 0xd0193 0xe0073 0xf0072 0x110066 0x1c006a 0x1b0069 0x190067 0x1a006c 0x1d001c 0x170071 0x4900db 0x43009e 0x1201d5 0x1401d6 0x1801d7 0x590166 0x5a00a6 0x100074 0x4200a5 0x4400a3 0x1e00a8 0x4b00d0 0x5800a4 0x460082 0x400083 0x380046 0x5701d0 0x5b01d1 0x54018e 0x4c018f 0x4e0190 0x550191 0x5300ed 0x5200ee 0x3900d4 0x4100d5 0xb00d6 0xd8 0x1300d9>
+/custom_maps/map_1:phandle = <0x41>
+/custom_maps/map_2 {
+/custom_maps/map_2:mapname = "amlogic-remote-3"
+/custom_maps/map_2:customcode = <0xbd02>
+/custom_maps/map_2:release_delay = <0x50>
+/custom_maps/map_2:size = <0x11>
+/custom_maps/map_2:keymap = <0xca0067 0xd2006c 0x990069 0xc1006a 0xce0061 0x450074 0xc50085 0x800071 0xd0000f 0xd6007d 0x950066 0xdd0068 0x8c006d 0x890083 0x9c0082 0x9a0078 0xcd0079 0x510244>
+/custom_maps/map_2:phandle = <0x42>
+/serial@ffd24000 {
+/serial@ffd24000:compatible = "amlogic, meson-uart"
+/serial@ffd24000:reg = <0xffd24000 0x18>
+/serial@ffd24000:interrupts = <0x0 0x1a 0x1>
+/serial@ffd24000:status = "okay"
+/serial@ffd24000:clocks = <0x2e 0x13 0x2e>
+/serial@ffd24000:clock-names = "clk_uart","clk_gate"
+/serial@ffd24000:fifosize = <0x80>
+/serial@ffd24000:pinctrl-names = "default"
+/serial@ffd24000:pinctrl-0 = <0x43>
+/serial@ffd24000:phandle = <0xf0>
+/serial@ffd23000 {
+/serial@ffd23000:compatible = "amlogic, meson-uart"
+/serial@ffd23000:reg = <0xffd23000 0x18>
+/serial@ffd23000:interrupts = <0x0 0x4b 0x1>
+/serial@ffd23000:status = "disabled"
+/serial@ffd23000:clocks = <0x2e 0x13 0x3c>
+/serial@ffd23000:clock-names = "clk_uart","clk_gate"
+/serial@ffd23000:fifosize = <0x40>
+/serial@ffd23000:pinctrl-names = "default"
+/serial@ffd23000:pinctrl-0 = <0x44>
+/serial@ffd23000:phandle = <0xf1>
+/serial@ffd22000 {
+/serial@ffd22000:compatible = "amlogic, meson-uart"
+/serial@ffd22000:reg = <0xffd22000 0x18>
+/serial@ffd22000:interrupts = <0x0 0x5d 0x1>
+/serial@ffd22000:status = "disabled"
+/serial@ffd22000:clocks = <0x2e 0x13 0x3c>
+/serial@ffd22000:clock-names = "clk_uart","clk_gate"
+/serial@ffd22000:fifosize = <0x40>
+/serial@ffd22000:pinctrl-names = "default"
+/serial@ffd22000:pinctrl-0 = <0x45>
+/serial@ffd22000:phandle = <0xf2>
+/pcieA@fc000000 {
+/pcieA@fc000000:compatible = "amlogic, amlogic-pcie-v2","snps,dw-pcie"
+/pcieA@fc000000:reg = <0xfc000000 0x400000 0xff648000 0x2000 0xfc400000 0x200000 0xff646000 0x2000 0xffd01080 0x10>
+/pcieA@fc000000:reg-names = "elbi","cfg","config","phy","reset"
+/pcieA@fc000000:interrupts = <0x0 0xdd 0x0>
+/pcieA@fc000000:#interrupt-cells = <0x1>
+/pcieA@fc000000:bus-range = <0x0 0xff>
+/pcieA@fc000000:#address-cells = <0x3>
+/pcieA@fc000000:#size-cells = <0x2>
+/pcieA@fc000000:interrupt-map-mask = <0x0 0x0 0x0 0x0>
+/pcieA@fc000000:interrupt-map = <0x0 0x0 0x0 0x0 0x1 0x0 0xdf 0x1>
+/pcieA@fc000000:device_type = "pci"
+/pcieA@fc000000:ranges = <0x81000000 0x0 0x0 0xfc600000 0x0 0x100000 0x82000000 0x0 0xfc700000 0xfc700000 0x0 0x1900000>
+/pcieA@fc000000:num-lanes = <0x1>
+/pcieA@fc000000:pcie-num = <0x1>
+/pcieA@fc000000:clocks = <0x13 0x18 0x13 0x3f 0x13 0x42>
+/pcieA@fc000000:clock-names = "pcie_refpll","pcie","pcie_phy"
+/pcieA@fc000000:gpio-type = <0x2>
+/pcieA@fc000000:pcie-apb-rst-bit = <0xf>
+/pcieA@fc000000:pcie-phy-rst-bit = <0xe>
+/pcieA@fc000000:pcie-ctrl-a-rst-bit = <0xc>
+/pcieA@fc000000:status = "disabled"
+/pcieA@fc000000:phandle = <0xf3>
+/amhdmitx {
+/amhdmitx:compatible = "amlogic, amhdmitx"
+/amhdmitx:dev_name = "amhdmitx"
+/amhdmitx:status = "okay"
+/amhdmitx:vend-data = <0x46>
+/amhdmitx:pinctrl-names = "default","hdmitx_i2c"
+/amhdmitx:pinctrl-0 = <0x47 0x48>
+/amhdmitx:pinctrl-1 = <0x49 0x4a>
+/amhdmitx:clocks = <0x13 0x55 0x13 0x4e 0x13 0x4f 0x13 0x95 0x13 0x8c>
+/amhdmitx:clock-names = "venci_top_gate","venci_0_gate","venci_1_gate","hdmi_vapb_clk","hdmi_vpu_clk"
+/amhdmitx:interrupts = <0x0 0x39 0x1>
+/amhdmitx:interrupt-names = "hdmitx_hpd"
+/amhdmitx:ic_type = <0xb>
+/amhdmitx:phandle = <0xf4>
+/amhdmitx/vend_data {
+/amhdmitx/vend_data:vendor_name = "Amlogic"
+/amhdmitx/vend_data:product_desc = "MBox Meson Ref"
+/amhdmitx/vend_data:vendor_id = <0x0>
+/amhdmitx/vend_data:phandle = <0x46>
+/amprime_sl {
+/amprime_sl:compatible = "amlogic, prime_sl_g12"
+/amprime_sl:dev_name = "amprime_sl"
+/amprime_sl:status = "disabled"
+/amprime_sl:phandle = <0xf5>
+/galcore {
+/galcore:compatible = "amlogic, galcore"
+/galcore:dev_name = "galcore"
+/galcore:status = "okay"
+/galcore:clocks = <0x13 0xe8 0x13 0xe7>
+/galcore:clock-names = "cts_vipnanoq_axi_clk_composite","cts_vipnanoq_core_clk_composite"
+/galcore:interrupts = <0x0 0x93 0x4>
+/galcore:interrupt-names = "galcore"
+/galcore:reg = <0xff100000 0x800 0xff000000 0x400000 0xff63c10c 0x4 0xff63c110 0x4 0xffd01088 0x4 0xff63c1c8 0x4>
+/galcore:reg-names = "NN_REG","NN_SRAM","NN_MEM0","NN_MEM1","NN_RESET","NN_CLK"
+/galcore:nn_power_version = <0x2>
+/galcore:nn_efuse = <0xff63003c 0x20>
+/galcore:memory-region = <0x4b>
+/aocec {
+/aocec:compatible = "amlogic, aocec-g12a"
+/aocec:device_name = "aocec"
+/aocec:status = "okay"
+/aocec:vendor_name = "Amlogic"
+/aocec:vendor_id = <0x0>
+/aocec:product_desc = "G12B"
+/aocec:cec_osd_string = "UGOOS-AM6"
+/aocec:port_num = <0x1>
+/aocec:ee_cec = len=0
+/aocec:arc_port_mask = <0x2>
+/aocec:interrupts = <0x0 0xcb 0x1 0x0 0xc7 0x1>
+/aocec:interrupt-names = "hdmi_aocecb","hdmi_aocec"
+/aocec:pinctrl-names = "default","hdmitx_aocecb","cec_pin_sleep"
+/aocec:pinctrl-0 = <0x4c>
+/aocec:pinctrl-1 = <0x4d>
+/aocec:pinctrl-2 = <0x4d>
+/aocec:reg = <0xff80023c 0x4 0xff800000 0x400 0xff634400 0x26>
+/aocec:reg-names = "ao_exit","ao","periphs"
+/aocec:phandle = <0xf6>
+/vdin0 {
+/vdin0:compatible = "amlogic, vdin"
+/vdin0:dev_name = "vdin0"
+/vdin0:status = "disabled"
+/vdin0:reserve-iomap = "true"
+/vdin0:flag_cma = <0x0>
+/vdin0:interrupts = <0x0 0x53 0x1>
+/vdin0:rdma-irq = <0x2>
+/vdin0:vdin_id = <0x0>
+/vdin0:tv_bit_mode = <0x15>
+/vdin0:phandle = <0xf7>
+/vdin1 {
+/vdin1:compatible = "amlogic, vdin"
+/vdin1:dev_name = "vdin1"
+/vdin1:status = "disabled"
+/vdin1:reserve-iomap = "true"
+/vdin1:flag_cma = <0x0>
+/vdin1:interrupts = <0x0 0x55 0x1>
+/vdin1:rdma-irq = <0x4>
+/vdin1:vdin_id = <0x1>
+/vdin1:tv_bit_mode = <0x1>
+/vdin1:phandle = <0xf8>
+/vout {
+/vout:compatible = "amlogic, vout"
+/vout:dev_name = "vout"
+/vout:status = "okay"
+/vout2 {
+/vout2:compatible = "amlogic, vout2"
+/vout2:dev_name = "vout"
+/vout2:status = "okay"
+/vout2:clocks = <0x13 0xc4 0x13 0xc9>
+/vout2:clock-names = "vpu_clkc0","vpu_clkc"
+/vdac {
+/vdac:compatible = "amlogic, vdac-g12b"
+/vdac:status = "okay"
+/canvas {
+/canvas:compatible = "amlogic, meson, canvas"
+/canvas:dev_name = "amlogic-canvas"
+/canvas:status = "okay"
+/canvas:reg = <0xff638000 0x2000>
+/canvas:phandle = <0xf9>
+/ge2d {
+/ge2d:compatible = "amlogic, ge2d-g12a"
+/ge2d:dev_name = "ge2d"
+/ge2d:status = "okay"
+/ge2d:interrupts = <0x0 0x92 0x1>
+/ge2d:interrupt-names = "ge2d"
+/ge2d:clocks = <0x13 0x95 0x13 0x3d 0x13 0x96>
+/ge2d:clock-names = "clk_vapb_0","clk_ge2d","clk_ge2d_gate"
+/ge2d:reg = <0xff940000 0x10000>
+/meson-amvideom {
+/meson-amvideom:compatible = "amlogic, amvideom"
+/meson-amvideom:dev_name = "amvideom"
+/meson-amvideom:status = "okay"
+/meson-amvideom:interrupts = <0x0 0x3 0x1>
+/meson-amvideom:interrupt-names = "vsync"
+/codec_io {
+/codec_io:compatible = "amlogic, codec_io"
+/codec_io:status = "okay"
+/codec_io:#address-cells = <0x1>
+/codec_io:#size-cells = <0x1>
+/codec_io:ranges = len=0
+/codec_io:phandle = <0xfa>
+/codec_io/io_cbus_base {
+/codec_io/io_cbus_base:reg = <0xffd00000 0x100000>
+/codec_io/io_dos_base {
+/codec_io/io_dos_base:reg = <0xff620000 0x10000>
+/codec_io/io_hiubus_base {
+/codec_io/io_hiubus_base:reg = <0xff63c000 0x2000>
+/codec_io/io_aobus_base {
+/codec_io/io_aobus_base:reg = <0xff800000 0x10000>
+/codec_io/io_vcbus_base {
+/codec_io/io_vcbus_base:reg = <0xff900000 0x40000>
+/codec_io/io_dmc_base {
+/codec_io/io_dmc_base:reg = <0xff638000 0x2000>
+/codec_io/io_efuse_base {
+/codec_io/io_efuse_base:reg = <0xff630000 0x2000>
+/gdc {
+/gdc:#address-cells = <0x1>
+/gdc:#size-cells = <0x1>
+/gdc:status = "ok"
+/gdc:compatible = "amlogic, g12b-gdc"
+/gdc:reg = <0xff950000 0x100 0xff63c16c 0x4 0xff63c100 0x4>
+/gdc:interrupts = <0x0 0x90 0x1>
+/gdc:interrupt-names = "GDC"
+/gdc:clocks = <0x13 0xe5 0x13 0xe6>
+/gdc:clock-names = "core","axi"
+/gdc:phandle = <0xfb>
+/mesonstream {
+/mesonstream:compatible = "amlogic, codec, streambuf"
+/mesonstream:dev_name = "mesonstream"
+/mesonstream:status = "okay"
+/mesonstream:clocks = <0x13 0x40 0x13 0x39 0x13 0x43 0x13 0x22 0x13 0xa5 0x13 0xae 0x13 0xb7 0x13 0xc0>
+/mesonstream:clock-names = "parser_top","demux","ahbarb0","vdec","clk_vdec_mux","clk_hcodec_mux","clk_hevc_mux","clk_hevcb_mux"
+/vdec {
+/vdec:compatible = "amlogic, vdec"
+/vdec:dev_name = "vdec.0"
+/vdec:status = "okay"
+/vdec:interrupts = <0x0 0x3 0x1 0x0 0x17 0x1 0x0 0x20 0x1 0x0 0x2b 0x1 0x0 0x2c 0x1 0x0 0x2d 0x1>
+/vdec:interrupt-names = "vsync","demux","parser","mailbox_0","mailbox_1","mailbox_2"
+/amvenc_avc {
+/amvenc_avc:compatible = "amlogic, amvenc_avc"
+/amvenc_avc:dev_name = "amvenc_avc"
+/amvenc_avc:status = "okay"
+/amvenc_avc:interrupts = <0x0 0x2d 0x1>
+/amvenc_avc:interrupt-names = "mailbox_2"
+/hevc_enc {
+/hevc_enc:compatible = "cnm, HevcEnc"
+/hevc_enc:dev_name = "HevcEnc"
+/hevc_enc:status = "okay"
+/hevc_enc:interrupts = <0x0 0xbb 0x1>
+/hevc_enc:interrupt-names = "wave420l_irq"
+/hevc_enc:#address-cells = <0x1>
+/hevc_enc:#size-cells = <0x1>
+/hevc_enc:ranges = len=0
+/hevc_enc/io_reg_base {
+/hevc_enc/io_reg_base:reg = <0xff610000 0x4000>
+/rdma {
+/rdma:compatible = "amlogic, meson-g12b, rdma"
+/rdma:dev_name = "amlogic-rdma"
+/rdma:status = "okay"
+/rdma:interrupts = <0x0 0x59 0x1>
+/rdma:interrupt-names = "rdma"
+/meson-fb {
+/meson-fb:compatible = "amlogic, meson-g12b"
+/meson-fb:memory-region = <0x4e>
+/meson-fb:dev_name = "meson-fb"
+/meson-fb:status = "okay"
+/meson-fb:interrupts = <0x0 0x3 0x1 0x0 0x38 0x1 0x0 0x59 0x1>
+/meson-fb:interrupt-names = "viu-vsync","viu2-vsync","rdma"
+/meson-fb:display_mode_default = "1080p60hz"
+/meson-fb:scale_mode = <0x1>
+/meson-fb:display_size_default = <0x780 0x438 0x780 0x870 0x20>
+/meson-fb:clocks = <0x13 0xc9>
+/meson-fb:clock-names = "vpu_clkc"
+/meson-fb:mem_size = <0x800000 0x1980000 0x100000 0x100000 0x800000>
+/meson-fb:logo_addr = "0x7f800000"
+/meson-fb:mem_alloc = <0x0>
+/meson-fb:pxp_mode = <0x0>
+/meson-fb:phandle = <0xfc>
+/emmc@ffe07000 {
+/emmc@ffe07000:status = "okay"
+/emmc@ffe07000:compatible = "amlogic, meson-mmc-g12b"
+/emmc@ffe07000:reg = <0xffe07000 0x800>
+/emmc@ffe07000:interrupts = <0x0 0xbf 0x1>
+/emmc@ffe07000:pinctrl-names = "emmc_clk_cmd_pins","emmc_all_pins"
+/emmc@ffe07000:pinctrl-0 = <0x4f>
+/emmc@ffe07000:pinctrl-1 = <0x50 0x51>
+/emmc@ffe07000:clocks = <0x13 0x35 0x13 0x72 0x13 0x2 0x13 0x20 0x2e>
+/emmc@ffe07000:clock-names = "core","clkin0","clkin1","clkin2","xtal"
+/emmc@ffe07000:bus-width = <0x8>
+/emmc@ffe07000:cap-sd-highspeed = len=0
+/emmc@ffe07000:cap-mmc-highspeed = len=0
+/emmc@ffe07000:max-frequency = <0xbebc200>
+/emmc@ffe07000:non-removable = len=0
+/emmc@ffe07000:disable-wp = len=0
+/emmc@ffe07000:phandle = <0xfd>
+/emmc@ffe07000/emmc {
+/emmc@ffe07000/emmc:pinname = "emmc"
+/emmc@ffe07000/emmc:ocr_avail = <0x200080>
+/emmc@ffe07000/emmc:tx_delay = <0x0>
+/emmc@ffe07000/emmc:max_req_size = <0x20000>
+/emmc@ffe07000/emmc:gpio_dat3 = <0x2c 0x1d 0x0>
+/emmc@ffe07000/emmc:hw_reset = <0x2c 0x23 0x0>
+/emmc@ffe07000/emmc:card_type = <0x1>
+/emmc@ffe07000/emmc:caps = "MMC_CAP_8_BIT_DATA","MMC_CAP_MMC_HIGHSPEED","MMC_CAP_SD_HIGHSPEED","MMC_CAP_NONREMOVABLE","MMC_CAP_HW_RESET","MMC_CAP_ERASE","MMC_CAP_CMD23","MMC_CAP_DRIVER_TYPE_A"
+/emmc@ffe07000/emmc:caps2 = "MMC_CAP2_HS200"
+/emmc@ffe07000/emmc:f_min = <0x61a80>
+/emmc@ffe07000/emmc:f_max = <0xbebc200>
+/sd@ffe05000 {
+/sd@ffe05000:status = "okay"
+/sd@ffe05000:compatible = "amlogic, meson-mmc-g12b"
+/sd@ffe05000:reg = <0xffe05000 0x800>
+/sd@ffe05000:interrupts = <0x0 0xbe 0x1>
+/sd@ffe05000:pinctrl-names = "sd_all_pins","sd_clk_cmd_pins","sd_1bit_pins","sd_clk_cmd_uart_pins","sd_1bit_uart_pins","sd_to_ao_uart_pins","ao_to_sd_uart_pins","sd_to_ao_jtag_pins","ao_to_sd_jtag_pins"
+/sd@ffe05000:pinctrl-0 = <0x52>
+/sd@ffe05000:pinctrl-1 = <0x53>
+/sd@ffe05000:pinctrl-2 = <0x54>
+/sd@ffe05000:pinctrl-3 = <0x55 0x53 0x56>
+/sd@ffe05000:pinctrl-4 = <0x55 0x54 0x56>
+/sd@ffe05000:pinctrl-5 = <0x52 0x57>
+/sd@ffe05000:pinctrl-6 = <0x55 0x56>
+/sd@ffe05000:pinctrl-7 = <0x52 0x57>
+/sd@ffe05000:pinctrl-8 = <0x55 0x56>
+/sd@ffe05000:clocks = <0x13 0x34 0x13 0x6e 0x13 0x2 0x13 0x5 0x2e>
+/sd@ffe05000:clock-names = "core","clkin0","clkin1","clkin2","xtal"
+/sd@ffe05000:bus-width = <0x4>
+/sd@ffe05000:cap-sd-highspeed = len=0
+/sd@ffe05000:cap-mmc-highspeed = len=0
+/sd@ffe05000:max-frequency = <0x5f5e100>
+/sd@ffe05000:disable-wp = len=0
+/sd@ffe05000:phandle = <0xfe>
+/sd@ffe05000/sd {
+/sd@ffe05000/sd:pinname = "sd"
+/sd@ffe05000/sd:ocr_avail = <0x200080>
+/sd@ffe05000/sd:max_req_size = <0x20000>
+/sd@ffe05000/sd:gpio_dat3 = <0x2c 0x2d 0x0>
+/sd@ffe05000/sd:jtag_pin = <0x2c 0x2b 0x0>
+/sd@ffe05000/sd:gpio_cd = <0x2c 0x30 0x0>
+/sd@ffe05000/sd:card_type = <0x5>
+/sd@ffe05000/sd:caps = "MMC_CAP_4_BIT_DATA","MMC_CAP_MMC_HIGHSPEED","MMC_CAP_SD_HIGHSPEED"
+/sd@ffe05000/sd:f_min = <0x61a80>
+/sd@ffe05000/sd:f_max = <0x2faf080>
+/sdio@ffe03000 {
+/sdio@ffe03000:status = "okay"
+/sdio@ffe03000:compatible = "amlogic, meson-mmc-g12b"
+/sdio@ffe03000:reg = <0xffe03000 0x800>
+/sdio@ffe03000:interrupts = <0x0 0xbd 0x4>
+/sdio@ffe03000:pinctrl-names = "sdio_all_pins","sdio_clk_cmd_pins"
+/sdio@ffe03000:pinctrl-0 = <0x58>
+/sdio@ffe03000:pinctrl-1 = <0x59>
+/sdio@ffe03000:clocks = <0x13 0x33 0x13 0x6a 0x13 0x2 0x13 0x5 0x2e>
+/sdio@ffe03000:clock-names = "core","clkin0","clkin1","clkin2","xtal"
+/sdio@ffe03000:bus-width = <0x4>
+/sdio@ffe03000:cap-sd-highspeed = len=0
+/sdio@ffe03000:cap-mmc-highspeed = len=0
+/sdio@ffe03000:max-frequency = <0x5f5e100>
+/sdio@ffe03000:disable-wp = len=0
+/sdio@ffe03000:phandle = <0xff>
+/sdio@ffe03000/sdio {
+/sdio@ffe03000/sdio:pinname = "sdio"
+/sdio@ffe03000/sdio:ocr_avail = <0x200080>
+/sdio@ffe03000/sdio:max_req_size = <0x20000>
+/sdio@ffe03000/sdio:card_type = <0x3>
+/sdio@ffe03000/sdio:caps = "MMC_CAP_4_BIT_DATA","MMC_CAP_MMC_HIGHSPEED","MMC_CAP_SD_HIGHSPEED","MMC_CAP_NONREMOVABLE","MMC_CAP_UHS_SDR12","MMC_CAP_UHS_SDR25","MMC_CAP_UHS_SDR50","MMC_CAP_UHS_SDR104","MMC_PM_KEEP_POWER","MMC_CAP_SDIO_IRQ"
+/sdio@ffe03000/sdio:f_min = <0x61a80>
+/sdio@ffe03000/sdio:f_max = <0xbebc200>
+/nfc@0 {
+/nfc@0:compatible = "amlogic, aml_mtd_nand"
+/nfc@0:dev_name = "mtdnand"
+/nfc@0:status = "disabled"
+/nfc@0:reg = <0xffe07800 0x200>
+/nfc@0:interrupts = <0x0 0x22 0x1>
+/nfc@0:pinctrl-names = "nand_rb_mod","nand_norb_mod","nand_cs_only"
+/nfc@0:pinctrl-0 = <0x5a>
+/nfc@0:pinctrl-1 = <0x5a>
+/nfc@0:pinctrl-2 = <0x5b>
+/nfc@0:clocks = <0x13 0x35 0x13 0x72>
+/nfc@0:clock-names = "core","clkin"
+/nfc@0:device_id = <0x0>
+/nfc@0:bl_mode = <0x1>
+/nfc@0:fip_copies = <0x4>
+/nfc@0:fip_size = <0x200000>
+/nfc@0:nand_clk_ctrl = <0xffe07000>
+/nfc@0:plat-names = "bootloader","nandnormal"
+/nfc@0:plat-num = <0x2>
+/nfc@0:plat-part-0 = <0x5c>
+/nfc@0:plat-part-1 = <0x5d>
+/nfc@0:phandle = <0x100>
+/nfc@0/bootloader {
+/nfc@0/bootloader:enable_pad = "ce0"
+/nfc@0/bootloader:busy_pad = "rb0"
+/nfc@0/bootloader:timming_mode = "mode5"
+/nfc@0/bootloader:bch_mode = "bch8_1k"
+/nfc@0/bootloader:t_rea = <0x14>
+/nfc@0/bootloader:t_rhoh = <0xf>
+/nfc@0/bootloader:chip_num = <0x1>
+/nfc@0/bootloader:part_num = <0x0>
+/nfc@0/bootloader:rb_detect = <0x1>
+/nfc@0/bootloader:phandle = <0x5c>
+/nfc@0/nandnormal {
+/nfc@0/nandnormal:enable_pad = "ce0"
+/nfc@0/nandnormal:busy_pad = "rb0"
+/nfc@0/nandnormal:timming_mode = "mode5"
+/nfc@0/nandnormal:bch_mode = "bch8_1k"
+/nfc@0/nandnormal:plane_mode = "twoplane"
+/nfc@0/nandnormal:t_rea = <0x14>
+/nfc@0/nandnormal:t_rhoh = <0xf>
+/nfc@0/nandnormal:chip_num = <0x2>
+/nfc@0/nandnormal:part_num = <0x3>
+/nfc@0/nandnormal:partition = <0x5e>
+/nfc@0/nandnormal:rb_detect = <0x1>
+/nfc@0/nandnormal:phandle = <0x5d>
+/nfc@0/nand_partition {
+/nfc@0/nand_partition:phandle = <0x5e>
+/nfc@0/nand_partition/tpl {
+/nfc@0/nand_partition/tpl:offset = <0x0 0x0>
+/nfc@0/nand_partition/tpl:size = <0x0 0x0>
+/nfc@0/nand_partition/logo {
+/nfc@0/nand_partition/logo:offset = <0x0 0x0>
+/nfc@0/nand_partition/logo:size = <0x0 0x200000>
+/nfc@0/nand_partition/recovery {
+/nfc@0/nand_partition/recovery:offset = <0x0 0x0>
+/nfc@0/nand_partition/recovery:size = <0x0 0x1000000>
+/nfc@0/nand_partition/boot {
+/nfc@0/nand_partition/boot:offset = <0x0 0x0>
+/nfc@0/nand_partition/boot:size = <0x0 0x1000000>
+/nfc@0/nand_partition/system {
+/nfc@0/nand_partition/system:offset = <0x0 0x0>
+/nfc@0/nand_partition/system:size = <0x0 0x4000000>
+/nfc@0/nand_partition/data {
+/nfc@0/nand_partition/data:offset = <0xffffffff 0xffffffff>
+/nfc@0/nand_partition/data:size = <0x0 0x0>
+/meson-cooldev@0 {
+/meson-cooldev@0:status = "okay"
+/meson-cooldev@0:compatible = "amlogic, meson-cooldev"
+/meson-cooldev@0:device_name = "mcooldev"
+/meson-cooldev@0:phandle = <0x101>
+/meson-cooldev@0/cooling_devices {
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0 {
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0:min_state = <0xf4240>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0:dyn_coeff = <0x78>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0:cluster_id = <0x0>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0:gpu_pp = <0x2>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0:node_name = "cpufreq_cool0"
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster0:device_type = "cpufreq"
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1 {
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1:min_state = <0xf4240>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1:dyn_coeff = <0x1cc>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1:cluster_id = <0x1>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1:gpu_pp = <0x2>
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1:node_name = "cpufreq_cool1"
+/meson-cooldev@0/cooling_devices/cpufreq_cool_cluster1:device_type = "cpufreq"
+/meson-cooldev@0/cooling_devices/cpucore_cool_cluster {
+/meson-cooldev@0/cooling_devices/cpucore_cool_cluster:min_state = <0x1>
+/meson-cooldev@0/cooling_devices/cpucore_cool_cluster:dyn_coeff = <0x0>
+/meson-cooldev@0/cooling_devices/cpucore_cool_cluster:gpu_pp = <0x2>
+/meson-cooldev@0/cooling_devices/cpucore_cool_cluster:node_name = "cpucore_cool"
+/meson-cooldev@0/cooling_devices/cpucore_cool_cluster:device_type = "cpucore"
+/meson-cooldev@0/cooling_devices/gpufreq_cool {
+/meson-cooldev@0/cooling_devices/gpufreq_cool:min_state = <0x190>
+/meson-cooldev@0/cooling_devices/gpufreq_cool:dyn_coeff = <0x166>
+/meson-cooldev@0/cooling_devices/gpufreq_cool:cluster_id = <0x0>
+/meson-cooldev@0/cooling_devices/gpufreq_cool:gpu_pp = <0x2>
+/meson-cooldev@0/cooling_devices/gpufreq_cool:node_name = "gpufreq_cool0"
+/meson-cooldev@0/cooling_devices/gpufreq_cool:device_type = "gpufreq"
+/meson-cooldev@0/cooling_devices/gpucore_cool {
+/meson-cooldev@0/cooling_devices/gpucore_cool:min_state = <0x1>
+/meson-cooldev@0/cooling_devices/gpucore_cool:dyn_coeff = <0x0>
+/meson-cooldev@0/cooling_devices/gpucore_cool:cluster_id = <0x0>
+/meson-cooldev@0/cooling_devices/gpucore_cool:gpu_pp = <0x2>
+/meson-cooldev@0/cooling_devices/gpucore_cool:node_name = "gpucore_cool0"
+/meson-cooldev@0/cooling_devices/gpucore_cool:device_type = "gpucore"
+/meson-cooldev@0/cpufreq_cool0 {
+/meson-cooldev@0/cpufreq_cool0:#cooling-cells = <0x2>
+/meson-cooldev@0/cpufreq_cool0:phandle = <0x61>
+/meson-cooldev@0/cpufreq_cool1 {
+/meson-cooldev@0/cpufreq_cool1:#cooling-cells = <0x2>
+/meson-cooldev@0/cpufreq_cool1:phandle = <0x62>
+/meson-cooldev@0/cpucore_cool {
+/meson-cooldev@0/cpucore_cool:#cooling-cells = <0x2>
+/meson-cooldev@0/cpucore_cool:phandle = <0x63>
+/meson-cooldev@0/gpufreq_cool0 {
+/meson-cooldev@0/gpufreq_cool0:#cooling-cells = <0x2>
+/meson-cooldev@0/gpufreq_cool0:phandle = <0x64>
+/meson-cooldev@0/gpucore_cool0 {
+/meson-cooldev@0/gpucore_cool0:#cooling-cells = <0x2>
+/meson-cooldev@0/gpucore_cool0:phandle = <0x65>
+/thermal-zones {
+/thermal-zones/soc_thermal {
+/thermal-zones/soc_thermal:polling-delay = <0x3e8>
+/thermal-zones/soc_thermal:polling-delay-passive = <0x64>
+/thermal-zones/soc_thermal:sustainable-power = <0xdde>
+/thermal-zones/soc_thermal:thermal-sensors = <0x5f 0x0>
+/thermal-zones/soc_thermal:phandle = <0x102>
+/thermal-zones/soc_thermal/trips {
+/thermal-zones/soc_thermal/trips/trip-point@0 {
+/thermal-zones/soc_thermal/trips/trip-point@0:temperature = <0xea60>
+/thermal-zones/soc_thermal/trips/trip-point@0:hysteresis = <0x1388>
+/thermal-zones/soc_thermal/trips/trip-point@0:type = "passive"
+/thermal-zones/soc_thermal/trips/trip-point@0:phandle = <0x103>
+/thermal-zones/soc_thermal/trips/trip-point@1 {
+/thermal-zones/soc_thermal/trips/trip-point@1:temperature = <0x124f8>
+/thermal-zones/soc_thermal/trips/trip-point@1:hysteresis = <0x1388>
+/thermal-zones/soc_thermal/trips/trip-point@1:type = "passive"
+/thermal-zones/soc_thermal/trips/trip-point@1:phandle = <0x60>
+/thermal-zones/soc_thermal/trips/trip-point@2 {
+/thermal-zones/soc_thermal/trips/trip-point@2:temperature = <0x14c08>
+/thermal-zones/soc_thermal/trips/trip-point@2:hysteresis = <0x1388>
+/thermal-zones/soc_thermal/trips/trip-point@2:type = "hot"
+/thermal-zones/soc_thermal/trips/trip-point@2:phandle = <0x104>
+/thermal-zones/soc_thermal/trips/trip-point@3 {
+/thermal-zones/soc_thermal/trips/trip-point@3:temperature = <0x1adb0>
+/thermal-zones/soc_thermal/trips/trip-point@3:hysteresis = <0x3e8>
+/thermal-zones/soc_thermal/trips/trip-point@3:type = "critical"
+/thermal-zones/soc_thermal/trips/trip-point@3:phandle = <0x105>
+/thermal-zones/soc_thermal/cooling-maps {
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map0 {
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map0:trip = <0x60>
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map0:cooling-device = <0x61 0x0 0xa>
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map0:contribution = <0x400>
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map1 {
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map1:trip = <0x60>
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map1:cooling-device = <0x62 0x0 0x9>
+/thermal-zones/soc_thermal/cooling-maps/cpufreq_cooling_map1:contribution = <0x400>
+/thermal-zones/soc_thermal/cooling-maps/cpucore_cooling_map {
+/thermal-zones/soc_thermal/cooling-maps/cpucore_cooling_map:trip = <0x60>
+/thermal-zones/soc_thermal/cooling-maps/cpucore_cooling_map:cooling-device = <0x63 0x0 0x5>
+/thermal-zones/soc_thermal/cooling-maps/cpucore_cooling_map:contribution = <0x400>
+/thermal-zones/soc_thermal/cooling-maps/gpufreq_cooling_map {
+/thermal-zones/soc_thermal/cooling-maps/gpufreq_cooling_map:trip = <0x60>
+/thermal-zones/soc_thermal/cooling-maps/gpufreq_cooling_map:cooling-device = <0x64 0x0 0x4>
+/thermal-zones/soc_thermal/cooling-maps/gpufreq_cooling_map:contribution = <0x400>
+/thermal-zones/soc_thermal/cooling-maps/gpucore_cooling_map {
+/thermal-zones/soc_thermal/cooling-maps/gpucore_cooling_map:trip = <0x60>
+/thermal-zones/soc_thermal/cooling-maps/gpucore_cooling_map:cooling-device = <0x65 0x0 0x2>
+/thermal-zones/soc_thermal/cooling-maps/gpucore_cooling_map:contribution = <0x400>
+/thermal-zones/ddr_thermal {
+/thermal-zones/ddr_thermal:polling-delay = <0x3e8>
+/thermal-zones/ddr_thermal:polling-delay-passive = <0x64>
+/thermal-zones/ddr_thermal:sustainable-power = <0xdde>
+/thermal-zones/ddr_thermal:thermal-sensors = <0x66 0x1>
+/thermal-zones/ddr_thermal:phandle = <0x106>
+/thermal-zones/ddr_thermal/trips {
+/thermal-zones/ddr_thermal/trips/trip-point@0 {
+/thermal-zones/ddr_thermal/trips/trip-point@0:temperature = <0xea60>
+/thermal-zones/ddr_thermal/trips/trip-point@0:hysteresis = <0x1388>
+/thermal-zones/ddr_thermal/trips/trip-point@0:type = "passive"
+/thermal-zones/ddr_thermal/trips/trip-point@0:phandle = <0x107>
+/thermal-zones/ddr_thermal/trips/trip-point@1 {
+/thermal-zones/ddr_thermal/trips/trip-point@1:temperature = <0x124f8>
+/thermal-zones/ddr_thermal/trips/trip-point@1:hysteresis = <0x1388>
+/thermal-zones/ddr_thermal/trips/trip-point@1:type = "passive"
+/thermal-zones/ddr_thermal/trips/trip-point@1:phandle = <0x108>
+/thermal-zones/ddr_thermal/trips/trip-point@2 {
+/thermal-zones/ddr_thermal/trips/trip-point@2:temperature = <0x14c08>
+/thermal-zones/ddr_thermal/trips/trip-point@2:hysteresis = <0x1388>
+/thermal-zones/ddr_thermal/trips/trip-point@2:type = "hot"
+/thermal-zones/ddr_thermal/trips/trip-point@2:phandle = <0x109>
+/thermal-zones/ddr_thermal/trips/trip-point@3 {
+/thermal-zones/ddr_thermal/trips/trip-point@3:temperature = <0x1adb0>
+/thermal-zones/ddr_thermal/trips/trip-point@3:hysteresis = <0x3e8>
+/thermal-zones/ddr_thermal/trips/trip-point@3:type = "critical"
+/thermal-zones/ddr_thermal/trips/trip-point@3:phandle = <0x10a>
+/aml_snd_iomap {
+/aml_snd_iomap:compatible = "amlogic, snd-iomap"
+/aml_snd_iomap:status = "okay"
+/aml_snd_iomap:#address-cells = <0x1>
+/aml_snd_iomap:#size-cells = <0x1>
+/aml_snd_iomap:ranges = len=0
+/aml_snd_iomap/pdm_bus {
+/aml_snd_iomap/pdm_bus:reg = <0xff640000 0x2000>
+/aml_snd_iomap/audiobus_base {
+/aml_snd_iomap/audiobus_base:reg = <0xff642000 0x2000>
+/aml_snd_iomap/audiolocker_base {
+/aml_snd_iomap/audiolocker_base:reg = <0xff64a000 0x2000>
+/aml_snd_iomap/eqdrc_base {
+/aml_snd_iomap/eqdrc_base:reg = <0xff656000 0x1800>
+/aml_snd_iomap/reset_base {
+/aml_snd_iomap/reset_base:reg = <0xffd01000 0x1000>
+/pwmao_d-regulator {
+/pwmao_d-regulator:compatible = "pwm-regulator"
+/pwmao_d-regulator:pinctrl-names = "default"
+/pwmao_d-regulator:pinctrl-0 = <0x67>
+/pwmao_d-regulator:pwms = <0x68 0x1 0x4e2 0x0>
+/pwmao_d-regulator:regulator-name = "vddcpu0"
+/pwmao_d-regulator:regulator-min-microvolt = <0xb0068>
+/pwmao_d-regulator:regulator-max-microvolt = <0xf9830>
+/pwmao_d-regulator:regulator-always-on = len=0
+/pwmao_d-regulator:max-duty-cycle = <0x4e2>
+/pwmao_d-regulator:voltage-table = <0xf9830 0x0 0xf6d38 0x3 0xf4628 0x6 0xf1f18 0xa 0xef808 0xd 0xed0f8 0x10 0xea9e8 0x14 0xe82d8 0x17 0xe5bc8 0x1a 0xe34b8 0x1e 0xe0da8 0x21 0xde698 0x24 0xdbf88 0x28 0xd9878 0x2b 0xd7168 0x2e 0xd4a58 0x32 0xd2348 0x35 0xcfc38 0x38 0xcd528 0x3c 0xcae18 0x3f 0xc8708 0x43 0xc5ff8 0x46 0xc38e8 0x49 0xc11d8 0x4c 0xbeac8 0x50 0xbc3b8 0x53 0xb9ca8 0x56 0xb7598 0x5a 0xb4e88 0x5d 0xb2778 0x60 0xb0068 0x64>
+/pwmao_d-regulator:status = "okay"
+/pwmao_d-regulator:phandle = <0x22>
+/pwmab_a-regulator {
+/pwmab_a-regulator:compatible = "pwm-regulator"
+/pwmab_a-regulator:pinctrl-names = "default"
+/pwmab_a-regulator:pinctrl-0 = <0x69>
+/pwmab_a-regulator:pwms = <0x6a 0x0 0x4e2 0x0>
+/pwmab_a-regulator:regulator-name = "vddcpu1"
+/pwmab_a-regulator:regulator-min-microvolt = <0xb0068>
+/pwmab_a-regulator:regulator-max-microvolt = <0xf9830>
+/pwmab_a-regulator:regulator-always-on = len=0
+/pwmab_a-regulator:max-duty-cycle = <0x4e2>
+/pwmab_a-regulator:voltage-table = <0xf9830 0x0 0xf6d38 0x3 0xf4628 0x6 0xf1f18 0xa 0xef808 0xd 0xed0f8 0x10 0xea9e8 0x14 0xe82d8 0x17 0xe5bc8 0x1a 0xe34b8 0x1e 0xe0da8 0x21 0xde698 0x24 0xdbf88 0x28 0xd9878 0x2b 0xd7168 0x2e 0xd4a58 0x32 0xd2348 0x35 0xcfc38 0x38 0xcd528 0x3c 0xcae18 0x3f 0xc8708 0x43 0xc5ff8 0x46 0xc38e8 0x49 0xc11d8 0x4c 0xbeac8 0x50 0xbc3b8 0x53 0xb9ca8 0x56 0xb7598 0x5a 0xb4e88 0x5d 0xb2778 0x60 0xb0068 0x64>
+/pwmab_a-regulator:status = "okay"
+/pwmab_a-regulator:phandle = <0x26>
+/rng {
+/rng:compatible = "amlogic,meson-rng"
+/rng:status = "okay"
+/rng:#address-cells = <0x1>
+/rng:#size-cells = <0x1>
+/rng:reg = <0xff630218 0x4>
+/rng:quality = len=2
+/ddr_bandwidth {
+/ddr_bandwidth:compatible = "amlogic, ddr-bandwidth"
+/ddr_bandwidth:status = "okay"
+/ddr_bandwidth:reg = <0xff638000 0x100 0xff638c00 0x100>
+/ddr_bandwidth:interrupts = <0x0 0x34 0x1>
+/ddr_bandwidth:interrupt-names = "ddr_bandwidth"
+/dmc_monitor {
+/dmc_monitor:compatible = "amlogic, dmc_monitor"
+/dmc_monitor:status = "okay"
+/dmc_monitor:reg_base = <0xff639000>
+/dmc_monitor:interrupts = <0x0 0x33 0x1>
+/isp-sc@ff655400 {
+/isp-sc@ff655400:compatible = "amlogic, isp-sc"
+/isp-sc@ff655400:reg = <0xff655400 0x1000>
+/isp-sc@ff655400:reg-names = "isp_sc"
+/isp-sc@ff655400:interrupts = <0x0 0x11 0x0>
+/isp-sc@ff655400:interrupt-names = "isp_sc"
+/isp-sc@ff655400:phandle = <0x6b>
+/isp@ff140000 {
+/isp@ff140000:compatible = "arm, isp"
+/isp@ff140000:reg = <0xff140000 0x40000>
+/isp@ff140000:reg-names = "ISP"
+/isp@ff140000:isp-efuse = <0xff630038 0x4000>
+/isp@ff140000:interrupts = <0x0 0x8e 0x4>
+/isp@ff140000:interrupt-names = "ISP"
+/isp@ff140000:temper-buf-size = <0x18>
+/isp@ff140000:clocks = <0x13 0xea 0x13 0xeb>
+/isp@ff140000:clock-names = "cts_mipi_isp_clk_composite","cts_mipi_csi_phy_clk0_composite"
+/isp@ff140000:link-device = <0x6b>
+/isp@ff140000:status = "disabled"
+/isp@ff140000:phandle = <0x10b>
+/isp-adapter@ff650000 {
+/isp-adapter@ff650000:compatible = "amlogic, isp-adapter"
+/isp-adapter@ff650000:reg = <0xff650000 0x6000>
+/isp-adapter@ff650000:reg-names = "adapter"
+/isp-adapter@ff650000:interrupts = <0x0 0xb3 0x0>
+/isp-adapter@ff650000:interrupt-names = "adapter-irq"
+/isp-adapter@ff650000:mem_alloc = <0x30>
+/isp-adapter@ff650000:status = "disabled"
+/isp-adapter@ff650000:phandle = <0x6c>
+/phy-csi@ff650000 {
+/phy-csi@ff650000:compatible = "amlogic, phy-csi"
+/phy-csi@ff650000:reg = <0xff650000 0x2000 0xff652000 0x2000 0xff63c300 0x100 0xff654000 0x100 0xff654400 0x100>
+/phy-csi@ff650000:reg-names = "csi2_phy0","csi2_phy1","aphy_reg","csi0_host","csi1_host"
+/phy-csi@ff650000:interrupts = <0x0 0x29 0x0 0x0 0x2a 0x0 0x0 0x48 0x0 0x0 0x4a 0x0 0x0 0x57 0x0 0x0 0x58 0x0>
+/phy-csi@ff650000:interrupt-names = "phy0-irq","phy1-irq","csi-host0-intr2","csi-host0-intr1","csi-host1-intr2","csi-host1-intr1"
+/phy-csi@ff650000:link-device = <0x6c>
+/phy-csi@ff650000:phandle = <0x10c>
+/defendkey {
+/defendkey:compatible = "amlogic, defendkey"
+/defendkey:reg = <0xff630218 0x4>
+/defendkey:mem_size = <0x0 0x100000>
+/defendkey:status = "okay"
+/defendkey:phandle = <0x10d>
+/aliases {
+/aliases:serial0 = "/soc/aobus@ff800000/serial@3000"
+/aliases:serial1 = "/serial@ffd24000"
+/aliases:serial2 = "/serial@ffd23000"
+/aliases:serial3 = "/serial@ffd22000"
+/aliases:serial4 = "/soc/aobus@ff800000/serial@4000"
+/aliases:i2c0 = "/soc/cbus@ffd00000/i2c@1f000"
+/aliases:i2c1 = "/soc/cbus@ffd00000/i2c@1e000"
+/aliases:i2c2 = "/soc/cbus@ffd00000/i2c@1d000"
+/aliases:i2c3 = "/soc/cbus@ffd00000/i2c@1c000"
+/aliases:i2c4 = "/soc/aobus@ff800000/i2c@5000"
+/aliases:tsensor0 = "/p_tsensor@ff634594"
+/aliases:tsensor1 = "/d_tsensor@ff800228"
+/memory@00000000 {
+/memory@00000000:device_type = "memory"
+/memory@00000000:linux,usable-memory = <0x0 0xf5000000>
+/memory@00000000:phandle = <0x10e>
+/reserved-memory {
+/reserved-memory:#address-cells = <0x1>
+/reserved-memory:#size-cells = <0x1>
+/reserved-memory:ranges = len=0
+/reserved-memory/ramoops@0x07400000 {
+/reserved-memory/ramoops@0x07400000:compatible = "ramoops"
+/reserved-memory/ramoops@0x07400000:reg = <0x7400000 0x100000>
+/reserved-memory/ramoops@0x07400000:record-size = <0x8000>
+/reserved-memory/ramoops@0x07400000:console-size = <0x8000>
+/reserved-memory/ramoops@0x07400000:ftrace-size = <0x40000>
+/reserved-memory/linux,secmon {
+/reserved-memory/linux,secmon:compatible = "shared-dma-pool"
+/reserved-memory/linux,secmon:reusable = len=0
+/reserved-memory/linux,secmon:size = <0x400000>
+/reserved-memory/linux,secmon:alignment = <0x400000>
+/reserved-memory/linux,secmon:alloc-ranges = <0x5000000 0x400000>
+/reserved-memory/linux,secmon:clear-map = len=0
+/reserved-memory/linux,secmon:phandle = <0x27>
+/reserved-memory/linux,secos {
+/reserved-memory/linux,secos:status = "disable"
+/reserved-memory/linux,secos:compatible = "amlogic, aml_secos_memory"
+/reserved-memory/linux,secos:reg = <0x5300000 0x2000000>
+/reserved-memory/linux,secos:no-map = len=0
+/reserved-memory/linux,secos:phandle = <0x10f>
+/reserved-memory/linux,meson-fb {
+/reserved-memory/linux,meson-fb:compatible = "shared-dma-pool"
+/reserved-memory/linux,meson-fb:reusable = len=0
+/reserved-memory/linux,meson-fb:size = <0x800000>
+/reserved-memory/linux,meson-fb:alignment = <0x400000>
+/reserved-memory/linux,meson-fb:alloc-ranges = <0x7f800000 0x800000>
+/reserved-memory/linux,meson-fb:phandle = <0x4e>
+/reserved-memory/linux,ion-dev {
+/reserved-memory/linux,ion-dev:compatible = "shared-dma-pool"
+/reserved-memory/linux,ion-dev:reusable = len=0
+/reserved-memory/linux,ion-dev:size = <0x8000000>
+/reserved-memory/linux,ion-dev:alignment = <0x400000>
+/reserved-memory/linux,ion-dev:phandle = <0x35>
+/reserved-memory/linux,di_cma {
+/reserved-memory/linux,di_cma:compatible = "shared-dma-pool"
+/reserved-memory/linux,di_cma:reusable = len=0
+/reserved-memory/linux,di_cma:size = <0x2800000>
+/reserved-memory/linux,di_cma:alignment = <0x400000>
+/reserved-memory/linux,di_cma:phandle = <0x75>
+/reserved-memory/linux,ppmgr {
+/reserved-memory/linux,ppmgr:compatible = "shared-dma-pool"
+/reserved-memory/linux,ppmgr:size = <0x0>
+/reserved-memory/linux,ppmgr:phandle = <0x74>
+/reserved-memory/linux,codec_mm_cma {
+/reserved-memory/linux,codec_mm_cma:compatible = "shared-dma-pool"
+/reserved-memory/linux,codec_mm_cma:reusable = len=0
+/reserved-memory/linux,codec_mm_cma:size = <0x13400000>
+/reserved-memory/linux,codec_mm_cma:alignment = <0x400000>
+/reserved-memory/linux,codec_mm_cma:linux,contiguous-region = len=0
+/reserved-memory/linux,codec_mm_cma:clear-map = len=0
+/reserved-memory/linux,codec_mm_cma:phandle = <0x71>
+/reserved-memory/linux,codec_mm_reserved {
+/reserved-memory/linux,codec_mm_reserved:compatible = "amlogic, codec-mm-reserved"
+/reserved-memory/linux,codec_mm_reserved:size = <0x0>
+/reserved-memory/linux,codec_mm_reserved:alignment = <0x100000>
+/reserved-memory/linux,codec_mm_reserved:phandle = <0x72>
+/reserved-memory/linux,galcore {
+/reserved-memory/linux,galcore:compatible = "shared-dma-pool"
+/reserved-memory/linux,galcore:reusable = len=0
+/reserved-memory/linux,galcore:size = <0x1000000>
+/reserved-memory/linux,galcore:alignment = <0x400000>
+/reserved-memory/linux,galcore:linux,contiguous-region = len=0
+/reserved-memory/linux,galcore:phandle = <0x4b>
+/reserved-memory/linux,isp_cma {
+/reserved-memory/linux,isp_cma:compatible = "shared-dma-pool"
+/reserved-memory/linux,isp_cma:reusable = len=0
+/reserved-memory/linux,isp_cma:status = "disabled"
+/reserved-memory/linux,isp_cma:size = <0x6800000>
+/reserved-memory/linux,isp_cma:alignment = <0x400000>
+/reserved-memory/linux,isp_cma:phandle = <0x110>
+/reserved-memory/linux,adapt_cma {
+/reserved-memory/linux,adapt_cma:compatible = "shared-dma-pool"
+/reserved-memory/linux,adapt_cma:reusable = len=0
+/reserved-memory/linux,adapt_cma:status = "disabled"
+/reserved-memory/linux,adapt_cma:size = <0x1800000>
+/reserved-memory/linux,adapt_cma:alignment = <0x400000>
+/reserved-memory/linux,adapt_cma:phandle = <0x111>
+/led {
+/led:compatible = "sysled-rgb-leds"
+/led:status = "okay"
+/led:r-gpios = <0x2d 0xb 0x0>
+/led:g-gpios = <0x2c 0x31 0x3>
+/led:default-active-trigger = "input-invert"
+/led:default-active-color = <0xffff00>
+/led:default-suspend-trigger = "default-on"
+/led:default-suspend-color = <0xff00>
+/led:default-hibernate-mode = "on"
+/led:default-hibernate-color = <0xff0000>
+/cvbsout {
+/cvbsout:compatible = "amlogic, cvbsout-g12b"
+/cvbsout:dev_name = "cvbsout"
+/cvbsout:status = "okay"
+/cvbsout:clocks = <0x13 0x55 0x13 0x4e 0x13 0x4f 0x13 0x57>
+/cvbsout:clock-names = "venci_top_gate","venci_0_gate","venci_1_gate","vdac_clk_gate"
+/cvbsout:clk_path = <0x0>
+/cvbsout:performance = <0x1bf0 0x9 0x1b56 0x333 0x1b12 0x8080 0x1b05 0xfd 0x1c59 0xf850 0xffff 0x0>
+/cvbsout:performance_sarft = <0x1bf0 0x9 0x1b56 0x333 0x1b12 0x0 0x1b05 0x9 0x1c59 0xfc48 0xffff 0x0>
+/cvbsout:out_switch_gpio = <0x2c 0x3b 0x1>
+/bt-dev {
+/bt-dev:compatible = "amlogic, bt-dev"
+/bt-dev:dev_name = "bt-dev"
+/bt-dev:status = "okay"
+/bt-dev:gpio_reset = <0x2c 0x53 0x0>
+/bt-dev:gpio_hostwake = <0x2c 0x55 0x0>
+/wifi {
+/wifi:compatible = "amlogic, aml_wifi"
+/wifi:dev_name = "aml_wifi"
+/wifi:status = "okay"
+/wifi:interrupt_pin = <0x2c 0x49 0x0>
+/wifi:irq_trigger_type = "GPIO_IRQ_LOW"
+/wifi:power_on_pin = <0x2d 0xa 0x0>
+/wifi:dhd_static_buf = len=0
+/wifi:pinctrl-names = "default"
+/wifi:pinctrl-0 = <0x6d>
+/wifi:pwm_config = <0x6e>
+/wifi_pwm_conf {
+/wifi_pwm_conf:phandle = <0x6e>
+/wifi_pwm_conf/pwm_channel1_conf {
+/wifi_pwm_conf/pwm_channel1_conf:pwms = <0x6f 0x0 0x774d 0x0>
+/wifi_pwm_conf/pwm_channel1_conf:duty-cycle = <0x3ba6>
+/wifi_pwm_conf/pwm_channel1_conf:times = <0xa>
+/wifi_pwm_conf/pwm_channel2_conf {
+/wifi_pwm_conf/pwm_channel2_conf:pwms = <0x6f 0x2 0x7724 0x0>
+/wifi_pwm_conf/pwm_channel2_conf:duty-cycle = <0x3b92>
+/wifi_pwm_conf/pwm_channel2_conf:times = <0xc>
+/wifi_chipid {
+/wifi_chipid:compatible = "amlogic, wifi_chipid_adc"
+/wifi_chipid:status = "okay"
+/wifi_chipid:io-channels = <0x70 0x1>
+/wifi_chipid:io-channel-names = "key-chan-1"
+/wifi_chipid:adc_chan = <0x1>
+/codec_mm {
+/codec_mm:compatible = "amlogic, codec, mm"
+/codec_mm:memory-region = <0x71 0x72>
+/codec_mm:dev_name = "codec_mm"
+/codec_mm:status = "okay"
+/linux,picdec {
+/linux,picdec:compatible = "shared-dma-pool"
+/linux,picdec:reusable = len=0
+/linux,picdec:size = <0x0>
+/linux,picdec:alignment = <0x0>
+/linux,picdec:linux,contiguous-region = len=0
+/linux,picdec:phandle = <0x73>
+/picdec {
+/picdec:compatible = "amlogic, picdec"
+/picdec:memory-region = <0x73>
+/picdec:dev_name = "picdec"
+/picdec:status = "okay"
+/ppmgr {
+/ppmgr:compatible = "amlogic, ppmgr"
+/ppmgr:memory-region = <0x74>
+/ppmgr:dev_name = "ppmgr"
+/ppmgr:status = "okay"
+/deinterlace {
+/deinterlace:compatible = "amlogic, deinterlace"
+/deinterlace:status = "okay"
+/deinterlace:flag_cma = <0x1>
+/deinterlace:memory-region = <0x75>
+/deinterlace:interrupts = <0x0 0x2e 0x1 0x0 0x28 0x1>
+/deinterlace:interrupt-names = "pre_irq","post_irq"
+/deinterlace:clocks = <0x13 0x9b 0x13 0x9c>
+/deinterlace:clock-names = "vpu_clkb_tmp_composite","vpu_clkb_composite"
+/deinterlace:clock-range = <0x14e 0x29b>
+/deinterlace:buffer-size = <0x3e2c40>
+/deinterlace:post-wr-support = <0x1>
+/deinterlace:nr10bit-support = <0x1>
+/deinterlace:nrds-enable = <0x1>
+/deinterlace:pps-enable = <0x1>
+/ionvideo {
+/ionvideo:compatible = "amlogic, ionvideo"
+/ionvideo:dev_name = "ionvideo"
+/ionvideo:status = "okay"
+/amlvideo2_0 {
+/amlvideo2_0:compatible = "amlogic, amlvideo2"
+/amlvideo2_0:dev_name = "amlvideo2"
+/amlvideo2_0:status = "okay"
+/amlvideo2_0:amlvideo2_id = <0x0>
+/amlvideo2_0:cma_mode = <0x1>
+/amlvideo2_1 {
+/amlvideo2_1:compatible = "amlogic, amlvideo2"
+/amlvideo2_1:dev_name = "amlvideo2"
+/amlvideo2_1:status = "okay"
+/amlvideo2_1:amlvideo2_id = <0x1>
+/amlvideo2_1:cma_mode = <0x1>
+/gpio_keypad {
+/gpio_keypad:compatible = "amlogic, gpio_keypad"
+/gpio_keypad:status = "okay"
+/gpio_keypad:scan_period = <0x14>
+/gpio_keypad:key_num = <0x1>
+/gpio_keypad:key_name = "power"
+/gpio_keypad:key_code = <0x74>
+/gpio_keypad:key-gpios = <0x2d 0x6 0x0>
+/gpio_keypad:detect_mode = <0x0>
+/adc_keypad {
+/adc_keypad:compatible = "amlogic, adc_keypad"
+/adc_keypad:status = "okay"
+/adc_keypad:key_name = "vol-","vol+","enter"
+/adc_keypad:key_num = <0x3>
+/adc_keypad:io-channels = <0x70 0x2>
+/adc_keypad:io-channel-names = "key-chan-2"
+/adc_keypad:key_chan = <0x2 0x2 0x2>
+/adc_keypad:key_code = <0x72 0x73 0x1c>
+/adc_keypad:key_val = <0x8f 0x10a 0x185>
+/adc_keypad:key_tolerance = <0x28 0x28 0x28>
+/unifykey {
+/unifykey:compatible = "amlogic, unifykey"
+/unifykey:status = "ok"
+/unifykey:unifykey-num = <0x11>
+/unifykey:unifykey-index-0 = <0x76>
+/unifykey:unifykey-index-1 = <0x77>
+/unifykey:unifykey-index-2 = <0x78>
+/unifykey:unifykey-index-3 = <0x79>
+/unifykey:unifykey-index-4 = <0x7a>
+/unifykey:unifykey-index-5 = <0x7b>
+/unifykey:unifykey-index-6 = <0x7c>
+/unifykey:unifykey-index-7 = <0x7d>
+/unifykey:unifykey-index-8 = <0x7e>
+/unifykey:unifykey-index-9 = <0x7f>
+/unifykey:unifykey-index-10 = <0x80>
+/unifykey:unifykey-index-11 = <0x81>
+/unifykey:unifykey-index-12 = <0x82>
+/unifykey:unifykey-index-13 = <0x83>
+/unifykey:unifykey-index-14 = <0x84>
+/unifykey:unifykey-index-15 = <0x85>
+/unifykey:unifykey-index-16 = <0x86>
+/unifykey/key_0 {
+/unifykey/key_0:key-name = "usid"
+/unifykey/key_0:key-device = "normal"
+/unifykey/key_0:key-permit = "read","write","del"
+/unifykey/key_0:phandle = <0x76>
+/unifykey/key_1 {
+/unifykey/key_1:key-name = "mac"
+/unifykey/key_1:key-device = "normal"
+/unifykey/key_1:key-permit = "read","write","del"
+/unifykey/key_1:phandle = <0x77>
+/unifykey/key_2 {
+/unifykey/key_2:key-name = "hdcp"
+/unifykey/key_2:key-device = "secure"
+/unifykey/key_2:key-type = "sha1"
+/unifykey/key_2:key-permit = "read","write","del"
+/unifykey/key_2:phandle = <0x78>
+/unifykey/key_3 {
+/unifykey/key_3:key-name = "secure_boot_set"
+/unifykey/key_3:key-device = "efuse"
+/unifykey/key_3:key-permit = "write"
+/unifykey/key_3:phandle = <0x79>
+/unifykey/key_4 {
+/unifykey/key_4:key-name = "mac_bt"
+/unifykey/key_4:key-device = "normal"
+/unifykey/key_4:key-permit = "read","write","del"
+/unifykey/key_4:key-type = "mac"
+/unifykey/key_4:phandle = <0x7a>
+/unifykey/key_5 {
+/unifykey/key_5:key-name = "mac_wifi"
+/unifykey/key_5:key-device = "normal"
+/unifykey/key_5:key-permit = "read","write","del"
+/unifykey/key_5:key-type = "mac"
+/unifykey/key_5:phandle = <0x7b>
+/unifykey/key_6 {
+/unifykey/key_6:key-name = "hdcp2_tx"
+/unifykey/key_6:key-device = "normal"
+/unifykey/key_6:key-permit = "read","write","del"
+/unifykey/key_6:phandle = <0x7c>
+/unifykey/key_7 {
+/unifykey/key_7:key-name = "hdcp2_rx"
+/unifykey/key_7:key-device = "normal"
+/unifykey/key_7:key-permit = "read","write","del"
+/unifykey/key_7:phandle = <0x7d>
+/unifykey/key_8 {
+/unifykey/key_8:key-name = "widevinekeybox"
+/unifykey/key_8:key-device = "secure"
+/unifykey/key_8:key-permit = "read","write","del"
+/unifykey/key_8:phandle = <0x7e>
+/unifykey/key_9 {
+/unifykey/key_9:key-name = "deviceid"
+/unifykey/key_9:key-device = "normal"
+/unifykey/key_9:key-permit = "read","write","del"
+/unifykey/key_9:phandle = <0x7f>
+/unifykey/key_10 {
+/unifykey/key_10:key-name = "hdcp22_fw_private"
+/unifykey/key_10:key-device = "secure"
+/unifykey/key_10:key-permit = "read","write","del"
+/unifykey/key_10:phandle = <0x80>
+/unifykey/key_11 {
+/unifykey/key_11:key-name = "PlayReadykeybox25"
+/unifykey/key_11:key-device = "secure"
+/unifykey/key_11:key-permit = "read","write","del"
+/unifykey/key_11:phandle = <0x81>
+/unifykey/key_12 {
+/unifykey/key_12:key-name = "prpubkeybox"
+/unifykey/key_12:key-device = "secure"
+/unifykey/key_12:key-permit = "read","write","del"
+/unifykey/key_12:phandle = <0x82>
+/unifykey/key_13 {
+/unifykey/key_13:key-name = "prprivkeybox"
+/unifykey/key_13:key-device = "secure"
+/unifykey/key_13:key-permit = "read","write","del"
+/unifykey/key_13:phandle = <0x83>
+/unifykey/key_14 {
+/unifykey/key_14:key-name = "attestationkeybox"
+/unifykey/key_14:key-device = "secure"
+/unifykey/key_14:key-permit = "read","write","del"
+/unifykey/key_14:phandle = <0x84>
+/unifykey/key_15 {
+/unifykey/key_15:key-name = "netflix_mgkid"
+/unifykey/key_15:key-device = "secure"
+/unifykey/key_15:key-permit = "read","write","del"
+/unifykey/key_15:phandle = <0x85>
+/unifykey/key_16 {
+/unifykey/key_16:key-name = "attestationdevidbox"
+/unifykey/key_16:key-device = "secure"
+/unifykey/key_16:key-permit = "read","write","del"
+/unifykey/key_16:phandle = <0x86>
+/efusekey {
+/efusekey:keynum = <0x4>
+/efusekey:key0 = <0x87>
+/efusekey:key1 = <0x88>
+/efusekey:key2 = <0x89>
+/efusekey:key3 = <0x8a>
+/efusekey:phandle = <0x112>
+/efusekey/key_0 {
+/efusekey/key_0:keyname = "mac"
+/efusekey/key_0:offset = <0x0>
+/efusekey/key_0:size = <0x6>
+/efusekey/key_0:phandle = <0x87>
+/efusekey/key_1 {
+/efusekey/key_1:keyname = "mac_bt"
+/efusekey/key_1:offset = <0x6>
+/efusekey/key_1:size = <0x6>
+/efusekey/key_1:phandle = <0x88>
+/efusekey/key_2 {
+/efusekey/key_2:keyname = "mac_wifi"
+/efusekey/key_2:offset = <0xc>
+/efusekey/key_2:size = <0x6>
+/efusekey/key_2:phandle = <0x89>
+/efusekey/key_3 {
+/efusekey/key_3:keyname = "usid"
+/efusekey/key_3:offset = <0x12>
+/efusekey/key_3:size = <0x10>
+/efusekey/key_3:phandle = <0x8a>
+/amlvecm {
+/amlvecm:compatible = "amlogic, vecm"
+/amlvecm:dev_name = "aml_vecm"
+/amlvecm:status = "okay"
+/amlvecm:gamma_en = <0x0>
+/amlvecm:wb_en = <0x0>
+/amlvecm:cm_en = <0x0>
+/amlvecm:interrupts = <0x0 0x38 0x1>
+/amlvecm:interrupt-names = "vsync2"
+/amdolby_vision {
+/amdolby_vision:compatible = "amlogic, dolby_vision_g12a"
+/amdolby_vision:dev_name = "aml_amdolby_vision_driver"
+/amdolby_vision:status = "okay"
+/amdolby_vision:tv_mode = <0x0>
+/dummy {
+/dummy:#sound-dai-cells = <0x0>
+/dummy:compatible = "amlogic, aml_dummy_codec"
+/dummy:status = "okay"
+/dummy:phandle = <0x8d>
+/t9015 {
+/t9015:#sound-dai-cells = <0x0>
+/t9015:compatible = "amlogic, aml_codec_T9015"
+/t9015:reg = <0xff632000 0x2000>
+/t9015:is_auge_used = <0x1>
+/t9015:tdmout_index = <0x1>
+/t9015:status = "okay"
+/t9015:phandle = <0x8f>
+/eqdrc {
+/eqdrc:eqdrc_module = <0x1>
+/eqdrc:lane_mask = <0x1>
+/eqdrc:channel_mask = <0x3>
+/eqdrc:phandle = <0x8b>
+/auge_sound {
+/auge_sound:compatible = "amlogic, g12a-sound-card"
+/auge_sound:aml-audio-card,name = "AML-AUGESOUND"
+/auge_sound:aml-audio-card,effect = <0x8b>
+/auge_sound/aml-audio-card,dai-link@0 {
+/auge_sound/aml-audio-card,dai-link@0:format = "dsp_a"
+/auge_sound/aml-audio-card,dai-link@0:mclk-fs = <0x200>
+/auge_sound/aml-audio-card,dai-link@0:suffix-name = "alsaPORT-pcm"
+/auge_sound/aml-audio-card,dai-link@0/cpu {
+/auge_sound/aml-audio-card,dai-link@0/cpu:sound-dai = <0x8c>
+/auge_sound/aml-audio-card,dai-link@0/cpu:dai-tdm-slot-tx-mask = <0x1 0x1 0x1 0x1 0x1 0x1 0x1 0x1>
+/auge_sound/aml-audio-card,dai-link@0/cpu:dai-tdm-slot-rx-mask = <0x1 0x1 0x1 0x1 0x1 0x1 0x1 0x1>
+/auge_sound/aml-audio-card,dai-link@0/cpu:dai-tdm-slot-num = <0x8>
+/auge_sound/aml-audio-card,dai-link@0/cpu:dai-tdm-slot-width = <0x20>
+/auge_sound/aml-audio-card,dai-link@0/cpu:system-clock-frequency = <0x1770000>
+/auge_sound/aml-audio-card,dai-link@0/cpu:phandle = <0x113>
+/auge_sound/aml-audio-card,dai-link@0/codec {
+/auge_sound/aml-audio-card,dai-link@0/codec:sound-dai = <0x8d 0x8d>
+/auge_sound/aml-audio-card,dai-link@0/codec:phandle = <0x114>
+/auge_sound/aml-audio-card,dai-link@1 {
+/auge_sound/aml-audio-card,dai-link@1:format = "i2s"
+/auge_sound/aml-audio-card,dai-link@1:mclk-fs = <0x100>
+/auge_sound/aml-audio-card,dai-link@1:continuous-clock = len=0
+/auge_sound/aml-audio-card,dai-link@1:bitclock-master = <0x8e>
+/auge_sound/aml-audio-card,dai-link@1:frame-master = <0x8e>
+/auge_sound/aml-audio-card,dai-link@1:suffix-name = "alsaPORT-i2s"
+/auge_sound/aml-audio-card,dai-link@1/cpu {
+/auge_sound/aml-audio-card,dai-link@1/cpu:sound-dai = <0x8e>
+/auge_sound/aml-audio-card,dai-link@1/cpu:dai-tdm-slot-tx-mask = <0x1 0x1>
+/auge_sound/aml-audio-card,dai-link@1/cpu:dai-tdm-slot-rx-mask = <0x1 0x1>
+/auge_sound/aml-audio-card,dai-link@1/cpu:dai-tdm-slot-num = <0x2>
+/auge_sound/aml-audio-card,dai-link@1/cpu:dai-tdm-slot-width = <0x20>
+/auge_sound/aml-audio-card,dai-link@1/cpu:system-clock-frequency = <0xbb8000>
+/auge_sound/aml-audio-card,dai-link@1/codec {
+/auge_sound/aml-audio-card,dai-link@1/codec:sound-dai = <0x8d 0x8d 0x8f 0x90>
+/auge_sound/aml-audio-card,dai-link@1/codec:phandle = <0x115>
+/auge_sound/aml-audio-card,dai-link@2 {
+/auge_sound/aml-audio-card,dai-link@2:format = "i2s"
+/auge_sound/aml-audio-card,dai-link@2:mclk-fs = <0x100>
+/auge_sound/aml-audio-card,dai-link@2:bitclock-master = <0x91>
+/auge_sound/aml-audio-card,dai-link@2:frame-master = <0x91>
+/auge_sound/aml-audio-card,dai-link@2:continuous-clock = len=0
+/auge_sound/aml-audio-card,dai-link@2:suffix-name = "alsaPORT-i2s2hdmi"
+/auge_sound/aml-audio-card,dai-link@2/cpu {
+/auge_sound/aml-audio-card,dai-link@2/cpu:sound-dai = <0x91>
+/auge_sound/aml-audio-card,dai-link@2/cpu:dai-tdm-slot-tx-mask = <0x1 0x1>
+/auge_sound/aml-audio-card,dai-link@2/cpu:dai-tdm-slot-rx-mask = <0x1 0x1>
+/auge_sound/aml-audio-card,dai-link@2/cpu:dai-tdm-slot-num = <0x2>
+/auge_sound/aml-audio-card,dai-link@2/cpu:dai-tdm-slot-width = <0x20>
+/auge_sound/aml-audio-card,dai-link@2/cpu:system-clock-frequency = <0xbb8000>
+/auge_sound/aml-audio-card,dai-link@2/codec {
+/auge_sound/aml-audio-card,dai-link@2/codec:sound-dai = <0x8d 0x8d>
+/auge_sound/aml-audio-card,dai-link@3 {
+/auge_sound/aml-audio-card,dai-link@3:mclk-fs = <0x40>
+/auge_sound/aml-audio-card,dai-link@3:suffix-name = "alsaPORT-pdm"
+/auge_sound/aml-audio-card,dai-link@3/cpu {
+/auge_sound/aml-audio-card,dai-link@3/cpu:sound-dai = <0x92>
+/auge_sound/aml-audio-card,dai-link@3/codec {
+/auge_sound/aml-audio-card,dai-link@3/codec:sound-dai = <0x8d>
+/auge_sound/aml-audio-card,dai-link@4 {
+/auge_sound/aml-audio-card,dai-link@4:mclk-fs = <0x80>
+/auge_sound/aml-audio-card,dai-link@4:continuous-clock = len=0
+/auge_sound/aml-audio-card,dai-link@4:suffix-name = "alsaPORT-spdif"
+/auge_sound/aml-audio-card,dai-link@4/cpu {
+/auge_sound/aml-audio-card,dai-link@4/cpu:sound-dai = <0x93>
+/auge_sound/aml-audio-card,dai-link@4/cpu:system-clock-frequency = <0x5dc000>
+/auge_sound/aml-audio-card,dai-link@4/codec {
+/auge_sound/aml-audio-card,dai-link@4/codec:sound-dai = <0x8d>
+/auge_sound/aml-audio-card,dai-link@6 {
+/auge_sound/aml-audio-card,dai-link@6:mclk-fs = <0x100>
+/auge_sound/aml-audio-card,dai-link@6:continuous-clock = len=0
+/auge_sound/aml-audio-card,dai-link@6:suffix-name = "alsaPORT-loopback"
+/auge_sound/aml-audio-card,dai-link@6/cpu {
+/auge_sound/aml-audio-card,dai-link@6/cpu:sound-dai = <0x94>
+/auge_sound/aml-audio-card,dai-link@6/cpu:system-clock-frequency = <0xbb8000>
+/auge_sound/aml-audio-card,dai-link@6/codec {
+/auge_sound/aml-audio-card,dai-link@6/codec:sound-dai = <0x8d>
+/locker {
+/locker:compatible = "amlogic, audiolocker"
+/locker:clocks = <0x36 0x22 0x36 0x23 0x36 0x1a 0x36 0x1b 0x13 0xd 0x13 0xe>
+/locker:clock-names = "lock_out","lock_in","out_src","in_src","out_calc","in_ref"
+/locker:interrupts = <0x0 0x1 0x1>
+/locker:interrupt-names = "irq"
+/locker:frequency = <0x2ebae40>
+/locker:dividor = <0x31>
+/locker:status = "okay"
+/locker:phandle = <0x116>
+/cpu_opp_table0 {
+/cpu_opp_table0:compatible = "operating-points-v2"
+/cpu_opp_table0:opp-shared = len=0
+/cpu_opp_table0:phandle = <0x21>
+/cpu_opp_table0/opp00 {
+/cpu_opp_table0/opp00:opp-hz = <0x0 0x1dcd6500>
+/cpu_opp_table0/opp00:opp-microvolt = <0xb2778>
+/cpu_opp_table0/opp01 {
+/cpu_opp_table0/opp01:opp-hz = <0x0 0x27c19cc0>
+/cpu_opp_table0/opp01:opp-microvolt = <0xb2778>
+/cpu_opp_table0/opp02 {
+/cpu_opp_table0/opp02:opp-hz = <0x0 0x3b9aca00>
+/cpu_opp_table0/opp02:opp-microvolt = <0xb9ca8>
+/cpu_opp_table0/opp03 {
+/cpu_opp_table0/opp03:opp-hz = <0x0 0x47868c00>
+/cpu_opp_table0/opp03:opp-microvolt = <0xbeac8>
+/cpu_opp_table0/opp04 {
+/cpu_opp_table0/opp04:opp-hz = <0x0 0x5353c980>
+/cpu_opp_table0/opp04:opp-microvolt = <0xc5ff8>
+/cpu_opp_table0/opp05 {
+/cpu_opp_table0/opp05:opp-hz = <0x0 0x5a1f4a00>
+/cpu_opp_table0/opp05:opp-microvolt = <0xd2348>
+/cpu_opp_table0/opp06 {
+/cpu_opp_table0/opp06:opp-hz = <0x0 0x5fd82200>
+/cpu_opp_table0/opp06:opp-microvolt = <0xdbf88>
+/cpu_opp_table0/opp07 {
+/cpu_opp_table0/opp07:opp-hz = <0x0 0x6590fa00>
+/cpu_opp_table0/opp07:opp-microvolt = <0xe82d8>
+/cpu_opp_table0/opp08 {
+/cpu_opp_table0/opp08:opp-hz = <0x0 0x6b49d200>
+/cpu_opp_table0/opp08:opp-microvolt = <0xf4628>
+/cpu_opp_table1 {
+/cpu_opp_table1:compatible = "operating-points-v2"
+/cpu_opp_table1:opp-shared = len=0
+/cpu_opp_table1:phandle = <0x25>
+/cpu_opp_table1/opp00 {
+/cpu_opp_table1/opp00:opp-hz = <0x0 0x1dcd6500>
+/cpu_opp_table1/opp00:opp-microvolt = <0xb2778>
+/cpu_opp_table1/opp01 {
+/cpu_opp_table1/opp01:opp-hz = <0x0 0x27c19cc0>
+/cpu_opp_table1/opp01:opp-microvolt = <0xb2778>
+/cpu_opp_table1/opp02 {
+/cpu_opp_table1/opp02:opp-hz = <0x0 0x3b9aca00>
+/cpu_opp_table1/opp02:opp-microvolt = <0xb2778>
+/cpu_opp_table1/opp03 {
+/cpu_opp_table1/opp03:opp-hz = <0x0 0x47868c00>
+/cpu_opp_table1/opp03:opp-microvolt = <0xb7598>
+/cpu_opp_table1/opp04 {
+/cpu_opp_table1/opp04:opp-hz = <0x0 0x5353c980>
+/cpu_opp_table1/opp04:opp-microvolt = <0xbc3b8>
+/cpu_opp_table1/opp05 {
+/cpu_opp_table1/opp05:opp-hz = <0x0 0x5a1f4a00>
+/cpu_opp_table1/opp05:opp-microvolt = <0xbc3b8>
+/cpu_opp_table1/opp06 {
+/cpu_opp_table1/opp06:opp-hz = <0x0 0x5fd82200>
+/cpu_opp_table1/opp06:opp-microvolt = <0xbeac8>
+/cpu_opp_table1/opp07 {
+/cpu_opp_table1/opp07:opp-hz = <0x0 0x6590fa00>
+/cpu_opp_table1/opp07:opp-microvolt = <0xc11d8>
+/cpu_opp_table1/opp08 {
+/cpu_opp_table1/opp08:opp-hz = <0x0 0x6b49d200>
+/cpu_opp_table1/opp08:opp-microvolt = <0xcae18>
+/cpu_opp_table1/opp09 {
+/cpu_opp_table1/opp09:opp-hz = <0x0 0x71b9c500>
+/cpu_opp_table1/opp09:opp-microvolt = <0xd2348>
+/cpu_opp_table1/opp10 {
+/cpu_opp_table1/opp10:opp-hz = <0x0 0x7829b800>
+/cpu_opp_table1/opp10:opp-microvolt = <0xde698>
+/cpu_opp_table1/opp11 {
+/cpu_opp_table1/opp11:opp-hz = <0x0 0x7d2b7500>
+/cpu_opp_table1/opp11:opp-microvolt = <0xe82d8>
+/cpu_opp_table1/opp12 {
+/cpu_opp_table1/opp12:opp-hz = <0x0 0x839b6800>
+/cpu_opp_table1/opp12:opp-microvolt = <0xf6d38>
+/cpufreq-meson {
+/cpufreq-meson:compatible = "amlogic, cpufreq-meson"
+/cpufreq-meson:status = "okay"
+/sensor {
+/sensor:compatible = "soc, sensor"
+/sensor:status = "disabled"
+/sensor:sensor-name = "imx290"
+/sensor:pinctrl-names = "default"
+/sensor:clocks = <0x13 0xd7>
+/sensor:clock-names = "g12a_24m"
+/sensor:reset = <0x2c 0xd 0x0>
+/sensor:ir_cut_gpio = <0x2c 0xc 0x0 0x2c 0x8 0x0>
+/sensor:phandle = <0x117>
+/iq {
+/iq:compatible = "soc, iq"
+/iq:status = "disabled"
+/iq:sensor-name = "imx290"
+/iq:phandle = <0x118>
+/gpio-fan {
+/gpio-fan:compatible = "gpio-fan"
+/gpio-fan:#cooling-cells = <0x2>
+/gpio-fan:gpios = <0x2c 0x48 0x0>
+/gpio-fan:gpio-fan,speed-map = <0x0 0x0 0xbb8 0x1>
+/gpio-fan:phandle = <0x119>
+/__symbols__ {
+/__symbols__:partitions = "/partitions"
+/__symbols__:logo = "/partitions/logo"
+/__symbols__:recovery = "/partitions/recovery"
+/__symbols__:misc = "/partitions/misc"
+/__symbols__:dtbo = "/partitions/dtbo"
+/__symbols__:cri_data = "/partitions/cri_data"
+/__symbols__:rsv = "/partitions/rsv"
+/__symbols__:metadata = "/partitions/metadata"
+/__symbols__:vbmeta = "/partitions/vbmeta"
+/__symbols__:param = "/partitions/param"
+/__symbols__:boot = "/partitions/boot"
+/__symbols__:tee = "/partitions/tee"
+/__symbols__:vendor = "/partitions/vendor"
+/__symbols__:odm = "/partitions/odm"
+/__symbols__:system = "/partitions/system"
+/__symbols__:product = "/partitions/product"
+/__symbols__:cache = "/partitions/cache"
+/__symbols__:data = "/partitions/data"
+/__symbols__:gpu = "/bifrost"
+/__symbols__:dvfs125_cfg = "/bifrost/clk125_cfg"
+/__symbols__:dvfs250_cfg = "/bifrost/dvfs250_cfg"
+/__symbols__:dvfs285_cfg = "/bifrost/dvfs285_cfg"
+/__symbols__:dvfs400_cfg = "/bifrost/dvfs400_cfg"
+/__symbols__:dvfs500_cfg = "/bifrost/dvfs500_cfg"
+/__symbols__:dvfs666_cfg = "/bifrost/dvfs666_cfg"
+/__symbols__:dvfs800_cfg = "/bifrost/dvfs800_cfg"
+/__symbols__:dvfs850_cfg = "/bifrost/dvfs850_cfg"
+/__symbols__:CPU_COST_A73 = "/energy-costs/core-cost0"
+/__symbols__:CPU_COST_A53 = "/energy-costs/core-cost1"
+/__symbols__:CLUSTER_COST_A73 = "/energy-costs/cluster-cost0"
+/__symbols__:CLUSTER_COST_A53 = "/energy-costs/cluster-cost1"
+/__symbols__:cpus = "/cpus"
+/__symbols__:cluster0 = "/cpus/cpu-map/cluster0"
+/__symbols__:cluster1 = "/cpus/cpu-map/cluster1"
+/__symbols__:CPU0 = "/cpus/cpu@0"
+/__symbols__:CPU1 = "/cpus/cpu@1"
+/__symbols__:CPU2 = "/cpus/cpu@100"
+/__symbols__:CPU3 = "/cpus/cpu@101"
+/__symbols__:CPU4 = "/cpus/cpu@102"
+/__symbols__:CPU5 = "/cpus/cpu@103"
+/__symbols__:CPU_SLEEP_0 = "/cpus/idle-states/cpu-sleep-0"
+/__symbols__:CLUSTER_SLEEP_0 = "/cpus/idle-states/cluster-sleep-0"
+/__symbols__:gic = "/interrupt-controller@2c001000"
+/__symbols__:mailbox = "/mhu@c883c400"
+/__symbols__:xtal = "/xtal-clk"
+/__symbols__:aml_reboot = "/aml_reboot"
+/__symbols__:ethmac = "/ethernet@ff3f0000"
+/__symbols__:pinctrl_aobus = "/pinctrl@ff800014"
+/__symbols__:gpio_ao = "/pinctrl@ff800014/ao-bank@ff800014"
+/__symbols__:ao_uart_pins = "/pinctrl@ff800014/ao_uart"
+/__symbols__:ao_b_uart_pins = "/pinctrl@ff800014/ao_b_uart"
+/__symbols__:ao_i2c_master_pins1 = "/pinctrl@ff800014/ao_i2c_pins1"
+/__symbols__:ao_i2c_master_pins2 = "/pinctrl@ff800014/ao_i2c_pins2"
+/__symbols__:ao_i2c_slave_pins = "/pinctrl@ff800014/ao_i2c_slave_pins"
+/__symbols__:pwm_ao_a_pins = "/pinctrl@ff800014/pwm_ao_a"
+/__symbols__:pwm_ao_a_hiz_pins = "/pinctrl@ff800014/pwm_ao_a_hiz"
+/__symbols__:pwm_ao_b_pins = "/pinctrl@ff800014/pwm_ao_b"
+/__symbols__:pwm_ao_c_pins1 = "/pinctrl@ff800014/pwm_ao_c_pins1"
+/__symbols__:pwm_ao_c_pins2 = "/pinctrl@ff800014/pwm_ao_c_pins2"
+/__symbols__:pwm_ao_c_hiz_pins = "/pinctrl@ff800014/pwm_ao_c_hiz"
+/__symbols__:pwm_ao_d_pins1 = "/pinctrl@ff800014/pwm_ao_d_pins1"
+/__symbols__:pwm_ao_d_pins2 = "/pinctrl@ff800014/pwm_ao_d_pins2"
+/__symbols__:pwm_ao_d_pins3 = "/pinctrl@ff800014/pwm_ao_d_pins3"
+/__symbols__:aocec_a = "/pinctrl@ff800014/ao_ceca"
+/__symbols__:aocec_b = "/pinctrl@ff800014/ao_cecb"
+/__symbols__:pwm_a_e2 = "/pinctrl@ff800014/pwm_a_e2"
+/__symbols__:jtag_apao_pins = "/pinctrl@ff800014/jtag_apao_pin"
+/__symbols__:sd_to_ao_uart_clr_pins = "/pinctrl@ff800014/sd_to_ao_uart_clr_pins"
+/__symbols__:sd_to_ao_uart_pins = "/pinctrl@ff800014/sd_to_ao_uart_pins"
+/__symbols__:remote_pins = "/pinctrl@ff800014/remote_pin"
+/__symbols__:irblaster_pins = "/pinctrl@ff800014/irblaster_pin"
+/__symbols__:irblaster_pins1 = "/pinctrl@ff800014/irblaster_pin1"
+/__symbols__:pinctrl_periphs = "/pinctrl@ff634480"
+/__symbols__:gpio = "/pinctrl@ff634480/banks@ff6346c0"
+/__symbols__:emmc_clk_cmd_pins = "/pinctrl@ff634480/emmc_clk_cmd_pins"
+/__symbols__:emmc_conf_pull_up = "/pinctrl@ff634480/emmc_conf_pull_up"
+/__symbols__:emmc_conf_pull_done = "/pinctrl@ff634480/emmc_conf_pull_done"
+/__symbols__:sd_clk_cmd_pins = "/pinctrl@ff634480/sd_clk_cmd_pins"
+/__symbols__:sd_all_pins = "/pinctrl@ff634480/sd_all_pins"
+/__symbols__:sd_1bit_pins = "/pinctrl@ff634480/sd_1bit_pins"
+/__symbols__:ao_to_sd_uart_pins = "/pinctrl@ff634480/ao_to_sd_uart_pins"
+/__symbols__:sdio_clk_cmd_pins = "/pinctrl@ff634480/sdio_clk_cmd_pins"
+/__symbols__:sdio_all_pins = "/pinctrl@ff634480/sdio_all_pins"
+/__symbols__:all_nand_pins = "/pinctrl@ff634480/all_nand_pins"
+/__symbols__:nand_cs_pins = "/pinctrl@ff634480/nand_cs"
+/__symbols__:i2c0_master_pins1 = "/pinctrl@ff634480/i2c0_pins1"
+/__symbols__:i2c0_master_pins2 = "/pinctrl@ff634480/i2c0_pins2"
+/__symbols__:i2c0_master_pins3 = "/pinctrl@ff634480/i2c0_pins3"
+/__symbols__:i2c1_master_pins1 = "/pinctrl@ff634480/i2c1_pins1"
+/__symbols__:i2c1_master_pins2 = "/pinctrl@ff634480/i2c1_pins2"
+/__symbols__:i2c1_master_pins3 = "/pinctrl@ff634480/i2c1_pins3"
+/__symbols__:i2c2_master_pins1 = "/pinctrl@ff634480/i2c2_pins1"
+/__symbols__:i2c2_master_pins2 = "/pinctrl@ff634480/i2c2_pins2"
+/__symbols__:i2c3_master_pins1 = "/pinctrl@ff634480/i2c3_pins1"
+/__symbols__:i2c3_master_pins2 = "/pinctrl@ff634480/i2c3_pins2"
+/__symbols__:pwm_a_pins = "/pinctrl@ff634480/pwm_a"
+/__symbols__:pwm_b_pins1 = "/pinctrl@ff634480/pwm_b_pins1"
+/__symbols__:pwm_b_pins2 = "/pinctrl@ff634480/pwm_b_pins2"
+/__symbols__:pwm_b_pins3 = "/pinctrl@ff634480/pwm_b_pins3"
+/__symbols__:pwm_b_pins4 = "/pinctrl@ff634480/pwm_b_pins4"
+/__symbols__:pwm_b_pins5 = "/pinctrl@ff634480/pwm_b_pins5"
+/__symbols__:pwm_c_pins1 = "/pinctrl@ff634480/pwm_c_pins1"
+/__symbols__:pwm_c_pins2 = "/pinctrl@ff634480/pwm_c_pins2"
+/__symbols__:pwm_c_pins3 = "/pinctrl@ff634480/pwm_c_pins3"
+/__symbols__:pwm_c_pins4 = "/pinctrl@ff634480/pwm_c_pins4"
+/__symbols__:pwm_d_pins1 = "/pinctrl@ff634480/pwm_d_pins1"
+/__symbols__:pwm_d_pins2 = "/pinctrl@ff634480/pwm_d_pins2"
+/__symbols__:pwm_d_pins3 = "/pinctrl@ff634480/pwm_d_pins3"
+/__symbols__:pwm_d_pins4 = "/pinctrl@ff634480/pwm_d_pins4"
+/__symbols__:pwm_e_pins = "/pinctrl@ff634480/pwm_e"
+/__symbols__:pwm_f_pins1 = "/pinctrl@ff634480/pwm_f_pins1"
+/__symbols__:pwm_f_pins2 = "/pinctrl@ff634480/pwm_f_pins2"
+/__symbols__:pwm_f_pins3 = "/pinctrl@ff634480/pwm_f_pins3"
+/__symbols__:pwm_f_pins4 = "/pinctrl@ff634480/pwm_f_pins4"
+/__symbols__:spicc0_pins_x = "/pinctrl@ff634480/spicc0_pins_x"
+/__symbols__:spicc1_pins = "/pinctrl@ff634480/spicc1_pins"
+/__symbols__:a_uart_pins = "/pinctrl@ff634480/a_uart"
+/__symbols__:b_uart_pins = "/pinctrl@ff634480/b_uart"
+/__symbols__:c_uart_pins = "/pinctrl@ff634480/c_uart"
+/__symbols__:hdmitx_hpd = "/pinctrl@ff634480/hdmitx_hpd"
+/__symbols__:hdmitx_hpd_gpio = "/pinctrl@ff634480/hdmitx_hpd_gpio"
+/__symbols__:hdmitx_ddc = "/pinctrl@ff634480/hdmitx_ddc"
+/__symbols__:eecec_a = "/pinctrl@ff634480/ee_ceca"
+/__symbols__:eecec_b = "/pinctrl@ff634480/ee_cecb"
+/__symbols__:internal_eth_pins = "/pinctrl@ff634480/internal_eth_pins"
+/__symbols__:external_eth_pins = "/pinctrl@ff634480/external_eth_pins"
+/__symbols__:irblaster_pins2 = "/pinctrl@ff634480/irblaster_pins2"
+/__symbols__:irblaster_pins3 = "/pinctrl@ff634480/irblaster_pins3"
+/__symbols__:jtag_apee_pins = "/pinctrl@ff634480/jtag_apee_pin"
+/__symbols__:tdmout_a = "/pinctrl@ff634480/tdmout_a"
+/__symbols__:tdmin_a = "/pinctrl@ff634480/tdmin_a"
+/__symbols__:tdmb_mclk = "/pinctrl@ff634480/tdmb_mclk"
+/__symbols__:tdmout_b = "/pinctrl@ff634480/tdmout_b"
+/__symbols__:tdmin_b = "/pinctrl@ff634480/tdmin_b"
+/__symbols__:spdifout = "/pinctrl@ff634480/spdifout"
+/__symbols__:spdifout_a_mute = "/pinctrl@ff634480/spdifout_a_mute"
+/__symbols__:audio_data = "/audio_data"
+/__symbols__:dwc3 = "/dwc3@ff500000"
+/__symbols__:usb2_phy_v2 = "/usb2phy@ffe09000"
+/__symbols__:usb3_phy_v2 = "/usb3phy@ffe09080"
+/__symbols__:dwc2_a = "/dwc2_a@ff400000"
+/__symbols__:wdt = "/watchdog@0xffd0f0d0"
+/__symbols__:saradc = "/saradc"
+/__symbols__:p_tsensor = "/p_tsensor@ff634594"
+/__symbols__:d_tsensor = "/d_tsensor@ff800228"
+/__symbols__:cbus = "/soc/cbus@ffd00000"
+/__symbols__:gpio_intc = "/soc/cbus@ffd00000/interrupt-controller@f080"
+/__symbols__:pwm_ab = "/soc/cbus@ffd00000/pwm@1b000"
+/__symbols__:pwm_cd = "/soc/cbus@ffd00000/pwm@1a000"
+/__symbols__:pwm_ef = "/soc/cbus@ffd00000/pwm@19000"
+/__symbols__:i2c0 = "/soc/cbus@ffd00000/i2c@1f000"
+/__symbols__:i2c1 = "/soc/cbus@ffd00000/i2c@1e000"
+/__symbols__:i2c2 = "/soc/cbus@ffd00000/i2c@1d000"
+/__symbols__:i2c3 = "/soc/cbus@ffd00000/i2c@1c000"
+/__symbols__:rt5651 = "/soc/cbus@ffd00000/i2c@1c000/rt5651@1a"
+/__symbols__:hym8563 = "/soc/cbus@ffd00000/i2c@1c000/hym8563@51"
+/__symbols__:spicc0 = "/soc/cbus@ffd00000/spi@13000"
+/__symbols__:spicc1 = "/soc/cbus@ffd00000/spi@15000"
+/__symbols__:aobus = "/soc/aobus@ff800000"
+/__symbols__:aoclkc = "/soc/aobus@ff800000/clock-controller@0"
+/__symbols__:pwm_AO_ab = "/soc/aobus@ff800000/pwm@7000"
+/__symbols__:pwm_AO_cd = "/soc/aobus@ff800000/pwm@2000"
+/__symbols__:i2c_AO = "/soc/aobus@ff800000/i2c@5000"
+/__symbols__:i2c_AO_slave = "/soc/aobus@ff800000/i2c_slave@6000"
+/__symbols__:uart_AO = "/soc/aobus@ff800000/serial@3000"
+/__symbols__:uart_AO_B = "/soc/aobus@ff800000/serial@4000"
+/__symbols__:irblaster = "/soc/aobus@ff800000/meson-irblaster@14c"
+/__symbols__:periphs = "/soc/periphs@ff634400"
+/__symbols__:hiubus = "/soc/hiubus@ff63c000"
+/__symbols__:clkc = "/soc/hiubus@ff63c000/clock-controller@0"
+/__symbols__:clkc_b = "/soc/hiubus@ff63c000/clock-controller@1"
+/__symbols__:audiobus = "/soc/audiobus@0xff642000"
+/__symbols__:clkaudio = "/soc/audiobus@0xff642000/audio_clocks"
+/__symbols__:aml_tdma = "/soc/audiobus@0xff642000/tdma"
+/__symbols__:aml_tdmb = "/soc/audiobus@0xff642000/tdmb"
+/__symbols__:aml_tdmc = "/soc/audiobus@0xff642000/tdmc"
+/__symbols__:aml_i2s2hdmi = "/soc/audiobus@0xff642000/i2s2hdmi"
+/__symbols__:tdmlb = "/soc/audiobus@0xff642000/tdm@3"
+/__symbols__:aml_spdif = "/soc/audiobus@0xff642000/spdif"
+/__symbols__:aml_spdif_b = "/soc/audiobus@0xff642000/spdif_b"
+/__symbols__:aml_pdm = "/soc/audiobus@0xff642000/pdm"
+/__symbols__:loopback = "/soc/audiobus@0xff642000/loopback@0"
+/__symbols__:audioresample = "/soc/audiobus@0xff642000/resample"
+/__symbols__:aml_pwrdet = "/soc/audiobus@0xff642000/pwrdet"
+/__symbols__:remote = "/rc@0xff808040"
+/__symbols__:custom_maps = "/custom_maps"
+/__symbols__:map_0 = "/custom_maps/map_0"
+/__symbols__:map_1 = "/custom_maps/map_1"
+/__symbols__:map_2 = "/custom_maps/map_2"
+/__symbols__:uart_A = "/serial@ffd24000"
+/__symbols__:uart_B = "/serial@ffd23000"
+/__symbols__:uart_C = "/serial@ffd22000"
+/__symbols__:pcie_A = "/pcieA@fc000000"
+/__symbols__:amhdmitx = "/amhdmitx"
+/__symbols__:vend_data = "/amhdmitx/vend_data"
+/__symbols__:amprime_sl = "/amprime_sl"
+/__symbols__:aocec = "/aocec"
+/__symbols__:vdin0 = "/vdin0"
+/__symbols__:vdin1 = "/vdin1"
+/__symbols__:canvas = "/canvas"
+/__symbols__:codec_io = "/codec_io"
+/__symbols__:gdc = "/gdc"
+/__symbols__:meson_fb = "/meson-fb"
+/__symbols__:sd_emmc_c = "/emmc@ffe07000"
+/__symbols__:sd_emmc_b = "/sd@ffe05000"
+/__symbols__:sd_emmc_a = "/sdio@ffe03000"
+/__symbols__:nand = "/nfc@0"
+/__symbols__:bootloader = "/nfc@0/bootloader"
+/__symbols__:nandnormal = "/nfc@0/nandnormal"
+/__symbols__:nand_partitions = "/nfc@0/nand_partition"
+/__symbols__:meson_cooldev = "/meson-cooldev@0"
+/__symbols__:cpufreq_cool0 = "/meson-cooldev@0/cpufreq_cool0"
+/__symbols__:cpufreq_cool1 = "/meson-cooldev@0/cpufreq_cool1"
+/__symbols__:cpucore_cool = "/meson-cooldev@0/cpucore_cool"
+/__symbols__:gpufreq_cool0 = "/meson-cooldev@0/gpufreq_cool0"
+/__symbols__:gpucore_cool0 = "/meson-cooldev@0/gpucore_cool0"
+/__symbols__:soc_thermal = "/thermal-zones/soc_thermal"
+/__symbols__:pswitch_on = "/thermal-zones/soc_thermal/trips/trip-point@0"
+/__symbols__:pcontrol = "/thermal-zones/soc_thermal/trips/trip-point@1"
+/__symbols__:phot = "/thermal-zones/soc_thermal/trips/trip-point@2"
+/__symbols__:pcritical = "/thermal-zones/soc_thermal/trips/trip-point@3"
+/__symbols__:ddr_thermal = "/thermal-zones/ddr_thermal"
+/__symbols__:dswitch_on = "/thermal-zones/ddr_thermal/trips/trip-point@0"
+/__symbols__:dcontrol = "/thermal-zones/ddr_thermal/trips/trip-point@1"
+/__symbols__:dhot = "/thermal-zones/ddr_thermal/trips/trip-point@2"
+/__symbols__:dcritical = "/thermal-zones/ddr_thermal/trips/trip-point@3"
+/__symbols__:vddcpu0 = "/pwmao_d-regulator"
+/__symbols__:vddcpu1 = "/pwmab_a-regulator"
+/__symbols__:isp_sc = "/isp-sc@ff655400"
+/__symbols__:isp = "/isp@ff140000"
+/__symbols__:adapter = "/isp-adapter@ff650000"
+/__symbols__:phycsi = "/phy-csi@ff650000"
+/__symbols__:defendkey = "/defendkey"
+/__symbols__:memory = "/memory@00000000"
+/__symbols__:secmon_reserved = "/reserved-memory/linux,secmon"
+/__symbols__:secos_reserved = "/reserved-memory/linux,secos"
+/__symbols__:logo_reserved = "/reserved-memory/linux,meson-fb"
+/__symbols__:ion_cma_reserved = "/reserved-memory/linux,ion-dev"
+/__symbols__:di_cma_reserved = "/reserved-memory/linux,di_cma"
+/__symbols__:ppmgr_reserved = "/reserved-memory/linux,ppmgr"
+/__symbols__:codec_mm_cma = "/reserved-memory/linux,codec_mm_cma"
+/__symbols__:codec_mm_reserved = "/reserved-memory/linux,codec_mm_reserved"
+/__symbols__:galcore_reserved = "/reserved-memory/linux,galcore"
+/__symbols__:isp_cma_reserved = "/reserved-memory/linux,isp_cma"
+/__symbols__:adapt_cma_reserved = "/reserved-memory/linux,adapt_cma"
+/__symbols__:wifi_pwm_conf = "/wifi_pwm_conf"
+/__symbols__:picdec_cma_reserved = "/linux,picdec"
+/__symbols__:keysn_0 = "/unifykey/key_0"
+/__symbols__:keysn_1 = "/unifykey/key_1"
+/__symbols__:keysn_2 = "/unifykey/key_2"
+/__symbols__:keysn_3 = "/unifykey/key_3"
+/__symbols__:keysn_4 = "/unifykey/key_4"
+/__symbols__:keysn_5 = "/unifykey/key_5"
+/__symbols__:keysn_6 = "/unifykey/key_6"
+/__symbols__:keysn_7 = "/unifykey/key_7"
+/__symbols__:keysn_8 = "/unifykey/key_8"
+/__symbols__:keysn_9 = "/unifykey/key_9"
+/__symbols__:keysn_10 = "/unifykey/key_10"
+/__symbols__:keysn_11 = "/unifykey/key_11"
+/__symbols__:keysn_12 = "/unifykey/key_12"
+/__symbols__:keysn_13 = "/unifykey/key_13"
+/__symbols__:keysn_14 = "/unifykey/key_14"
+/__symbols__:keysn_15 = "/unifykey/key_15"
+/__symbols__:keysn_16 = "/unifykey/key_16"
+/__symbols__:efusekey = "/efusekey"
+/__symbols__:key_0 = "/efusekey/key_0"
+/__symbols__:key_1 = "/efusekey/key_1"
+/__symbols__:key_2 = "/efusekey/key_2"
+/__symbols__:key_3 = "/efusekey/key_3"
+/__symbols__:dummy_codec = "/dummy"
+/__symbols__:pdm_codec = "/dummy"
+/__symbols__:amlogic_codec = "/t9015"
+/__symbols__:audio_effect = "/eqdrc"
+/__symbols__:tdmacpu = "/auge_sound/aml-audio-card,dai-link@0/cpu"
+/__symbols__:tdmacodec = "/auge_sound/aml-audio-card,dai-link@0/codec"
+/__symbols__:tdmbcodec = "/auge_sound/aml-audio-card,dai-link@1/codec"
+/__symbols__:audiolocker = "/locker"
+/__symbols__:cpu_opp_table0 = "/cpu_opp_table0"
+/__symbols__:cpu_opp_table1 = "/cpu_opp_table1"
+/__symbols__:sensor = "/sensor"
+/__symbols__:iq = "/iq"
+/__symbols__:fan0 = "/gpio-fan"

@@ -1,0 +1,16 @@
+# Never commit firmware, device backups (they hold private keys) or proprietary blobs
+backup/
+stock/
+thirdparty/
+out/
+*.img
+*.7z
+*.zip
+*.dat
+*.br
+*.bin
+*.ko
+*.so
+*.apk
+*.hcd
+*.class

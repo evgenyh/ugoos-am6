@@ -1,0 +1,14 @@
+ASoC: rt5651: let the board configuration enable the codec
+
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -701,7 +701,8 @@
+         tristate
+ 
+ config SND_SOC_RT5651
+-	tristate
++	tristate "Realtek ALC5651 codec"
++	depends on I2C
+ 
+ config SND_SOC_RT5659
+ 	tristate
