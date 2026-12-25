@@ -1,0 +1,147 @@
+HDMI: right colours in RGB, and 2560x1440 monitors
+
+- YUV to RGB used the BT.601 matrix on BT.709 data and left monitors with
+  limited range, which they read as full range.
+- 2560x1440p60 had its picture one line off (front porch 2 instead of 3).
+- The screen's own mode is now in disp_cap even if it is a VESA mode, so that
+  the display service accepts it.
+
+--- a/drivers/amlogic/media/vout/hdmitx/hdmi_common/hdmi_parameters.c
++++ b/drivers/amlogic/media/vout/hdmitx/hdmi_common/hdmi_parameters.c
+@@ -2821,9 +2821,9 @@
+ 		.v_active = 1440,
+ 		.v_total = 1481,
+ 		.v_blank = 41,
+-		.v_front = 2,
++		.v_front = 3,
+ 		.v_sync = 5,
+-		.v_back = 34,
++		.v_back = 33,
+ 		.v_sync_ln = 1,
+ 	},
+ 	.hdmitx_vinfo = {
+--- a/drivers/amlogic/media/vout/hdmitx/hdmi_tx_20/hdmi_tx_edid.c
++++ b/drivers/amlogic/media/vout/hdmitx/hdmi_tx_20/hdmi_tx_edid.c
+@@ -2173,8 +2173,10 @@
+ 		prxcap->native_VIC = para->vic;
+ 		pr_info("hdmitx: get PMT vic: %d\n", para->vic);
+ 	}
+-	if (para && ((para->vic) >= HDMITX_VESA_OFFSET))
++	if (para && ((para->vic) >= HDMITX_VESA_OFFSET)) {
++		prxcap->native_vesa = para->vic;
+ 		store_vesa_idx(prxcap, para->vic);
++	}
+ }
+ 
+ static void Edid_Descriptor_PMT2(struct rx_cap *prxcap,
+--- a/drivers/amlogic/media/vout/hdmitx/hdmi_tx_20/hdmi_tx_main.c
++++ b/drivers/amlogic/media/vout/hdmitx/hdmi_tx_20/hdmi_tx_main.c
+@@ -2609,6 +2609,14 @@
+ 					mode_tmp, 0);
+ 			}
+ 		}
++		/* A monitor's own mode may have no CEA number: list it too */
++		if (vic == HDMI_Unknown && hdmitx_device.rxcap.native_vesa) {
++			struct hdmi_format_para *para = hdmi_get_fmt_paras(
++				hdmitx_device.rxcap.native_vesa);
++
++			if (para && para->name && !strcmp(para->name, mode_tmp))
++				vic = para->vic;
++		}
+ 		if (vic != HDMI_Unknown) {
+ 			pos += snprintf(buf+pos, PAGE_SIZE, "%s",
+ 				disp_mode_t[i]);
+--- a/drivers/amlogic/media/vout/hdmitx/hdmi_tx_20/hw/hdmi_tx_hw.c
++++ b/drivers/amlogic/media/vout/hdmitx/hdmi_tx_20/hw/hdmi_tx_hw.c
+@@ -6346,6 +6346,34 @@
+ 	hd_write_reg(P_ENCP_VIDEO_EN, 1); /* enable it finially */
+ } /* config_hdmi20_tx */
+ 
++/*
++ * YUV to RGB. The video processor always hands over BT.709 in limited range, so
++ * the matrix has to be BT.709 too (it was BT.601, which shifts all colours).
++ * RGB in a TV (CEA) mode stays in limited range. Screens take computer (VESA)
++ * modes as full range, so expand there, or black and white turn grey.
++ * Rows: G, R, B; columns: Y, Cr, Cb, offset for 8 bits. 0x1000 is 1.0.
++ */
++static const s16 csc_yuv709_rgb[2][3][4] = {
++	{	/* limited */
++		{0x1000, -0x077d, -0x02ff, 0x0054},
++		{0x1000,  0x1932,  0x0000, -0x00ca},
++		{0x1000,  0x0000,  0x1db1, -0x00ee},
++	}, {	/* full */
++		{0x12a1, -0x0887, -0x0369, 0x004d},
++		{0x12a1,  0x1caf,  0x0000, -0x00f8},
++		{0x12a1,  0x0000,  0x21cc, -0x0121},
++	},
++};
++
++static unsigned long csc_offset(s16 val, unsigned char color_depth)
++{
++	int mul = (color_depth == COLORDEPTH_30B) ? 4 :
++		((color_depth == COLORDEPTH_36B) ||
++		 (color_depth == COLORDEPTH_48B)) ? 16 : 1;
++
++	return (val * mul) & 0x7fff;
++}
++
+ static void hdmitx_csc_config(unsigned char input_color_format,
+ 			unsigned char output_color_format,
+ 			unsigned char color_depth)
+@@ -6364,29 +6392,23 @@
+ 
+ 	if (conv_en) {
+ 		if (output_color_format == COLORSPACE_RGB444) {
+-			csc_coeff_a1 = 0x2000;
+-			csc_coeff_a2 = 0x6926;
+-			csc_coeff_a3 = 0x74fd;
+-			csc_coeff_a4 = (color_depth == COLORDEPTH_24B) ?
+-				0x010e :
+-			(color_depth == COLORDEPTH_30B) ? 0x043b :
+-			(color_depth == COLORDEPTH_36B) ? 0x10ee :
+-			(color_depth == COLORDEPTH_48B) ? 0x10ee : 0x010e;
+-		csc_coeff_b1 = 0x2000;
+-		csc_coeff_b2 = 0x2cdd;
+-		csc_coeff_b3 = 0x0000;
+-		csc_coeff_b4 = (color_depth == COLORDEPTH_24B) ? 0x7e9a :
+-			(color_depth == COLORDEPTH_30B) ? 0x7a65 :
+-			(color_depth == COLORDEPTH_36B) ? 0x6992 :
+-			(color_depth == COLORDEPTH_48B) ? 0x6992 : 0x7e9a;
+-		csc_coeff_c1 = 0x2000;
+-		csc_coeff_c2 = 0x0000;
+-		csc_coeff_c3 = 0x38b4;
+-		csc_coeff_c4 = (color_depth == COLORDEPTH_24B) ? 0x7e3b :
+-			(color_depth == COLORDEPTH_30B) ? 0x78ea :
+-			(color_depth == COLORDEPTH_36B) ? 0x63a6 :
+-			(color_depth == COLORDEPTH_48B) ? 0x63a6 : 0x7e3b;
+-		csc_scale = 1;
++			struct hdmitx_dev *hdev = get_hdmitx_device();
++			const s16 (*m)[4] = csc_yuv709_rgb[
++				hdev->cur_VIC >= HDMITX_VESA_OFFSET];
++
++			csc_coeff_a1 = m[0][0] & 0x7fff;
++			csc_coeff_a2 = m[0][1] & 0x7fff;
++			csc_coeff_a3 = m[0][2] & 0x7fff;
++			csc_coeff_a4 = csc_offset(m[0][3], color_depth);
++			csc_coeff_b1 = m[1][0] & 0x7fff;
++			csc_coeff_b2 = m[1][1] & 0x7fff;
++			csc_coeff_b3 = m[1][2] & 0x7fff;
++			csc_coeff_b4 = csc_offset(m[1][3], color_depth);
++			csc_coeff_c1 = m[2][0] & 0x7fff;
++			csc_coeff_c2 = m[2][1] & 0x7fff;
++			csc_coeff_c3 = m[2][2] & 0x7fff;
++			csc_coeff_c4 = csc_offset(m[2][3], color_depth);
++			csc_scale = 2;
+ 	} else { /* input_color_format == COLORSPACE_RGB444 */
+ 		csc_coeff_a1 = 0x2591;
+ 		csc_coeff_a2 = 0x1322;
+--- a/include/linux/amlogic/media/vout/hdmi_tx/hdmi_tx_module.h
++++ b/include/linux/amlogic/media/vout/hdmi_tx/hdmi_tx_module.h
+@@ -92,6 +92,7 @@
+ 	unsigned int VIC_count;
+ 	unsigned int native_VIC;
+ 	enum hdmi_vic vesa_timing[VESA_MAX_TIMING]; /* Max 64 */
++	enum hdmi_vic native_vesa; /* the screen's own mode, if a VESA one */
+ 	/*audio*/
+ 	struct rx_audiocap RxAudioCap[AUD_MAX_NUM];
+ 	unsigned char AUD_count;

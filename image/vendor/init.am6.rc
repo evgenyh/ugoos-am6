@@ -25,3 +25,4 @@ on property:sys.boot_completed=1 && property:persist.sys.am6.usb_default=
 # service reads env.ini
 on post-fs
     exec - root root -- /vendor/bin/sh /vendor/bin/am6-odm.sh
+    exec - root root -- /vendor/bin/sh /vendor/bin/am6-display.sh
