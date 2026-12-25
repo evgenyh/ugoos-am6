@@ -10,3 +10,15 @@ service btuart /vendor/bin/btuart-attach /dev/ttyS1
     user root
     group bluetooth
     disabled
+
+# USB port: "device" (connect to a PC, the default) or "host". Set by the USB port app.
+on property:persist.sys.usb_port=host
+    write /sys/devices/platform/ffe09080.usb3phy/usb_mode host
+
+on property:persist.sys.usb_port=device
+    write /sys/devices/platform/ffe09080.usb3phy/usb_mode device
+
+# File transfer (MTP) as soon as a PC is connected; set once, so it can be changed in Settings
+on property:sys.boot_completed=1 && property:persist.sys.am6.usb_default=
+    exec_background - system system -- /system/bin/svc usb setScreenUnlockedFunctions mtp
+    setprop persist.sys.am6.usb_default mtp

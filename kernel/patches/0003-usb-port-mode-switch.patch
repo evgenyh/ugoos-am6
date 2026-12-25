@@ -1,0 +1,121 @@
+--- a/drivers/amlogic/usb/phy/phy-aml-new-usb3-v2.c
++++ b/drivers/amlogic/usb/phy/phy-aml-new-usb3-v2.c
+@@ -45,6 +45,16 @@
+ static void set_mode(unsigned long reg_addr, int mode);
+ BLOCKING_NOTIFIER_HEAD(aml_new_usb_v2_notifier_list);
+ 
++/*
++ * The ID signal of a type A port cannot tell what is plugged in, and on some
++ * boards it always reads "host". With otg_device=1 the port follows this
++ * setting instead, which /sys/devices/platform/<usb3phy>/usb_mode changes.
++ */
++extern bool force_device_mode;
++static bool usb_mode_manual;
++static bool usb_mode_device;
++static DEFINE_MUTEX(usb_mode_lock);
++
+ int aml_new_usb_v2_register_notifier(struct notifier_block *nb)
+ {
+ 	int ret;
+@@ -117,6 +127,14 @@
+ 
+ 	reg_addr = (unsigned long)g_phy_v2->usb2_phy_cfg;
+ 
++	if (force_device_mode) {
++		/* dwc_otg has just set the port up for device mode: keep it */
++		usb_mode_device = true;
++		usb_mode_manual = true;
++		amlogic_new_set_vbus_power(g_phy_v2, 0);
++		return;
++	}
++
+ 	r5.d32 = readl(usb_new_aml_regs_v2.usb_r_v2[5]);
+ 	if (r5.b.iddig_curr == 0) {
+ 		amlogic_new_set_vbus_power(g_phy_v2, 1);
+@@ -130,6 +148,9 @@
+ {
+ 	union usb_r5_v2 r5 = {.d32 = 0};
+ 
++	if (usb_mode_manual)
++		return usb_mode_device;
++
+ 	r5.d32 = readl(usb_new_aml_regs_v2.usb_r_v2[5]);
+ 	if (r5.b.iddig_curr == 0)
+ 		return 0;
+@@ -429,6 +450,55 @@
+ 	udelay(500);
+ }
+ 
++/* Same steps as for a change of the ID signal, but power off before device mode */
++static void aml_usb_switch(struct amlogic_usb_v2 *phy, bool device)
++{
++	unsigned long reg_addr = (unsigned long)phy->usb2_phy_cfg;
++
++	if (device) {
++		amlogic_new_set_vbus_power(phy, 0);
++		msleep(100);
++		set_mode(reg_addr, DEVICE_MODE);
++		aml_new_usb_notifier_call(1);
++	} else {
++		aml_new_usb_notifier_call(0);
++		set_mode(reg_addr, HOST_MODE);
++		amlogic_new_set_vbus_power(phy, 1);
++	}
++}
++
++static ssize_t usb_mode_show(struct device *dev,
++		struct device_attribute *attr, char *buf)
++{
++	return sprintf(buf, "%s\n", aml_new_usb_get_mode() ? "device" : "host");
++}
++
++static ssize_t usb_mode_store(struct device *dev,
++		struct device_attribute *attr, const char *buf, size_t count)
++{
++	struct amlogic_usb_v2 *phy = dev_get_drvdata(dev);
++	bool device;
++
++	if (sysfs_streq(buf, "device"))
++		device = true;
++	else if (sysfs_streq(buf, "host"))
++		device = false;
++	else
++		return -EINVAL;
++
++	mutex_lock(&usb_mode_lock);
++	if (aml_new_usb_get_mode() != device) {
++		usb_mode_device = device;
++		usb_mode_manual = true;
++		aml_usb_switch(phy, device);
++		dev_info(dev, "port is now in %s mode\n",
++			device ? "device" : "host");
++	}
++	mutex_unlock(&usb_mode_lock);
++	return count;
++}
++static DEVICE_ATTR(usb_mode, 0644, usb_mode_show, usb_mode_store);
++
+ static void amlogic_gxl_work(struct work_struct *work)
+ {
+ 	struct amlogic_usb_v2 *phy =
+@@ -437,7 +507,9 @@
+ 	unsigned long reg_addr = ((unsigned long)phy->usb2_phy_cfg);
+ 
+ 	r5.d32 = readl(usb_new_aml_regs_v2.usb_r_v2[5]);
+-	if (r5.b.iddig_curr == 0) {
++	if (usb_mode_manual) {
++		/* the setting decides, not the ID signal */
++	} else if (r5.b.iddig_curr == 0) {
+ 		amlogic_new_set_vbus_power(phy, 1);
+ 		aml_new_usb_notifier_call(0);
+ 		set_mode(reg_addr, HOST_MODE);
+@@ -693,6 +765,9 @@
+ 
+ 	g_phy_v2 = phy;
+ 
++	if (otg && device_create_file(dev, &dev_attr_usb_mode))
++		dev_warn(dev, "no usb_mode file\n");
++
+ 	return 0;
+ }
+ 
