@@ -7,7 +7,8 @@ mk() { java -cp cls MkImage "$@"; }
 
 mk script "$root/image/s905_autoscript.txt" s905_autoscript
 dumpimage -l s905_autoscript | tee /dev/stderr | grep -q 'Script'
-mkimage -A arm -O linux -T script -C none -n 'AM6 USB test' -d <(tr -d '\r' < "$root/image/s905_autoscript.txt") ref > /dev/null
+tr -d '\r' < "$root/image/s905_autoscript.txt" > script.txt
+mkimage -A arm -O linux -T script -C none -n 'AM6 USB test' -d script.txt ref > /dev/null
 # everything after the time stamp and header checksum must be the same
 cmp <(tail -c +13 s905_autoscript) <(tail -c +13 ref)
 

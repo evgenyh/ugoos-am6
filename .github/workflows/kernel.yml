@@ -3,7 +3,7 @@ name: Kernel and Wi-Fi driver
 on:
   workflow_dispatch:
   push:
-    paths: ['userspace/**', 'kernel/**', 'scripts/**', 'reference/kernel-*', 'reference/voodik-*', '.github/workflows/kernel.yml']
+    paths: ['userspace/**', 'kernel/**', 'scripts/**', '!scripts/local/**', 'reference/kernel-*', 'reference/voodik-*', '.github/workflows/kernel.yml']
 
 permissions:
   contents: read

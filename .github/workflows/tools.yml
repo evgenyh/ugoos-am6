@@ -2,7 +2,7 @@ name: Image tools
 
 on:
   push:
-    paths: ['tools/**', 'image/**', 'scripts/test-image-tools.sh', '.github/workflows/tools.yml']
+    paths: ['tools/**', 'image/**', '.github/workflows/tools.yml']
   workflow_dispatch:
 
 permissions:
@@ -18,4 +18,4 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: sudo apt-get update -q && sudo apt-get install -yq u-boot-tools mtools dosfstools
-      - run: bash scripts/test-image-tools.sh
+      - run: bash tools/test-image-tools.sh
