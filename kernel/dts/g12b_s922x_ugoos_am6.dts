@@ -168,7 +168,7 @@
 		 * is released, not while it is driven high, so it has to be open drain. */
 		sys_led {
 			label="sys_led";
-			gpios=<&gpio GPIOC_7 (GPIO_ACTIVE_HIGH | GPIO_SINGLE_ENDED | GPIO_LINE_OPEN_DRAIN)>;
+			gpios=<&gpio GPIOC_7 6>; /* 6 = single ended (2) + open drain (4); gpio.h hides the latter */
 			default-state ="on";
 		};
 		red_led {
