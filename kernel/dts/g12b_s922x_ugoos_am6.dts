@@ -165,7 +165,7 @@
 		 * bootloader left it (on) unless a driver takes its pin. */
 		sys_led {
 			label="sys_led";
-			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_HIGH>;
+			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_LOW>;
 			default-state ="on";
 		};
 		red_led {

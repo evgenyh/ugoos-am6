@@ -20,3 +20,16 @@ on property:persist.sys.usb.otg=*
 on property:sys.boot_completed=1 && property:persist.sys.am6.usb_default=
     exec_background - system system -- /system/bin/svc usb setScreenUnlockedFunctions mtp
     setprop persist.sys.am6.usb_default mtp
+
+# Automatic frame rate: voodik's daemon. His own service wants /odm/afrd.ini, which this
+# layout does not have; the settings he ships work as they are.
+on property:sys.boot_completed=1 && property:persist.sys.am6.afr=1
+    start am6_afrd
+
+on property:persist.sys.am6.afr=0
+    stop am6_afrd
+
+service am6_afrd /vendor/bin/afrd /vendor/etc/afrd.ini.template
+    user root
+    group root
+    disabled

@@ -1,4 +1,6 @@
-# Design
+| Hardware monitor overlay | wanted; own app or an open-source one |
+| "Disable auto power-on" | done by the bootloader, which this project keeps: `cold_boot_silent` in its environment (0 normal, 1 silent start, 2 remember the last state, 3 stay off). Needs only a menu |
+| HDR# Design
 
 ## Decisions
 
@@ -80,11 +82,12 @@ From the strings and startup files of official firmware 0.5.4. Only the behaviou
 |---|---|
 | USB mode: host or MTP | being added (`persist.sys.usb.otg`, `otg_host_switch`) |
 | Front light, green and red | being added |
-| Automatic frame rate, HDR to SDR, SDR to HDR, colour depth, screen position, CEC, S/PDIF and DTS options, CPU clocks | in voodik's settings, to be tested |
-| Extra power-on button for any NEC remote | `persist.vendor.sys.custom_ir_power_key`; needs a look at the kernel and bootloader |
-| Stay off after power returns, silent start, wake by Bluetooth | needs a look at the bootloader |
+| Automatic frame rate | voodik ships a daemon (`afrd`); switched on with `persist.sys.am6.afr`, to be tested with video |
+| "Disable auto power-on" | done by the bootloader, which this project keeps: `cold_boot_silent` in its environment (0 normal, 1 silent start, 2 remember the last state, 3 stay off). Needs only a menu |
+| HDR to SDR, SDR to HDR, colour depth, screen position, CEC, S/PDIF and DTS options, CPU clocks | in voodik's settings, to be tested |
+| Wake by Bluetooth, extra IR power-on button | bootloader variables too: `bt_wakeup`, `custom_ir_power_key` |
 | Network shares (SMB and NFS client), file server | later |
-| Hardware monitor overlay | later |
+| Hardware monitor overlay | wanted; own app or an open-source one |
 | Own scripts at startup | later, with Magisk |
 | Gamepad button mapping, screen rotation per app | later |
 | Dolby Vision | last |
