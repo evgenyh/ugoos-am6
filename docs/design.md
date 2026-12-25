@@ -81,7 +81,7 @@ From the strings and startup files of official firmware 0.5.4. Only the behaviou
 | Feature | Plan |
 |---|---|
 | USB mode: host or MTP | being added (`persist.sys.usb.otg`, `otg_host_switch`) |
-| Front light | red LED under Android control; to do: stock shows green when running, but the pin its device tree names (GPIOC_7) does not light it; compare the pins on a running stock system |
+| Front light | yellow (red and green together) when running, as on the official firmware. Green is GPIOC_7, lit by the pin's pull-up; to be confirmed on the box |
 | Automatic frame rate | voodik ships a service (`afrd`) and a switch in his settings app; both need a writable `/odm`, which `am6-odm.sh` provides. On by default, to be tested with video |
 | "Disable auto power-on" | done by the bootloader, which this project keeps: `cold_boot_silent` in its environment (0 normal, 1 silent start, 2 remember the last state, 3 stay off). Needs only a menu |
 | HDR to SDR, SDR to HDR, colour depth, screen position, CEC, S/PDIF and DTS options, CPU clocks | in voodik's settings, to be tested |

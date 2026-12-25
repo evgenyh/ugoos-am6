@@ -161,12 +161,14 @@
 	gpioleds {
 		compatible = "gpio-leds";
 		status = "okay";
-		/* Front light. The stock tree names a red LED (GPIOAO_11) and a green one
-		 * (GPIOC_7, active low). To do: GPIOC_7 alone does not light the
-		 * green one, which is the normal colour on the official firmware. */
+		pinctrl-names = "default";
+		pinctrl-0 = <&green_led_pin>;
+		/* Front light: red (GPIOAO_11) and green (GPIOC_7), both on = yellow, the normal
+		 * colour on the official firmware. GPIOC_7 can only pull low; the green LED is lit
+		 * by the pin's pull-up, so it needs green_led_pin. */
 		sys_led {
 			label="sys_led";
-			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_LOW>;
+			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_HIGH>;
 			default-state ="on";
 		};
 		red_led {
@@ -1115,6 +1117,14 @@
 }; /* end of audiobus */
 
 &pinctrl_periphs {
+	green_led_pin: green_led_pin {
+		mux {
+			groups = "GPIOC_7";
+			function = "gpio_periphs";
+			bias-pull-up;
+		};
+	};
+
 	tdmout_a: tdmout_a {
 		mux { /* GPIOX_11, GPIOX_10, GPIOX_9 */
 			groups = "tdma_sclk",
