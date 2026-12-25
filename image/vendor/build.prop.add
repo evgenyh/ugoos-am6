@@ -11,5 +11,5 @@ persist.wifi_arg=firmware_path=/wifi/ nvram_path=/wifi/
 bluetooth.device.default_name=Ugoos AM6
 # The switchable USB port starts as a connection to a PC
 persist.sys.usb.otg=otg
-# Match the display to the frame rate of the video
-persist.sys.am6.afr=1
+# Match the display to the frame rate of the video (voodik's service; switch in his settings app)
+persist.vendor.voodik.enable_afrd=true
