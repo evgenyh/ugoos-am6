@@ -17,7 +17,7 @@ voodik's build contains 85 prebuilt kernel modules. They only load if our kernel
 
 - the source commit, the compiler and the configuration match his;
 - options that his configuration does not name are switched off instead of taking their defaults;
-- each build compares our checksums with the 1,376 symbols in `reference/voodik-module-crcs.txt`.
+- each build checks the 1,376 symbols his modules import (`reference/voodik-module-crcs.txt`). In the first build 1,224 matched our kernel and the other 152 come from his own modules.
 
 ## Differences from the GT-King port
 

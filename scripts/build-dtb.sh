@@ -14,5 +14,6 @@ for n in g12b_s922x_ugoos_am6 g12b_s922x_ugoos_am6_usb; do
 	echo "$n.dtb: $(stat -c %s "$DIST/$n.dtb") bytes, $(grep -ci warning "$OUT/$n.warn" || true) warnings"
 done
 # The USB test must never see the internal storage
-awk '/^\tsd_emmc_c|^\temmc@ffe07000|sdio@ffe07000|mmc@ffe07000/ {n=1} n && /status =/ {print "internal storage:", $0; exit}' "$OUT/g12b_s922x_ugoos_am6_usb.dump.dts" | tee "$OUT/emmc.txt"
-grep -q disabled "$OUT/emmc.txt" || { echo "internal storage is not disabled in the USB test device tree"; exit 1; }
+awk '/emmc@ffe07000 \{/ {n=1} n && /status =/ {print $3; exit}' "$OUT/g12b_s922x_ugoos_am6_usb.dump.dts" > "$OUT/emmc.txt"
+echo "USB test, internal storage: $(cat "$OUT/emmc.txt")"
+[ "$(cat "$OUT/emmc.txt")" = '"disabled";' ] || { echo "internal storage is not switched off in the USB test device tree"; exit 1; }
