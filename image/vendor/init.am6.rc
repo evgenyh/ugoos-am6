@@ -1,0 +1,12 @@
+# Ugoos AM6: BCM4359 Wi-Fi on SDIO, Bluetooth on UART_A
+on boot
+    insmod /vendor/lib/modules/dhd.ko firmware_path=/wifi/ nvram_path=/wifi/
+    write /sys/class/rfkill/rfkill0/state 0
+    write /sys/class/rfkill/rfkill0/state 1
+    start btuart
+
+service btuart /vendor/bin/btuart-attach /dev/ttyS1
+    class hal
+    user root
+    group bluetooth
+    disabled

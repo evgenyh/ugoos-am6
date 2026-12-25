@@ -1,0 +1,2 @@
+# Ugoos AM6: the key map of the Ugoos remote is in the device tree, so voodik's
+# ir_config service (key map of the ODROID remote) is left out.

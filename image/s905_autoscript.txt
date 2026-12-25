@@ -1,0 +1,13 @@
+echo "AM6 Android USB test"
+setenv loadaddr 1080000
+setenv dtb_mem_addr 1000000
+setenv m "1080p60hz"
+setenv a "init=/init console=ttyS0,115200 no_console_suspend earlycon=aml-uart,0xff803000 loglevel=7"
+setenv a "${a} ramoops.pstore_en=1 ramoops.record_size=0x8000 ramoops.console_size=0x4000"
+setenv a "${a} logo=osd0,loaded,0x3d800000 vout=${m},enable hdmimode=${m} voutmode=hdmi cvbsmode=576cvbs"
+setenv a "${a} hdr_policy=0 frac_rate_policy=1 disablehpd=false suspend_hdmiphy=1 osd_reverse=0 video_reverse=0"
+setenv a "${a} otg_device=1 usb-xhci.tablesize=2 mac=${mac}"
+setenv a "${a} androidboot.hardware=odroidn2 androidboot.selinux=permissive androidboot.serialno=${serial}"
+setenv bootargs "${a}"
+if fatload usb 0:1 ${dtb_mem_addr} dtb.img; then if fatload usb 0:1 ${loadaddr} boot.img; then wipeisb; bootm ${loadaddr}; fi; fi
+echo "USB test files not found or not started"

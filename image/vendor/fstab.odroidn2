@@ -1,0 +1,8 @@
+# USB test: partitions of the test drive. Nothing here is "formattable", so a
+# partition that cannot be read is left alone.
+/dev/block/sda7       /data               ext4      noatime,nosuid,nodev,nodelalloc,nomblk_io_submit,errors=panic    wait,check,quota,reservedsize=32M
+/dev/block/sda6       /cache              ext4      noatime,nosuid,nodev,nodelalloc,nomblk_io_submit,errors=panic    wait,check
+/dev/block/sda5       /mnt/vendor/param   ext4      noatime,nosuid,nodev,nodelalloc,nomblk_io_submit,errors=panic    wait,check
+/devices/*.sd/mmc_host/sd*  auto          auto       defaults     voldmanaged=sdcard1:auto,encryptable=true
+/dev/block/loop       auto                loop      defaults                                  voldmanaged=loop:auto
+/dev/block/zram0      /mnt/vendor/swap_zram0  swap  defaults                                  wait,zramsize=1073741824

@@ -1,0 +1,11 @@
+
+# Ugoos AM6. The first group replaces voodik's /odm/odm.prop, which this layout does not have.
+wifi.config.prefix=wifi
+ro.surface_flinger.primary_display_orientation=ORIENTATION_0
+external_storage.sdcardfs.enabled=false
+debug.renderengine.vulkan=true
+# His framework hides Bluetooth and CEC unless these are set
+persist.disable_bluetooth=false
+persist.hdmi_cec.enable=true
+persist.wifi_arg=firmware_path=/wifi/ nvram_path=/wifi/
+bluetooth.device.default_name=Ugoos AM6
