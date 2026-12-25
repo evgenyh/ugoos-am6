@@ -164,11 +164,11 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&green_led_pin>;
 		/* Front light: red (GPIOAO_11) and green (GPIOC_7), both on = yellow, the normal
-		 * colour on the official firmware. GPIOC_7 can only pull low; the green LED is lit
-		 * by the pin's pull-up, so it needs green_led_pin. */
+		 * colour on the official firmware. Green is lit by the pull-up of GPIOC_7 while the pin
+		 * is released, not while it is driven high, so it has to be open drain. */
 		sys_led {
 			label="sys_led";
-			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_HIGH>;
+			gpios=<&gpio GPIOC_7 (GPIO_ACTIVE_HIGH | GPIO_SINGLE_ENDED | GPIO_LINE_OPEN_DRAIN)>;
 			default-state ="on";
 		};
 		red_led {
