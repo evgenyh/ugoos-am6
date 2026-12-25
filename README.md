@@ -2,7 +2,7 @@
 
 Unofficial firmware for the Ugoos AM6 family (Amlogic S922X / S922X-J), whose official firmware stopped at Android 9.
 
-**Status: early work. Nothing here has booted on an AM6 yet, and there is nothing to install.**
+**Status: early work, for testing only.** Android 15 starts from a USB stick on an AM6, with picture, HDMI sound, Wi-Fi and Bluetooth starting up and hardware video decoding (H.264, H.265, VP9). Not tested yet: 4K, HDR, HDMI-CEC, pairing Bluetooth devices, sleep. There is nothing to install.
 
 > **Do not flash an ODROID-N2 or Beelink GT-King image on an AM6.** Those packages replace the bootloader with one built for another board.
 
