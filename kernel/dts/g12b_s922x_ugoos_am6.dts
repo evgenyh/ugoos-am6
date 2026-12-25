@@ -161,8 +161,8 @@
 	gpioleds {
 		compatible = "gpio-leds";
 		status = "okay";
-		/* front light: a green and a red LED behind one window. The red one stays as the
-		 * bootloader left it (on) unless a driver takes its pin. */
+		/* Front light. The stock tree names a red LED (GPIOAO_11) and a green one
+		 * (GPIOC_7, active low). On the test box only the red one lights up. */
 		sys_led {
 			label="sys_led";
 			gpios=<&gpio GPIOC_7 GPIO_ACTIVE_LOW>;
@@ -171,7 +171,7 @@
 		red_led {
 			label="red_led";
 			gpios=<&gpio_ao GPIOAO_11 GPIO_ACTIVE_HIGH>;
-			default-state ="off";
+			default-state ="on";
 		};
 	};
 
