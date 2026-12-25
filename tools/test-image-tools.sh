@@ -29,6 +29,9 @@ P
 for n in 1 2 3 4 5; do truncate -s $((n * 20 + 3))M p$n; mke2fs -q -t ext4 -L part$n p$n; done
 mk disk disk.img 256 p1 p2 p3 p4 p5 -- s905_autoscript=s905_autoscript boot.img=boot.img dtb.img=dtb.img
 sfdisk --verify disk.img; sfdisk -l disk.img
+# No Linux partition type: a running stock Android would take those over
+if sfdisk -d disk.img | grep -E "type=83"; then echo "partition type 83 in use"; exit 1; fi
+[ "$(sfdisk -d disk.img | grep -c "type=da")" -eq 5 ]
 sfdisk -d disk.img | sed -n 's/.*img\([0-9]\) : start= *\([0-9]*\), size= *\([0-9]*\).*/\1 \2 \3/p' > table
 while read -r n start size; do
 	dd if=disk.img of=x$n bs=512 skip="$start" count="$size" status=none

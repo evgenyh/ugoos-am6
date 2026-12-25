@@ -58,6 +58,8 @@ Drive layout (MBR):
 
 The test needs exactly one USB drive attached, because Android finds the partitions as `/dev/block/sda*`.
 
+Plug the drive in only while the box is switched off. A running stock Android mounts Linux partitions on USB drives and changes the owner of every file in them; after that the system log service cannot start. The image marks its partitions as type `da` so that stock should leave them alone, but this has not been tested.
+
 ## Test order
 
 1. Kernel starts and the system reaches the home screen

@@ -62,6 +62,10 @@ public class MkImage {
 
 	static byte[] le(int v) { return ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(v).array(); }
 
+	/** "Non-FS data". The kernel does not care, but a stock Android that sees type 0x83 on a
+	 *  USB drive mounts the partition and changes the owner of every file in it. */
+	static final int DATA = 0xda;
+
 	static void disk(Path out, int fatMib, List<String> parts, List<String> files) throws IOException {
 		Files.deleteIfExists(out);
 		try (FileChannel c = FileChannel.open(out, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE,
@@ -76,7 +80,7 @@ public class MkImage {
 			int n = 1;
 			for (; n < parts.size() + 1 && n < 3; n++) {
 				long len = copy(c, at, Path.of(parts.get(n - 1)));
-				entry(mbr, n, 0x83, at, len, false);
+				entry(mbr, n, DATA, at, len, false);
 				System.out.printf("%d %10d %10d %s%n", n + 1, at, len, parts.get(n - 1));
 				at += up(len, align);
 			}
@@ -89,7 +93,7 @@ public class MkImage {
 					Path p = Path.of(logical.get(i));
 					long len = copy(c, at + align, p);
 					ByteBuffer e = sector();
-					entry(e, 0, 0x83, align, len, false);
+					entry(e, 0, DATA, align, len, false);
 					long next = at + align + up(len, align);
 					if (i + 1 < logical.size())
 						entry(e, 1, 0x05, next - ext, align + up(Files.size(Path.of(logical.get(i + 1))) / SEC, align), false);
